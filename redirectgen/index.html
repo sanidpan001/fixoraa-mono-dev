@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create .htaccess &amp; nginx 301 Redirect | Redirect Generator</title>
+<meta name="description" content="Free htaccess redirect generator: add old → new URL rows, pick 301, 302, 307 or 308 per row, apply HTTPS, www and trailing-slash presets, and get clean commented…">
+<link rel="canonical" href="https://dev.fixoraa.tech/redirectgen/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Redirect Generator — Create .htaccess &amp; nginx 301 Redirect Rules Online | Redirectly">
+<meta property="og:description" content="Turn a list of old → new URLs into production .htaccess and nginx redirect rules in seconds. Per-row status codes, presets, loop detection, bulk import.">
+<meta property="og:url" content="https://dev.fixoraa.tech/redirectgen/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Redirectly — Redirect Generator","url":"https://dev.fixoraa.tech/redirectgen/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free htaccess redirect generator that turns old to new URL rows into commented Apache .htaccess and nginx redirect rules with 301, 302, 307 and 308 status codes, canonical presets, bulk import and loop detection."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a 301 and a 302 redirect?","acceptedAnswer":{"@type":"Answer","text":"A 301 redirect is permanent: browsers cache it and search engines transfer ranking signals to the new URL, so use it for page moves and site migrations that will not be reversed. A 302 redirect is temporary: the original URL stays the canonical one in search indexes and browsers do not cache it as aggressively, so use it for short-lived moves, tests and maintenance."}},{"@type":"Question","name":"Should I use Redirect or RewriteRule in my .htaccess file?","acceptedAnswer":{"@type":"Answer","text":"For a simple path-to-path redirect, the Redirect directive from mod_alias is the clearest and fastest option because the source is matched literally with no regular expressions. Redirectly uses Redirect whenever a source path contains only safe characters, and switches to RewriteRule with an escaped pattern only when a path contains characters that need pattern matching. The two modules can coexist in one file, and Redirectly adds RewriteEngine On automatically when any RewriteRule is present."}},{"@type":"Question","name":"How do I write the same redirects for nginx?","acceptedAnswer":{"@type":"Answer","text":"nginx has no .htaccess file; redirect rules live inside the server block of your site configuration. A permanent redirect is written as rewrite ^/old$ /new permanent; and a temporary one ends with the redirect flag instead. For 307 and 308, which the rewrite flag does not cover, Redirectly generates an exact-match location block with a return directive. After editing, always run nginx -t and reload rather than restart."}},{"@type":"Question","name":"Will redirects hurt my SEO when I move pages?","acceptedAnswer":{"@type":"Answer","text":"A correctly mapped 301 redirect preserves the large majority of a page's ranking value and tells search engines the move is permanent, so it is the standard, safe way to migrate URLs. SEO damage usually comes from redirecting everything to the homepage, creating long redirect chains, or leaving old URLs to return 404 errors. Map every old URL to its closest equivalent new page, keep chains to a single hop, and update your internal links and sitemap to point at the final URLs."}},{"@type":"Question","name":"What is a redirect loop and how does Redirectly detect it?","acceptedAnswer":{"@type":"Answer","text":"A redirect loop happens when a URL redirects to itself or when two or more URLs redirect to each other in a circle, such as /a pointing to /b while /b points back to /a. Browsers give up with a too-many-redirects error and the page never loads. Redirectly checks every row as you type: it flags sources used twice, sources that equal their own target, and pairs of rows that point at each other, before you ever deploy the file."}},{"@type":"Question","name":"Can I redirect a whole list of URLs at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste your list into the bulk import box with one redirect per line, written either as old,new or old new, and Redirectly converts the whole list into rows instantly. You can import a spreadsheet export from a crawl or migration plan, review the generated Apache and nginx output side by side, and download the finished file."}}]}
+</script>
+<style>
+  :root{ --ink:#2E2118; --bg:#FFFBF3; --teal:#0E6B5C; --rust:#9A3412; --peach:#FFE8D6; --muted:#6B5744; --line:#F0DFC8; }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--bg);}
+  .font-display{font-family:'Sora',sans-serif}
+  .font-mono2{font-family:'IBM Plex Mono',monospace}
+  .ticket{background:#fff;border:1.5px solid var(--line);border-radius:14px;position:relative}
+  .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:18px;height:18px;background:var(--bg);border:1.5px solid var(--line);border-radius:50%;transform:translateY(-50%)}
+  .ticket::before{left:-11px}.ticket::after{right:-11px}
+  .perf{border-left:2px dashed var(--line)}
+  .switch{width:46px;height:26px;border-radius:999px;background:#EAD9BE;position:relative;cursor:pointer;transition:background .2s;flex:none;border:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(46,33,24,.25)}
+  .switch[aria-checked="true"]{background:var(--teal)}
+  .switch[aria-checked="true"]::after{left:23px}
+  .tab-btn{font-family:'IBM Plex Mono',monospace}
+  .tab-active{background:var(--ink);color:#FFFBF3}
+  input,select,textarea{outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--teal)!important;box-shadow:0 0 0 3px rgba(14,107,92,.18)}
+  .board{background:#2E2118;color:#F7F0E6;border-radius:16px}
+  .board pre{color:#FFE8D6}
+  .rowline{display:grid;grid-template-columns:1fr auto 1fr 118px 36px;gap:8px;align-items:center}
+  @media (max-width:720px){ .rowline{grid-template-columns:1fr 1fr;} .rowline .arrowcell{display:none} }
+  .article-body p{margin-bottom:1rem;line-height:1.75}
+  .article-body h2{font-family:'Sora',sans-serif;font-weight:700;font-size:1.45rem;margin:2rem 0 .7rem}
+  .article-body h3{font-family:'Sora',sans-serif;font-weight:600;font-size:1.12rem;margin:1.4rem 0 .5rem}
+  .article-body ul{list-style:disc;padding-left:1.4rem;margin-bottom:1rem;line-height:1.75}
+  .article-body code{font-family:'IBM Plex Mono',monospace;background:var(--peach);padding:.08rem .35rem;border-radius:5px;font-size:.88em}
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Create .htaccess &amp; nginx 301 Redirect | Redirect Generator">
+<meta name="twitter:description" content="Free htaccess redirect generator: add old → new URL rows, pick 301, 302, 307 or 308 per row, apply HTTPS, www and trailing-slash presets, and get clean commented…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Redirect Generator", "item": "https://dev.fixoraa.tech/redirectgen/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="sticky top-0 z-40 border-b" style="background:rgba(255,251,243,.94);backdrop-filter:blur(8px);border-color:var(--line)">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://dev.fixoraa.tech/redirectgen/" class="flex items-center gap-2.5 no-underline">
+      <span class="flex items-center justify-center w-10 h-10 rounded-xl font-display font-800 text-white text-lg" style="background:var(--teal);font-weight:800" aria-hidden="true">↪</span>
+      <span class="font-display font-bold text-xl tracking-tight" style="color:var(--ink)">Redirectly</span>
+    </a>
+    <span class="hidden sm:inline-block text-xs font-semibold px-2.5 py-1 rounded-full" style="background:var(--peach);color:var(--rust)">Unlimited Free Usage</span>
+    <nav class="ml-auto flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-full text-sm font-semibold border" style="border-color:var(--line);color:var(--ink);background:#fff">Home</a>
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-full text-sm font-semibold text-white" style="background:var(--teal)">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="mx-auto max-w-6xl px-4 sm:px-6 pt-8 pb-2 text-center">
+  <p class="font-mono2 text-xs tracking-[0.22em] uppercase mb-3" style="color:var(--rust)">Old URL ↪ New URL · Apache &amp; nginx</p>
+  <h1 class="font-display font-extrabold text-3xl sm:text-[2.6rem] leading-tight">Htaccess Redirect Generator for .htaccess &amp; nginx Rules</h1>
+  <p class="mt-3 max-w-2xl mx-auto" style="color:var(--muted)">Stack up your old → new URL tickets, choose a status code for each hop, flip the canonical presets you need — and take away clean, commented redirect rules for both servers. Nothing is uploaded; everything is generated in your browser.</p>
+</section>
+
+<!-- ===== Tool : waypoint ticket board ===== -->
+<main class="mx-auto max-w-6xl px-4 sm:px-6 py-6">
+  <div class="grid lg:grid-cols-[300px_1fr] gap-6 items-start">
+
+    <!-- Left rail : signal switches -->
+    <aside class="rounded-2xl border p-5 bg-white lg:sticky lg:top-24" style="border-color:var(--line)" aria-label="Redirect settings">
+      <h2 class="font-display font-bold text-base mb-1">Signal box</h2>
+      <p class="text-sm mb-5" style="color:var(--muted)">Global settings and site-wide presets. Per-row rules are printed after the presets.</p>
+
+      <label class="block text-sm font-semibold mb-1.5" for="modeSel">Input mode</label>
+      <div class="grid grid-cols-2 gap-2 mb-4" role="group" aria-label="Input mode">
+        <button type="button" id="modePaths" class="px-3 py-2 rounded-lg text-sm font-semibold border" style="border-color:var(--line)">Paths only</button>
+        <button type="button" id="modeUrls" class="px-3 py-2 rounded-lg text-sm font-semibold border" style="border-color:var(--line)">Full URLs</button>
+      </div>
+
+      <div id="domainWrap" class="mb-4">
+        <label class="block text-sm font-semibold mb-1.5" for="domainIn">Domain <span class="font-normal" style="color:var(--muted)">(used by www presets)</span></label>
+        <input id="domainIn" type="text" value="example.com" placeholder="example.com" class="w-full border rounded-lg px-3 py-2 font-mono2 text-sm" style="border-color:var(--line)">
+      </div>
+
+      <label class="block text-sm font-semibold mb-1.5" for="globalStatus">Default status code</label>
+      <select id="globalStatus" class="w-full border rounded-lg px-3 py-2 text-sm mb-5 bg-white" style="border-color:var(--line)">
+        <option value="301" selected>301 — Permanent</option>
+        <option value="302">302 — Temporary (found)</option>
+        <option value="307">307 — Temporary, keep method</option>
+        <option value="308">308 — Permanent, keep method</option>
+      </select>
+
+      <h3 class="font-display font-semibold text-sm mb-3">Canonical presets</h3>
+      <div class="space-y-3.5 text-sm">
+        <div class="flex items-center justify-between gap-3">
+          <span>Force HTTPS</span>
+          <button type="button" class="switch" id="swHttps" role="switch" aria-checked="true" aria-label="Force HTTPS"></button>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span>www → non-www</span>
+          <button type="button" class="switch" id="swWwwOff" role="switch" aria-checked="true" aria-label="Redirect www to non-www"></button>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span>non-www → www</span>
+          <button type="button" class="switch" id="swWwwOn" role="switch" aria-checked="false" aria-label="Redirect non-www to www"></button>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span>Trailing slash: enforce</span>
+          <button type="button" class="switch" id="swSlashAdd" role="switch" aria-checked="false" aria-label="Enforce trailing slash"></button>
+        </div>
+        <div class="flex items-center justify-between gap-3">
+          <span>Trailing slash: remove</span>
+          <button type="button" class="switch" id="swSlashDel" role="switch" aria-checked="false" aria-label="Remove trailing slash"></button>
+        </div>
+      </div>
+      <p class="text-xs mt-4 leading-relaxed" style="color:var(--muted)">The two www switches and the two slash switches are linked pairs — turning one on turns its opposite off, so the generated file can never contradict itself.</p>
+
+      <h3 class="font-display font-semibold text-sm mt-6 mb-2">Bulk import</h3>
+      <p class="text-xs mb-2" style="color:var(--muted)">One redirect per line, as <span class="font-mono2">old,new</span> or <span class="font-mono2">old&nbsp;new</span>.</p>
+      <textarea id="bulkIn" rows="4" class="w-full border rounded-lg px-3 py-2 font-mono2 text-xs" style="border-color:var(--line)" placeholder="/pricing-old, /pricing&#10;/about-us /company"></textarea>
+      <button type="button" id="bulkBtn" class="mt-2 w-full px-4 py-2.5 rounded-lg text-sm font-semibold text-white" style="background:var(--rust)">Import rows</button>
+    </aside>
+
+    <!-- Centre : ticket stack + departure board -->
+    <div>
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
+        <h2 class="font-display font-bold text-lg">Your route tickets</h2>
+        <button type="button" id="addRow" class="px-4 py-2 rounded-full text-sm font-semibold text-white" style="background:var(--teal)">+ Add redirect</button>
+      </div>
+      <div class="hidden md:grid text-[11px] font-mono2 uppercase tracking-wider mb-1.5 px-1" style="color:var(--muted);grid-template-columns:1fr auto 1fr 118px 36px;gap:8px">
+        <span>From — old URL</span><span></span><span>To — new URL</span><span>Status</span><span></span>
+      </div>
+      <div id="rows" class="space-y-3"></div>
+
+      <div id="warnBox" class="hidden mt-4 rounded-xl border px-4 py-3 text-sm" style="border-color:#F5C98A;background:#FFF4DE" role="alert">
+        <p class="font-semibold mb-1">⚠ Check before you deploy</p>
+        <ul id="warnList" class="list-disc pl-5 space-y-0.5"></ul>
+      </div>
+      <div id="okBox" class="hidden mt-4 rounded-xl border px-4 py-3 text-sm" style="border-color:#A7D8CB;background:#EAF7F2" role="status">
+        ✓ No loops, duplicates or missing slashes detected in your tickets.
+      </div>
+
+      <!-- Departure board output -->
+      <div class="board mt-6 p-4 sm:p-5 shadow-lg">
+        <div class="flex items-center flex-wrap gap-2 mb-3">
+          <span class="font-mono2 text-xs tracking-[0.2em] uppercase" style="color:#F0C48A">Departure board</span>
+          <div class="ml-auto flex gap-2">
+            <button type="button" id="tabApache" class="tab-btn tab-active px-3.5 py-1.5 rounded-full text-xs border border-transparent">Apache · .htaccess</button>
+            <button type="button" id="tabNginx" class="tab-btn px-3.5 py-1.5 rounded-full text-xs" style="color:#F7F0E6;border:1px solid #6B5744">nginx · server block</button>
+          </div>
+        </div>
+        <pre id="outPre" class="font-mono2 text-[12.5px] leading-relaxed overflow-x-auto whitespace-pre p-4 rounded-xl" style="background:#241A11;max-height:480px;overflow-y:auto"></pre>
+        <div class="flex items-center flex-wrap gap-2 mt-3">
+          <span id="lineCount" class="font-mono2 text-xs" style="color:#F0C48A"></span>
+          <span id="ruleCount" class="font-mono2 text-xs" style="color:#CBB99E"></span>
+          <div class="ml-auto flex gap-2">
+            <button type="button" id="copyBtn" class="px-4 py-2 rounded-full text-sm font-semibold" style="background:#FFE8D6;color:#7C2D12">Copy rules</button>
+            <button type="button" id="dlBtn" class="px-4 py-2 rounded-full text-sm font-semibold text-white" style="background:var(--teal)">Download file</button>
+          </div>
+        </div>
+        <p id="copyMsg" class="text-xs mt-2 h-4" style="color:#A7D8CB"></p>
+      </div>
+
+      <div class="mt-5 rounded-2xl border bg-white p-4 text-sm leading-relaxed" style="border-color:var(--line)">
+        <p class="font-display font-semibold mb-1">How Redirectly writes your rules — the generation model</p>
+        <p style="color:var(--muted)">Simple source paths (letters, digits, <span class="font-mono2">/ . _ ~ % -</span>) become Apache <span class="font-mono2">Redirect</span> directives, which match literally and need no regex. A source containing characters such as <span class="font-mono2">?</span>, spaces, brackets or <span class="font-mono2">+</span> is emitted as a <span class="font-mono2">RewriteRule</span> with the pattern fully escaped instead. For nginx, 301 and 302 become <span class="font-mono2">rewrite</span> lines with the source escaped for regex context (<span class="font-mono2">old-page.html</span> → <span class="font-mono2">old-page\.html</span>), while 307 and 308 — which the rewrite flag cannot express — become exact-match <span class="font-mono2">location =</span> blocks using <span class="font-mono2">return</span>. Presets are always printed first so canonical host and protocol rules run before page-level rules.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Article ===== -->
+<article class="mx-auto max-w-3xl px-4 sm:px-6 py-8 article-body">
+  <h2>What an htaccess redirect generator actually does</h2>
+  <p>Every website eventually moves something. A product page gets renamed, a blog is restructured, a whole domain changes hands — and every old address that people bookmarked, linked to, or found through Google suddenly points at a page that no longer exists. A redirect is the instruction a server gives a browser in that moment: this content has moved, here is its new home. An htaccess redirect generator is simply the tool that writes those instructions for you, in the exact syntax your server expects, so you never have to memorise the difference between a <code>Redirect</code> directive, a <code>RewriteRule</code>, and an nginx <code>rewrite</code> flag at midnight during a migration.</p>
+  <p>Redirectly is built around the way migrations actually happen: as a list. You rarely redirect one page; you redirect fifty, or five hundred, each with its own destination and its own reason. So instead of a single example rule to copy and edit by hand, you build a table of old → new tickets, choose a status code for each one, layer the site-wide canonical presets on top, and receive two production-ready outputs — an Apache <code>.htaccess</code> block and an nginx server-block snippet — generated from the same list, so the two servers can never drift apart during a hosting move.</p>
+
+  <h2>301, 302, 307 or 308: choosing the right status code</h2>
+  <p>The status code is the most important decision in any redirect, because it tells browsers and search engines how permanent the move is. A <strong>301 redirect</strong> means “this page has moved permanently.” Browsers cache it aggressively, bookmarks update, and search engines transfer the old page's ranking signals to the new URL. Use 301 for page renames, folder restructuring, domain migrations, and the canonical presets that force HTTPS or a single host name — anything you do not intend to undo.</p>
+  <p>A <strong>302 redirect</strong> means “moved, but only for now.” The original URL remains the one search engines keep in the index, which makes 302 right for seasonal pages, A/B tests, maintenance holding pages, and promotions that will end. The classic migration mistake is launching a permanent redesign behind 302s “to be safe” and wondering why the new URLs never take over in search results — the search engine is doing exactly what the 302 told it to do.</p>
+  <p><strong>307 and 308</strong> are the strict siblings. A 302 historically allowed browsers to change a POST request into a GET on the redirected request, which breaks form submissions and API calls; 307 guarantees the method and body are preserved, and 308 is the permanent version of the same guarantee. If you are redirecting an endpoint that receives form posts, webhook calls, or anything other than simple page views, choose 307 for temporary moves and 308 for permanent ones. Redirectly supports all four codes per row, because real migrations mix them: page moves at 301, a login endpoint at 307, a seasonal landing page at 302.</p>
+
+  <h2>How to generate your redirect rules, step by step</h2>
+  <p>Start with the input mode. If your list is made of paths — <code>/old-page.html</code>, <code>/blog/first-post</code> — stay in Paths mode and enter your domain once; the domain is only needed for the www presets. If your migration plan came out of a spreadsheet or a crawl export with complete addresses, switch to Full URLs mode and paste them as they are; Redirectly extracts the path for matching and keeps your target exactly as written. Next, set the default status code: this becomes the status for every row you leave on “Use global,” which keeps a long list fast to build while still letting individual rows override it.</p>
+  <p>Then add your rows. Type them in one at a time, or use the bulk import box: one redirect per line, written either as <code>old,new</code> or <code>old new</code>. A crawl export, a Screaming Frog address report, or a developer's migration spreadsheet drops straight in. As you type, the Apache and nginx outputs update live in the departure board below, with a line count and a rule count so you always know the size of the file you are about to deploy.</p>
+  <p>Finally, flip the presets. These are the canonical rules almost every site needs exactly once: forcing HTTPS, choosing between the www and non-www host, and settling whether directory-style URLs end in a trailing slash. The paired switches are linked deliberately — www → non-www and non-www → www cannot both be on, because a file that contains both is a file that loops forever. The same applies to enforcing and removing trailing slashes.</p>
+
+  <h2>Apache .htaccess versus nginx: the same intent, two dialects</h2>
+  <p>On Apache, per-directory <code>.htaccess</code> files give you two tools. The <code>Redirect</code> directive from mod_alias is the simplest: it matches the source path literally, character for character, with no regular expressions to get wrong. <code>Redirect 301 /old-page.html /new-page.html</code> is readable by anyone on your team, which matters for a file that may be edited for years. Its limits are that it works on path prefixes and offers no conditions. When a source contains characters that need pattern matching, or when you need conditions such as “only when HTTPS is off,” Apache switches to mod_rewrite: <code>RewriteCond</code> lines test the request, and a <code>RewriteRule</code> with an escaped pattern performs the redirect. Redirectly follows exactly this division — <code>Redirect</code> for simple paths, escaped <code>RewriteRule</code> lines for the rest, with <code>RewriteEngine On</code> added automatically when anything needs it — and documents the choice in a comment at the top of the generated file.</p>
+  <p>nginx has no <code>.htaccess</code> equivalent; configuration lives in the server block, is loaded once at startup, and must pass <code>nginx -t</code> before a reload. The everyday redirect is a one-line rewrite: <code>rewrite ^/old-page\.html$ /new-page.html permanent;</code> for a 301, or the same line ending in <code>redirect;</code> for a 302. Notice the escaped dot: inside an nginx rewrite, the source is a regular expression, so a filename's dot must be written as <code>\.</code> or it will match any character. Redirectly performs that escaping for you on every rule. For 307 and 308, the rewrite flags simply do not exist, so the generated nginx output uses an exact-match location block — <code>location = /old { return 307 /new; }</code> — which is also the fastest form nginx offers, because an exact match is checked before all regular expressions. Presets translate too: HTTPS forcing becomes a <code>return 301 https://…</code> in the port-80 server, and host canonicalisation becomes a small <code>if ($host = …)</code> block, used carefully and only for this host test, which is the one use of <code>if</code> nginx's own documentation accepts inside a server block.</p>
+
+  <h2>The three ways redirect files go wrong</h2>
+  <p>The first failure is the <strong>loop</strong>: a URL that redirects to itself, or two URLs that redirect to each other. The browser follows the chain until it gives up with a “too many redirects” error, and the page is effectively down. Loops hide easily in long lists — a row added in March contradicts a row added in June — which is why Redirectly checks every ticket as you type and flags self-redirects and two-row cycles before the file exists.</p>
+  <p>The second failure is the <strong>duplicate source</strong>. When the same old path appears twice with different destinations, Apache's mod_alias and nginx both apply the first match they find and ignore the rest, so the redirect you added most recently silently does nothing. The warning list in Redirectly names every duplicated source so you can delete the stale row rather than debug a server that looks correctly configured.</p>
+  <p>The third failure is the <strong>chain</strong>: /a redirects to /b, which was itself redirected to /c last year. Every hop costs load time, and long chains leak ranking value and occasionally break in older browsers and crawlers. Redirectly flags chains in the warning list so you can point /a directly at /c. The discipline behind all three checks is the same: a redirect file is a routing table, and like any routing table it should be validated as data — not discovered to be wrong by your visitors.</p>
+
+  <h2>A sane migration workflow</h2>
+  <p>Before you write a single rule, crawl the old site and export every URL; that list, not your memory, is the source of your redirect map. Match each old URL to its closest equivalent new page — a renamed product goes to the new product page, not the homepage, because a redirect to an irrelevant page is treated by search engines much like a soft 404. Build the map in Redirectly, resolve every warning, and download both files even if you only run one server today; the other file is free insurance for a future hosting move. Deploy to staging first, test a sample of old URLs with a status-code checker to confirm each returns exactly one redirect with the intended code and lands on a page that returns 200, then deploy to production, update your internal links and XML sitemap to the final URLs, and watch your 404 report for the stragglers every migration misses. Keep the redirect file under version control: six months from now, when someone asks why /pricing-old goes where it goes, the commented file Redirectly generates — presets labelled, page rules grouped — is the answer.</p>
+  <p>That is the whole craft: a complete list, the right status code per move, canonical presets that cannot contradict each other, output written in each server's own dialect with correct escaping, and validation that treats loops, duplicates and chains as errors to fix before deployment. Redirectly does all of it in one page, in your browser, with no signup and nothing uploaded — because the best time to catch a broken redirect is before it is one.</p>
+</article>
+
+<!-- ===== FAQ ===== -->
+<section class="mx-auto max-w-3xl px-4 sm:px-6 pb-10">
+  <h2 class="font-display font-bold text-2xl mb-5">Frequently asked questions</h2>
+  <div class="space-y-4">
+    <div class="rounded-2xl border bg-white p-5" style="border-color:var(--line)">
+      <h3 class="font-display font-semibold mb-1.5">What is the difference between a 301 and a 302 redirect?</h3>
+      <p class="text-sm leading-relaxed" style="color:var(--muted)">A 301 redirect is permanent: browsers cache it and search engines transfer ranking signals to the new URL, so use it for page moves and site migrations that will not be reversed. A 302 redirect is temporary: the original URL stays the canonical one in search indexes and browsers do not cache it as aggressively, so use it for short-lived moves, tests and maintenance.</p>
+    </div>
+    <div class="rounded-2xl border bg-white p-5" style="border-color:var(--line)">
+      <h3 class="font-display font-semibold mb-1.5">Should I use Redirect or RewriteRule in my .htaccess file?</h3>
+      <p class="text-sm leading-relaxed" style="color:var(--muted)">For a simple path-to-path redirect, the Redirect directive from mod_alias is the clearest and fastest option because the source is matched literally with no regular expressions. Redirectly uses Redirect whenever a source path contains only safe characters, and switches to RewriteRule with an escaped pattern only when a path contains characters that need pattern matching. The two modules can coexist in one file, and Redirectly adds RewriteEngine On automatically when any RewriteRule is present.</p>
+    </div>
+    <div class="rounded-2xl border bg-white p-5" style="border-color:var(--line)">
+      <h3 class="font-display font-semibold mb-1.5">How do I write the same redirects for nginx?</h3>
+      <p class="text-sm leading-relaxed" style="color:var(--muted)">nginx has no .htaccess file; redirect rules live inside the server block of your site configuration. A permanent redirect is written as rewrite ^/old$ /new permanent; and a temporary one ends with the redirect flag instead. For 307 and 308, which the rewrite flag does not cover, Redirectly generates an exact-match location block with a return directive. After editing, always run nginx -t and reload rather than restart.</p>
+    </div>
+    <div class="rounded-2xl border bg-white p-5" style="border-color:var(--line)">
+      <h3 class="font-display font-semibold mb-1.5">Will redirects hurt my SEO when I move pages?</h3>
+      <p class="text-sm leading-relaxed" style="color:var(--muted)">A correctly mapped 301 redirect preserves the large majority of a page's ranking value and tells search engines the move is permanent, so it is the standard, safe way to migrate URLs. SEO damage usually comes from redirecting everything to the homepage, creating long redirect chains, or leaving old URLs to return 404 errors. Map every old URL to its closest equivalent new page, keep chains to a single hop, and update your internal links and sitemap to point at the final URLs.</p>
+    </div>
+    <div class="rounded-2xl border bg-white p-5" style="border-color:var(--line)">
+      <h3 class="font-display font-semibold mb-1.5">What is a redirect loop and how does Redirectly detect it?</h3>
+      <p class="text-sm leading-relaxed" style="color:var(--muted)">A redirect loop happens when a URL redirects to itself or when two or more URLs redirect to each other in a circle, such as /a pointing to /b while /b points back to /a. Browsers give up with a too-many-redirects error and the page never loads. Redirectly checks every row as you type: it flags sources used twice, sources that equal their own target, and pairs of rows that point at each other, before you ever deploy the file.</p>
+    </div>
+    <div class="rounded-2xl border bg-white p-5" style="border-color:var(--line)">
+      <h3 class="font-display font-semibold mb-1.5">Can I redirect a whole list of URLs at once?</h3>
+      <p class="text-sm leading-relaxed" style="color:var(--muted)">Yes. Paste your list into the bulk import box with one redirect per line, written either as old,new or old new, and Redirectly converts the whole list into rows instantly. You can import a spreadsheet export from a crawl or migration plan, review the generated Apache and nginx output side by side, and download the finished file.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/gitignoregen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">.gitignore Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/htaccessgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HtaccessGen</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/nginxconf/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nginx Config Generator: Static, Proxy &amp; PHP</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/pingen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Pin Generator: Create a Secure 4</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/privacypolicy/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy Policy Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/readmeforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ReadmeForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li></ul></section>
+<footer class="border-t" style="background:var(--ink);border-color:var(--ink)">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row gap-5 sm:items-center" style="color:#F7F0E6">
+    <div>
+      <p class="font-display font-bold text-lg">Redirectly</p>
+      <p class="text-sm" style="color:#CBB99E">A free redirect rules generator that turns old → new URL lists into clean .htaccess and nginx configuration.</p>
+    </div>
+    <nav class="sm:ml-auto flex gap-4 text-sm font-semibold">
+      <a href="https://fixoraa.tech" style="color:#F7F0E6">Home</a>
+      <a href="https://fixoraa.tech" style="color:#F7F0E6">More Tools</a>
+    </nav>
+  </div>
+  <div class="border-t" style="border-color:#4A3828">
+    <p class="mx-auto max-w-6xl px-4 sm:px-6 py-4 text-sm" style="color:#CBB99E">Made by <a href="https://fixoraa.tech" style="color:#FFE8D6;text-decoration:underline">Fixoraa</a> · Redirectly is free to use with no signup and no watermark.</p>
+  </div>
+</footer>
+
+<script id="tool-logic">
+var RD = (function(){
+  function trim(s){ return String(s == null ? '' : s).trim(); }
+  function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function isSimplePath(p){ return /^[A-Za-z0-9\/._~%-]+$/.test(p); }
+  function pathOf(v){
+    v = trim(v);
+    if (/^https?:\/\//i.test(v)){
+      try { var u = new URL(v); return u.pathname || '/'; } catch(e){ return v; }
+    }
+    return v;
+  }
+  function norm(v){ return pathOf(v); }
+  function statusFor(row, globalStatus){
+    return (row.status && row.status !== 'global') ? String(row.status) : String(globalStatus || '301');
+  }
+  function validRows(rows){
+    return (rows || []).filter(function(r){ return trim(r.old) !== '' && trim(r.new) !== ''; });
+  }
+  function validate(rows, mode){
+    var warnings = [];
+    var list = rows || [];
+    var counts = {}, map = {}, i, r, o, n;
+    for (i = 0; i < list.length; i++){
+      r = list[i]; o = norm(r.old); n = norm(r.new);
+      if (trim(r.old) !== '' && trim(r.new) !== ''){ counts[o] = (counts[o] || 0) + 1; if (!(o in map)) map[o] = n; }
+    }
+    for (i = 0; i < list.length; i++){
+      r = list[i];
+      var hasOld = trim(r.old) !== '', hasNew = trim(r.new) !== '';
+      if (hasOld && !hasNew) warnings.push('Row ' + (i + 1) + ' is incomplete: "' + trim(r.old) + '" has no destination.');
+      if (!hasOld && hasNew) warnings.push('Row ' + (i + 1) + ' is incomplete: "' + trim(r.new) + '" has no source.');
+      if (mode === 'paths' && hasOld && !/^https?:\/\//i.test(trim(r.old)) && trim(r.old).charAt(0) !== '/'){
+        warnings.push('Missing leading slash: "' + trim(r.old) + '" should start with / in Paths mode.');
+      }
+    }
+    var seenDup = {};
+    for (i = 0; i < list.length; i++){
+      o = norm(list[i].old);
+      if (counts[o] > 1 && !seenDup[o]){ seenDup[o] = true; warnings.push('Duplicate source: ' + o + ' appears ' + counts[o] + ' times — the server uses only the first matching rule.'); }
+    }
+    var seenLoop = {};
+    for (i = 0; i < list.length; i++){
+      r = list[i]; o = norm(r.old); n = norm(r.new);
+      if (trim(r.old) === '' || trim(r.new) === '') continue;
+      if (o === n){ warnings.push('Self-redirect loop: ' + o + ' redirects to itself.'); continue; }
+      if (map[n] === o && !seenLoop[n + '|' + o]){
+        seenLoop[o + '|' + n] = true;
+        warnings.push('Redirect loop: ' + o + ' -> ' + n + ' -> ' + o + ' — these two rules point at each other.');
+      } else if (map[n] && map[n] !== o){
+        warnings.push('Redirect chain: ' + o + ' -> ' + n + ' -> ' + map[n] + ' takes two hops; point ' + o + ' directly at ' + map[n] + '.');
+      }
+    }
+    return warnings;
+  }
+  function apache(opts){
+    var rows = validRows(opts.rows), p = opts.presets || {}, i, r;
+    var lines = ['# Redirectly - .htaccess redirect rules',
+      '# Model: simple paths use mod_alias Redirect (literal match, no regex).',
+      '# Paths needing pattern matching use RewriteRule with an escaped pattern.'];
+    var needsRewrite = !!(p.https || p.www || p.slash) || rows.some(function(x){ return !isSimplePath(norm(x.old)); });
+    if (needsRewrite){ lines.push('', 'RewriteEngine On'); }
+    if (p.https){
+      lines.push('', '# Preset: force HTTPS',
+        'RewriteCond %{HTTPS} off',
+        'RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]');
+    }
+    if (p.www === 'nonwww'){
+      lines.push('', '# Preset: www -> non-www',
+        'RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]',
+        'RewriteRule ^(.*)$ ' + (p.https ? 'https' : '%{REQUEST_SCHEME}') + '://%1/$1 [R=301,L]');
+    } else if (p.www === 'www'){
+      lines.push('', '# Preset: non-www -> www',
+        'RewriteCond %{HTTP_HOST} !^www\\. [NC]',
+        'RewriteRule ^(.*)$ ' + (p.https ? 'https' : '%{REQUEST_SCHEME}') + '://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]');
+    }
+    if (p.slash === 'add'){
+      lines.push('', '# Preset: enforce trailing slash',
+        'RewriteCond %{REQUEST_FILENAME} !-f',
+        'RewriteCond %{REQUEST_FILENAME} !-d',
+        'RewriteRule ^(.*[^/])$ /$1/ [R=301,L]');
+    } else if (p.slash === 'remove'){
+      lines.push('', '# Preset: remove trailing slash',
+        'RewriteCond %{REQUEST_FILENAME} !-d',
+        'RewriteRule ^(.+)/$ /$1 [R=301,L]');
+    }
+    if (rows.length){
+      lines.push('', '# Page redirects (old -> new)');
+      for (i = 0; i < rows.length; i++){
+        r = rows[i];
+        var st = statusFor(r, opts.globalStatus), oldP = norm(r.old), tgt = trim(r.new);
+        if (isSimplePath(oldP)){
+          lines.push('Redirect ' + st + ' ' + oldP + ' ' + tgt);
+        } else {
+          lines.push('RewriteRule ^' + escRe(oldP.replace(/^\//, '')) + '$ ' + tgt + ' [R=' + st + ',L]');
+        }
+      }
+    }
+    return lines.join('\n');
+  }
+  function nginx(opts){
+    var rows = validRows(opts.rows), p = opts.presets || {}, i, r;
+    var domain = trim(opts.domain) || 'example.com';
+    var lines = ['# Redirectly - nginx redirect rules',
+      '# Place these lines inside the server block for ' + domain + ', then run: nginx -t && systemctl reload nginx',
+      '# Model: 301/302 use rewrite with the source escaped for regex context;',
+      '# 307/308 use exact-match location blocks with return (rewrite has no flag for them).'];
+    if (p.https){
+      lines.push('', '# Preset: force HTTPS - put this return in the listen 80 server block',
+        'return 301 https://$host$request_uri;');
+    }
+    if (p.www === 'nonwww'){
+      lines.push('', '# Preset: www -> non-www',
+        'if ($host = www.' + domain + ') {',
+        '  return 301 ' + (p.https ? 'https' : '$scheme') + '://' + domain + '$request_uri;',
+        '}');
+    } else if (p.www === 'www'){
+      lines.push('', '# Preset: non-www -> www',
+        'if ($host = ' + domain + ') {',
+        '  return 301 ' + (p.https ? 'https' : '$scheme') + '://www.' + domain + '$request_uri;',
+        '}');
+    }
+    if (p.slash === 'add'){
+      lines.push('', '# Preset: enforce trailing slash',
+        'rewrite ^/(.*[^/])$ /$1/ permanent;');
+    } else if (p.slash === 'remove'){
+      lines.push('', '# Preset: remove trailing slash',
+        'rewrite ^/(.+)/$ /$1 permanent;');
+    }
+    if (rows.length){
+      lines.push('', '# Page redirects (old -> new)');
+      for (i = 0; i < rows.length; i++){
+        r = rows[i];
+        var st = statusFor(r, opts.globalStatus), oldP = norm(r.old), tgt = trim(r.new);
+        if (st === '301'){ lines.push('rewrite ^' + escRe(oldP) + '$ ' + tgt + ' permanent;'); }
+        else if (st === '302'){ lines.push('rewrite ^' + escRe(oldP) + '$ ' + tgt + ' redirect;'); }
+        else { lines.push('location = ' + oldP + ' { return ' + st + ' ' + tgt + '; }'); }
+      }
+    }
+    return lines.join('\n');
+  }
+  function parseBulk(text){
+    var out = [];
+    String(text || '').split(/\r?\n/).forEach(function(line){
+      line = trim(line);
+      if (!line || line.charAt(0) === '#') return;
+      var parts = null;
+      if (line.indexOf(',') !== -1){ parts = line.split(','); }
+      else if (line.indexOf('\t') !== -1){ parts = line.split('\t'); }
+      else { parts = line.split(/\s+/); }
+      parts = parts.map(trim).filter(function(x){ return x !== ''; });
+      if (parts.length >= 2) out.push({ old: parts[0], new: parts[1], status: 'global' });
+    });
+    return out;
+  }
+  function generate(opts){
+    return {
+      apache: apache(opts),
+      nginx: nginx(opts),
+      warnings: validate(opts.rows, opts.mode),
+      ruleCount: validRows(opts.rows).length
+    };
+  }
+  return { escRe: escRe, isSimplePath: isSimplePath, norm: norm, statusFor: statusFor, validate: validate, parseBulk: parseBulk, generate: generate };
+})();
+if (typeof module !== 'undefined' && module.exports){ module.exports = RD; }
+</script>
+
+<script>
+(function(){
+  var state = {
+    mode: 'paths',
+    presets: { https: true, www: 'nonwww', slash: null },
+    rows: [
+      { old: '/old-page.html', new: '/new-page.html', status: 'global' },
+      { old: '/blog/old-post', new: '/blog/new-post', status: 'global' },
+      { old: '', new: '', status: 'global' }
+    ],
+    tab: 'apache'
+  };
+  var rowsEl = document.getElementById('rows');
+
+  function makeRow(row, idx){
+    var wrap = document.createElement('div');
+    wrap.className = 'ticket p-3';
+    var grid = document.createElement('div');
+    grid.className = 'rowline';
+    var oldIn = document.createElement('input');
+    oldIn.type = 'text'; oldIn.value = row.old; oldIn.placeholder = '/old-page.html';
+    oldIn.className = 'w-full border rounded-lg px-3 py-2.5 font-mono2 text-sm bg-transparent';
+    oldIn.style.borderColor = 'var(--line)'; oldIn.setAttribute('aria-label', 'Old URL');
+    oldIn.addEventListener('input', function(){ state.rows[idx].old = oldIn.value; update(); });
+    var arrow = document.createElement('span');
+    arrow.className = 'arrowcell font-display font-bold text-center'; arrow.style.color = 'var(--teal)'; arrow.textContent = '→';
+    var newIn = document.createElement('input');
+    newIn.type = 'text'; newIn.value = row.new; newIn.placeholder = '/new-page.html';
+    newIn.className = 'w-full border rounded-lg px-3 py-2.5 font-mono2 text-sm bg-transparent';
+    newIn.style.borderColor = 'var(--line)'; newIn.setAttribute('aria-label', 'New URL');
+    newIn.addEventListener('input', function(){ state.rows[idx].new = newIn.value; update(); });
+    var sel = document.createElement('select');
+    sel.className = 'border rounded-lg px-2 py-2.5 text-sm bg-white'; sel.style.borderColor = 'var(--line)';
+    sel.setAttribute('aria-label', 'Status code for this row');
+    [['global','Use global'],['301','301'],['302','302'],['307','307'],['308','308']].forEach(function(pair){
+      var o = document.createElement('option'); o.value = pair[0]; o.textContent = pair[1];
+      if (row.status === pair[0]) o.selected = true; sel.appendChild(o);
+    });
+    sel.addEventListener('change', function(){ state.rows[idx].status = sel.value; update(); });
+    var del = document.createElement('button');
+    del.type = 'button'; del.textContent = '✕'; del.title = 'Remove this redirect';
+    del.className = 'w-9 h-9 rounded-full border text-sm'; del.style.borderColor = 'var(--line)'; del.style.color = 'var(--rust)';
+    del.addEventListener('click', function(){
+      state.rows.splice(idx, 1);
+      if (!state.rows.length) state.rows.push({ old: '', new: '', status: 'global' });
+      renderRows(); update();
+    });
+    grid.appendChild(oldIn); grid.appendChild(arrow); grid.appendChild(newIn); grid.appendChild(sel); grid.appendChild(del);
+    wrap.appendChild(grid);
+    return wrap;
+  }
+  function renderRows(){
+    rowsEl.innerHTML = '';
+    state.rows.forEach(function(row, idx){ rowsEl.appendChild(makeRow(row, idx)); });
+  }
+  function opts(){
+    return {
+      rows: state.rows,
+      globalStatus: document.getElementById('globalStatus').value,
+      mode: state.mode,
+      domain: document.getElementById('domainIn').value,
+      presets: state.presets
+    };
+  }
+  function update(){
+    var res = RD.generate(opts());
+    var text = state.tab === 'apache' ? res.apache : res.nginx;
+    document.getElementById('outPre').textContent = text;
+    document.getElementById('lineCount').textContent = text.split('\n').length + ' lines';
+    document.getElementById('ruleCount').textContent = '· ' + res.ruleCount + ' page rule' + (res.ruleCount === 1 ? '' : 's');
+    var wb = document.getElementById('warnBox'), ob = document.getElementById('okBox'), wl = document.getElementById('warnList');
+    if (res.warnings.length){
+      wb.classList.remove('hidden'); ob.classList.add('hidden');
+      wl.innerHTML = '';
+      res.warnings.forEach(function(w){ var li = document.createElement('li'); li.textContent = w; wl.appendChild(li); });
+    } else {
+      wb.classList.add('hidden');
+      if (res.ruleCount > 0) ob.classList.remove('hidden'); else ob.classList.add('hidden');
+    }
+  }
+  function setSwitch(id, on){ document.getElementById(id).setAttribute('aria-checked', on ? 'true' : 'false'); }
+  function syncSwitches(){
+    setSwitch('swHttps', state.presets.https);
+    setSwitch('swWwwOff', state.presets.www === 'nonwww');
+    setSwitch('swWwwOn', state.presets.www === 'www');
+    setSwitch('swSlashAdd', state.presets.slash === 'add');
+    setSwitch('swSlashDel', state.presets.slash === 'remove');
+  }
+  function bindSwitch(id, fn){
+    document.getElementById(id).addEventListener('click', function(){ fn(); syncSwitches(); update(); });
+  }
+  bindSwitch('swHttps', function(){ state.presets.https = !state.presets.https; });
+  bindSwitch('swWwwOff', function(){ state.presets.www = state.presets.www === 'nonwww' ? null : 'nonwww'; });
+  bindSwitch('swWwwOn', function(){ state.presets.www = state.presets.www === 'www' ? null : 'www'; });
+  bindSwitch('swSlashAdd', function(){ state.presets.slash = state.presets.slash === 'add' ? null : 'add'; });
+  bindSwitch('swSlashDel', function(){ state.presets.slash = state.presets.slash === 'remove' ? null : 'remove'; });
+
+  function syncMode(){
+    var mp = document.getElementById('modePaths'), mu = document.getElementById('modeUrls');
+    var on = 'background:var(--ink);color:#FFFBF3;border-color:var(--ink)', off = 'border-color:var(--line);background:#fff;color:var(--ink)';
+    mp.style.cssText = state.mode === 'paths' ? on : off;
+    mu.style.cssText = state.mode === 'urls' ? on : off;
+    document.getElementById('domainWrap').style.display = state.mode === 'paths' ? '' : 'none';
+  }
+  document.getElementById('modePaths').addEventListener('click', function(){ state.mode = 'paths'; syncMode(); update(); });
+  document.getElementById('modeUrls').addEventListener('click', function(){ state.mode = 'urls'; syncMode(); update(); });
+  document.getElementById('globalStatus').addEventListener('change', update);
+  document.getElementById('domainIn').addEventListener('input', update);
+  document.getElementById('addRow').addEventListener('click', function(){
+    state.rows.push({ old: '', new: '', status: 'global' }); renderRows(); update();
+  });
+  document.getElementById('bulkBtn').addEventListener('click', function(){
+    var parsed = RD.parseBulk(document.getElementById('bulkIn').value);
+    if (parsed.length){
+      state.rows = state.rows.filter(function(r){ return r.old.trim() !== '' || r.new.trim() !== ''; }).concat(parsed);
+      renderRows(); update();
+    }
+  });
+  function syncTabs(){
+    var ta = document.getElementById('tabApache'), tn = document.getElementById('tabNginx');
+    ta.classList.toggle('tab-active', state.tab === 'apache');
+    tn.classList.toggle('tab-active', state.tab === 'nginx');
+    tn.style.color = state.tab === 'nginx' ? '' : '#F7F0E6';
+    tn.style.border = state.tab === 'nginx' ? '1px solid transparent' : '1px solid #6B5744';
+  }
+  document.getElementById('tabApache').addEventListener('click', function(){ state.tab = 'apache'; syncTabs(); update(); });
+  document.getElementById('tabNginx').addEventListener('click', function(){ state.tab = 'nginx'; syncTabs(); update(); });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = document.getElementById('outPre').textContent;
+    var done = function(){ document.getElementById('copyMsg').textContent = 'Copied — paste it into your ' + (state.tab === 'apache' ? '.htaccess file.' : 'server block.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, done); } else { done(); }
+  });
+  document.getElementById('dlBtn').addEventListener('click', function(){
+    var text = document.getElementById('outPre').textContent;
+    var name = state.tab === 'apache' ? '.htaccess' : 'nginx-redirects.conf';
+    var blob = new Blob([text], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  });
+
+  renderRows(); syncSwitches(); syncMode(); syncTabs(); update();
+})();
+</script>
+</body>
+</html>

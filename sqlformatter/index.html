@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Formatter Online - Beautify &amp; Format SQL Free</title>
+<meta name="description" content="Free online SQL formatter: paste messy SQL and get clean, readable, indented queries instantly. No signup, nothing uploaded, runs in your browser.">
+<link rel="canonical" href="https://dev.fixoraa.tech/sqlformatter/">
+<meta property="og:title" content="SQL Formatter Online Free — QueryPretty">
+<meta property="og:description" content="Paste messy SQL and get a clean, readable query in one click. Keyword casing, indent sizes and a built-in SQL minifier.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dev.fixoraa.tech/sqlformatter/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;background:#FFF6EC;color:#4A2410;line-height:1.6;overflow-x:hidden}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header.site{background:#FFF6EC;border-bottom:2px solid #F5D9BE}
+  .logo-tile{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,#EA580C,#C2410C);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:19px;box-shadow:0 6px 16px rgba(194,65,12,.28);flex:none}
+  .navbtn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s,background .15s}
+  .navbtn:hover{transform:translateY(-1px)}
+  .navbtn-home{background:#fff;color:#9A3412;border:2px solid #F0C9A6}
+  .navbtn-more{background:#C2410C;color:#fff;border:2px solid #C2410C}
+  .badge{display:inline-flex;align-items:center;gap:7px;background:#FFEDD5;color:#9A3412;border:1.5px solid #FDBA74;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#EA580C}
+  h1{font-size:clamp(30px,5vw,46px);line-height:1.12;font-weight:800;color:#431407;letter-spacing:-.02em;margin:0}
+  h1 .accent{color:#C2410C}
+  .lede{font-size:17px;color:#6B3A1E;max-width:720px}
+  .panel{background:#fff;border:2px solid #F5D9BE;border-radius:20px;box-shadow:0 14px 34px rgba(154,52,18,.09)}
+  .pane-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1.5px solid #FBE7D3;background:#FFFBF5;border-radius:18px 18px 0 0}
+  .pane-title{font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9A3412}
+  .stats{font-size:12.5px;color:#8A5A38;font-family:'JetBrains Mono',monospace}
+  textarea.code{width:100%;min-height:340px;border:0;outline:none;resize:vertical;padding:16px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;line-height:1.65;color:#3B1D0B;background:#fff;border-radius:0 0 18px 18px;tab-size:2}
+  textarea.code::placeholder{color:#8A5A38}
+  textarea.code:focus{box-shadow:inset 0 0 0 3px #FDBA74}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-weight:700;font-size:15px;padding:12px 22px;cursor:pointer;border:2px solid transparent;transition:transform .15s,background .15s;font-family:'Inter',sans-serif}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(0)}
+  .btn-primary{background:#C2410C;color:#fff;box-shadow:0 8px 20px rgba(194,65,12,.3)}
+  .btn-primary:hover{background:#9A3412}
+  .btn-ghost{background:#fff;color:#9A3412;border-color:#F0C9A6}
+  .btn-ghost:hover{background:#FFF1E0}
+  .btn-small{padding:8px 14px;font-size:13.5px;border-radius:10px}
+  select.opt,input.opt{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;color:#7C2D12;background:#fff;border:2px solid #F0C9A6;border-radius:10px;padding:9px 12px;cursor:pointer}
+  select.opt:focus{outline:3px solid #FDBA74;outline-offset:1px}
+  .opt-label{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9A3412;display:block;margin-bottom:5px}
+  .check{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:#7C2D12;cursor:pointer}
+  .check input{width:18px;height:18px;accent-color:#C2410C;cursor:pointer}
+  .msg{font-size:14px;font-weight:600;min-height:22px}
+  .msg.ok{color:#166534}.msg.err{color:#B91C1C}
+  .feature{background:#fff;border:2px solid #F5D9BE;border-radius:16px;padding:20px}
+  .feature h3{margin:0 0 6px;font-size:16px;color:#431407}
+  .feature p{margin:0;font-size:14.5px;color:#6B3A1E}
+  article.seo h2{font-size:26px;font-weight:800;color:#431407;margin:38px 0 12px;letter-spacing:-.01em}
+  article.seo h3{font-size:19px;font-weight:700;color:#7C2D12;margin:26px 0 8px}
+  article.seo p{font-size:16.5px;color:#55301A;margin:0 0 16px}
+  article.seo ul{margin:0 0 16px;padding-left:22px;color:#55301A;font-size:16.5px}
+  article.seo li{margin-bottom:7px}
+  article.seo code{font-family:'JetBrains Mono',monospace;font-size:14.5px;background:#FFEDD5;color:#9A3412;padding:2px 7px;border-radius:6px}
+  .faq-item{background:#fff;border:2px solid #F5D9BE;border-radius:16px;padding:20px 22px;margin-bottom:14px}
+  .faq-item h3{margin:0 0 8px;font-size:17px;color:#431407}
+  .faq-item p{margin:0;color:#55301A;font-size:15.5px}
+  footer.site{background:#431407;color:#FED7AA;margin-top:64px}
+  footer.site a{color:#FFEDD5;font-weight:600}
+  footer.site a:hover{color:#fff}
+  @media (max-width:760px){
+    textarea.code{min-height:230px;font-size:13.5px}
+    .navbtn{padding:8px 13px;font-size:13px}
+    .btn{width:100%}
+    .btn-small{width:auto}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "QueryPretty SQL Formatter",
+  "url": "https://dev.fixoraa.tech/sqlformatter/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "description": "Free online SQL formatter, beautifier and minifier. Format SQL queries with keyword casing and indentation options, entirely in your browser.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this SQL formatter really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. QueryPretty is completely free with unlimited usage. There is no signup, no paywall and no watermark, and you can format as many queries as you like." } },
+    { "@type": "Question", "name": "Does my SQL get uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Formatting and minifying happen entirely in your browser with JavaScript. Your queries, table names and data never leave your device, which makes the tool safe for internal and production SQL." } },
+    { "@type": "Question", "name": "Which SQL dialects does the formatter support?", "acceptedAnswer": { "@type": "Answer", "text": "QueryPretty handles standard SQL used by MySQL, PostgreSQL, SQLite, SQL Server and Oracle, including joins, subqueries, CASE expressions and common table expressions (WITH ... AS). Vendor-specific syntax is preserved as-is while the surrounding structure is formatted." } },
+    { "@type": "Question", "name": "What is the difference between formatting and minifying SQL?", "acceptedAnswer": { "@type": "Answer", "text": "Formatting (beautifying) adds line breaks and indentation so people can read the query easily. Minifying does the opposite: it removes unnecessary whitespace and comments to produce the shortest valid query, which is handy for embedding SQL in code, config files or URLs." } },
+    { "@type": "Question", "name": "Will formatting change what my query does?", "acceptedAnswer": { "@type": "Answer", "text": "No. The formatter only changes whitespace and, if you choose, the casing of SQL keywords. String literals, quoted identifiers and numbers are kept exactly as you typed them, so the meaning of the query is unchanged." } },
+    { "@type": "Question", "name": "Can I format a query with a subquery or CTE?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Subqueries in parentheses and WITH ... AS common table expressions are indented as nested blocks, and CASE ... WHEN ... THEN ... END expressions are broken onto their own lines so complex queries stay readable." } }
+  ]
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SQL Formatter Online - Free SQL Beautifier Tool">
+<meta name="twitter:description" content="Beautify SQL queries free in one click: proper indentation, keyword casing and readable structure. No signup, your queries stay in your browser.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "SQL Formatter Online", "item": "https://dev.fixoraa.tech/sqlformatter/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:16px;padding-bottom:16px;flex-wrap:wrap">
+    <a href="https://dev.fixoraa.tech/sqlformatter/" style="display:flex;align-items:center;gap:12px;text-decoration:none">
+      <span class="logo-tile" aria-hidden="true">{ }</span>
+      <span>
+        <span style="display:block;font-weight:800;font-size:21px;color:#431407;line-height:1.1">QueryPretty</span>
+        <span style="display:block;font-size:12.5px;font-weight:600;color:#9A3412">SQL Formatter &amp; Beautifier</span>
+      </span>
+    </a>
+    <nav style="display:flex;gap:10px;flex-wrap:wrap" aria-label="Main">
+      <a class="navbtn navbtn-home" href="https://fixoraa.tech">Home</a>
+      <a class="navbtn navbtn-more" href="https://fixoraa.tech">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section style="padding:34px 0 8px;text-align:left">
+    <span class="badge"><span class="dot"></span>Unlimited Free Usage</span>
+    <h1 style="margin-top:16px">SQL Formatter — make any query <span class="accent">beautiful</span> in one click</h1>
+    <p class="lede" style="margin-top:14px">Paste a messy, one-line SQL query and QueryPretty turns it into clean, indented, easy-to-read code. Choose keyword casing and indent size, or flip to minify mode when you need the shortest possible query. Everything runs in your browser — your SQL is never uploaded.</p>
+  </section>
+
+  <section aria-label="SQL formatter tool" style="padding:22px 0 6px">
+    <div class="panel" style="padding:18px;margin-bottom:18px">
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end">
+        <div>
+          <label class="opt-label" for="caseOpt">Keyword casing</label>
+          <select class="opt" id="caseOpt">
+            <option value="upper" selected>UPPERCASE</option>
+            <option value="lower">lowercase</option>
+            <option value="preserve">Preserve as typed</option>
+          </select>
+        </div>
+        <div>
+          <label class="opt-label" for="indentOpt">Indent size</label>
+          <select class="opt" id="indentOpt">
+            <option value="2" selected>2 spaces</option>
+            <option value="4">4 spaces</option>
+            <option value="8">8 spaces</option>
+          </select>
+        </div>
+        <label class="check" style="padding-bottom:10px"><input type="checkbox" id="liveOpt" checked> Format as I type</label>
+        <div style="flex:1"></div>
+        <button class="btn btn-ghost btn-small" id="sampleBtn" type="button">Try a sample query</button>
+        <button class="btn btn-ghost btn-small" id="clearBtn" type="button">Clear</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:18px" id="paneGrid">
+      <div class="panel">
+        <div class="pane-head">
+          <span class="pane-title">Your SQL</span>
+          <span class="stats" id="inStats">0 chars · 0 lines</span>
+        </div>
+        <label class="sr-only" for="sqlIn" style="position:absolute;left:-9999px">Paste your SQL query</label>
+        <textarea class="code" id="sqlIn" spellcheck="false" placeholder="Paste your SQL here, for example:&#10;select id,name from users where age&gt;18 order by name"></textarea>
+      </div>
+      <div class="panel">
+        <div class="pane-head">
+          <span class="pane-title">Formatted result</span>
+          <span class="stats" id="outStats">0 chars · 0 lines</span>
+        </div>
+        <label for="sqlOut" style="position:absolute;left:-9999px">Formatted SQL output</label>
+        <textarea class="code" id="sqlOut" spellcheck="false" readonly placeholder="Your beautifully formatted SQL will appear here…"></textarea>
+      </div>
+    </div>
+    <style>@media (min-width:900px){#paneGrid{grid-template-columns:1fr 1fr !important}}</style>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center">
+      <button class="btn btn-primary" id="formatBtn" type="button">Format SQL</button>
+      <button class="btn btn-ghost" id="minifyBtn" type="button">Minify / compress</button>
+      <button class="btn btn-ghost" id="copyBtn" type="button">Copy result</button>
+      <button class="btn btn-ghost" id="downloadBtn" type="button">Download .sql</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite" style="margin-top:12px"></p>
+  </section>
+
+  <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:26px 0 6px" aria-label="Features">
+    <div class="feature"><h3>Private by design</h3><p>Formatting happens 100% in your browser. Production queries, table names and literals never leave your device.</p></div>
+    <div class="feature"><h3>Joins, CTEs &amp; subqueries</h3><p>Nested blocks, CASE expressions and WITH … AS common table expressions are indented as proper nested structure.</p></div>
+    <div class="feature"><h3>Formatter + minifier</h3><p>Beautify for humans, or compress to a single line for embedding in code, config files and log lines.</p></div>
+    <div class="feature"><h3>Your style, kept</h3><p>Uppercase, lowercase or preserve keyword casing, with 2, 4 or 8-space indentation to match your team style guide.</p></div>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <article class="seo" id="article" style="max-width:820px;margin:0 auto;padding-top:18px">
+    <h2>Why a good SQL formatter matters</h2>
+    <p>Every developer has met the query: a single line, four hundred characters long, copied out of a log file, an ORM debug console or a colleague's chat message. Somewhere inside that wall of text there is a join, two subqueries and a <code>CASE</code> expression, but finding them means squinting, scrolling sideways and mentally re-indenting clause by clause. A SQL formatter — also called a SQL beautifier — does that mechanical work instantly. Paste the query, click once, and the structure appears: each clause on its own line, selected columns listed one per line, nested blocks indented to show exactly what belongs to what.</p>
+    <p>QueryPretty is a free online SQL formatter built for that moment. It runs entirely in your browser, so you can safely format production queries without sending table names, column names or literal values to somebody else's server. There is no signup, no usage limit and no watermark on the output — format one query or five hundred, the result is yours to copy straight back into your editor, your migration file or your pull request.</p>
+
+    <h2>How to format a SQL query online</h2>
+    <p>Using the tool takes three steps. First, paste your SQL into the left pane — it can be a single statement or several separated by semicolons. Second, pick your style: keyword casing (UPPERCASE, lowercase, or preserve exactly what you typed) and an indent size of 2, 4 or 8 spaces. Third, click <strong>Format SQL</strong>, or simply leave “Format as I type” switched on and watch the right pane update live. When the result looks right, copy it with one click or download it as a <code>.sql</code> file.</p>
+    <p>If you want to see what the formatter can do before trusting it with your own code, click <strong>Try a sample query</strong>. The sample is a deliberately ugly one-liner containing a common table expression, a join, a <code>CASE</code> expression, grouping and ordering — the kind of query that is painful to read raw and trivial to review once formatted.</p>
+
+    <h2>What the beautifier understands</h2>
+    <p>A naive formatter that only inserts line breaks before a handful of keywords falls apart on real queries. QueryPretty tokenizes your SQL properly, which means it knows the difference between a keyword and the same word inside a string literal: <code>WHERE note = 'select from where'</code> keeps its literal untouched while the real keywords around it are cased and indented. Quoted identifiers in double quotes, backticks or square brackets are preserved exactly, as are numbers and comments.</p>
+    <h3>Clauses, joins and conditions</h3>
+    <p>The major clauses — <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>, <code>LIMIT</code> and <code>OFFSET</code> — each start on a fresh line. Selected columns are listed one per line so you can scan, reorder or comment out a column without disturbing its neighbours. Joins (<code>INNER JOIN</code>, <code>LEFT JOIN</code>, <code>RIGHT JOIN</code>, <code>FULL JOIN</code>, <code>CROSS JOIN</code>) get their own lines with their <code>ON</code> conditions attached, and <code>AND</code> / <code>OR</code> conditions in a <code>WHERE</code> clause are indented one level so the logic of a filter is visible at a glance. The <code>AND</code> inside a <code>BETWEEN … AND …</code> range is smart enough to stay on the same line, because splitting a range across lines would make it harder, not easier, to read.</p>
+    <h3>Subqueries, CTEs and CASE expressions</h3>
+    <p>Nested structure is where formatting earns its keep. When a parenthesised block contains a <code>SELECT</code>, QueryPretty treats it as a subquery: the opening parenthesis stays with the outer clause, the inner query is indented one level deeper, and the closing parenthesis returns to the outer level with its alias. Common table expressions written as <code>WITH name AS ( … )</code> get the same treatment, so a chain of CTEs reads like a list of named steps. <code>CASE</code> expressions break into <code>WHEN … THEN …</code> lines with <code>ELSE</code> and <code>END</code> aligned, turning a dense conditional into a small table you can verify branch by branch.</p>
+
+    <h2>Keyword casing and indentation: matching your team style</h2>
+    <p>Teams argue about SQL style the way they argue about tabs versus spaces, and the honest answer is that consistency matters more than the specific choice. Uppercase keywords are the classic convention: they make the skeleton of a query stand out from table and column names, which is why most style guides and textbooks use them. Lowercase keywords are increasingly popular in modern codebases, especially where SQL is embedded in application code and a quieter look is preferred. Preserve mode is for when you only want the indentation fixed and would rather keep the author's original casing — useful when reformatting a file under version control and you want the diff to stay as small as possible.</p>
+    <p>Indentation works the same way. Two spaces keep deep nesting compact; four spaces match most programming languages and make nesting levels unmistakable; eight spaces suit very wide monitors and printed listings. Whichever you choose, applying it uniformly is the point: when every query in a codebase is formatted the same way, reviewers stop spending attention on layout and spend it on logic instead, and diffs show only the lines that actually changed.</p>
+
+    <h2>The SQL minifier: when smaller is better</h2>
+    <p>Sometimes readability is not the goal. A query embedded in a JSON config, passed as a command-line argument, stored in an environment variable or printed into a log line is easier to handle as a single compact line. The <strong>Minify / compress</strong> button removes unnecessary whitespace and comments while keeping exactly the spaces SQL needs to stay valid — between two words, for example, but not around operators, commas or parentheses. The result is the shortest faithful version of your query. Minifying is also a quick way to compare two queries: minify both, and any remaining difference is a real difference in logic, not in layout.</p>
+    <p>One caution: because minifying strips comments, keep your formatted, commented version as the source of truth in version control, and treat the minified form as a build artefact for wherever it needs to be pasted.</p>
+
+    <h2>Formatting SQL from logs, ORMs and other tools</h2>
+    <p>Most ugly SQL is not written by humans; it is emitted by machines. ORMs such as Hibernate, Entity Framework and Django's ORM generate correct but unreadable statements, database logs flatten queries onto one line, and monitoring tools truncate whitespace to save space. Pasting that output into a formatter is the fastest way to answer the questions that actually matter during debugging: which tables are involved, what is being filtered, is that join the one I expected, and where does the subquery end? Once the structure is visible, the bug usually is too.</p>
+    <p>The same trick helps in code review. When a pull request contains a long query assembled from string concatenation, formatting the final SQL — not the fragments — shows reviewers what will really run against the database. And when you are learning SQL, formatting example queries from documentation and then reading them clause by clause is a genuinely effective way to build intuition for how <code>GROUP BY</code>, <code>HAVING</code> and window-like patterns fit together.</p>
+
+    <h2>Privacy: your queries never leave your browser</h2>
+    <p>SQL often contains sensitive information even when the data itself is not included: internal table names reveal system design, literal values can include customer emails or account numbers, and a query pasted from a production incident may describe exactly the thing your team would rather not publish. Many online formatters send your text to a server to process it. QueryPretty does not. The tokenizer and formatter are plain JavaScript running on your own machine; once the page has loaded, you could disconnect from the internet and the tool would keep working. That makes it safe for internal, production and client SQL alike.</p>
+
+    <h2>Honest limits of automatic formatting</h2>
+    <p>No formatter can rescue a query whose logic is tangled, and QueryPretty does not try to rewrite your SQL — it will not add aliases, reorder joins, suggest indexes or check that your tables exist. Vendor-specific syntax beyond standard SQL is preserved as written while the surrounding structure is formatted, so exotic dialect features may not receive bespoke indentation. Very long <code>INSERT</code> value lists and DDL statements such as <code>CREATE TABLE</code> are kept compact rather than exploded column by column. Think of the tool as a tireless typesetter: it makes the query you wrote readable, faithfully and instantly, and leaves the thinking to you.</p>
+    <p>Whether you need to format a SQL query online for a code review, beautify an ORM-generated statement while debugging, or minify SQL for a config file, QueryPretty gives you a clean result in one click — free, unlimited, and private. Bookmark it next to your database console; the next four-hundred-character one-liner is only a matter of time.</p>
+  </article>
+
+  <section style="max-width:820px;margin:0 auto;padding:34px 0 10px" aria-label="Frequently asked questions">
+    <h2 style="font-size:26px;font-weight:800;color:#431407;margin:0 0 18px">Frequently asked questions</h2>
+    <div class="faq-item"><h3>Is this SQL formatter really free?</h3><p>Yes. QueryPretty is completely free with unlimited usage. There is no signup, no paywall and no watermark, and you can format as many queries as you like.</p></div>
+    <div class="faq-item"><h3>Does my SQL get uploaded to a server?</h3><p>No. Formatting and minifying happen entirely in your browser with JavaScript. Your queries, table names and data never leave your device, which makes the tool safe for internal and production SQL.</p></div>
+    <div class="faq-item"><h3>Which SQL dialects does the formatter support?</h3><p>QueryPretty handles standard SQL used by MySQL, PostgreSQL, SQLite, SQL Server and Oracle, including joins, subqueries, CASE expressions and common table expressions (WITH ... AS). Vendor-specific syntax is preserved as-is while the surrounding structure is formatted.</p></div>
+    <div class="faq-item"><h3>What is the difference between formatting and minifying SQL?</h3><p>Formatting (beautifying) adds line breaks and indentation so people can read the query easily. Minifying does the opposite: it removes unnecessary whitespace and comments to produce the shortest valid query, which is handy for embedding SQL in code, config files or URLs.</p></div>
+    <div class="faq-item"><h3>Will formatting change what my query does?</h3><p>No. The formatter only changes whitespace and, if you choose, the casing of SQL keywords. String literals, quoted identifiers and numbers are kept exactly as you typed them, so the meaning of the query is unchanged.</p></div>
+    <div class="faq-item"><h3>Can I format a query with a subquery or CTE?</h3><p>Yes. Subqueries in parentheses and WITH ... AS common table expressions are indented as nested blocks, and CASE ... WHEN ... THEN ... END expressions are broken onto their own lines so complex queries stay readable.</p></div>
+  </section>
+</div>
+
+<section data-seo-expand="1" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem;line-height:1.7"><h2>SQL Formatter: Make Any Query Readable in One Click</h2>
+<p>QueryPretty beautifies SQL in your browser, turning the four-hundred-character one-liner from a log file or ORM console into structured, indented code. Paste a single statement or several separated by semicolons, choose keyword casing and an indent of two, four or eight spaces, and format on demand or live as you type. Copy the result with one click or download it as a .sql file. A deliberately ugly sample query, complete with a common table expression, join, CASE expression, grouping and ordering, lets you see the transformation before trusting it with your own code.</p>
+<h3>Structure you can review</h3>
+<ul>
+<li>Major clauses such as SELECT, FROM, WHERE, GROUP BY and ORDER BY each start a fresh line.</li>
+<li>Selected columns list one per line, so reordering or commenting one out disturbs nothing else.</li>
+<li>Joins keep their ON conditions attached, and AND or OR filters indent to show the logic.</li>
+<li>Subqueries, WITH clauses and CASE branches nest visibly instead of hiding in a wall of text.</li>
+</ul>
+<h3>It respects what must not change</h3>
+<p>The formatter tokenizes properly, so a keyword inside a string literal stays untouched while real keywords around it are cased and indented. Quoted identifiers in double quotes, backticks or square brackets are preserved exactly, as are numbers and comments. Formatting changes whitespace and, only if you ask, keyword casing; the meaning of the query is unchanged. Standard SQL from MySQL, PostgreSQL, SQLite, SQL Server and Oracle is handled, with vendor-specific syntax preserved as written.</p>
+<h3>Minify when smaller wins</h3>
+<p>For a query embedded in JSON config, an environment variable or a log line, the minify button strips unnecessary whitespace and comments down to the shortest valid form. Keep the formatted, commented version as your source of truth in version control and treat the minified text as a build artefact. Because everything runs locally, production table names and literal values never leave your machine, so internal and client queries are safe to paste.</p>
+<p>Format it, read the logic clause by clause, and send reviewers a query they can actually judge.</p>
+<h3>Formatting as a debugging step</h3><p>When a generated query returns the wrong rows, formatting it is often the fastest diagnosis: the joins show which tables are really involved, the indented conditions expose a missing bracket in the filter logic, and a subquery that looked like a column suddenly stands out as a nested block.</p></section>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/sqlpolish/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SQLPolish</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/sqlbuild/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SqlBuild</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/csvjson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CsvJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsonpath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSONPath</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsformat/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSFormat</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/xmlescape/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">XMLEscape</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/tablemd/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TableMD</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/regexrex/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RegexRex</a></li></ul></section>
+<footer class="site">
+  <div class="wrap" style="padding-top:38px;padding-bottom:38px;display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between">
+    <div style="max-width:420px">
+      <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px">
+        <span class="logo-tile" aria-hidden="true">{ }</span>
+        <strong style="font-size:19px;color:#FFF7ED">QueryPretty</strong>
+      </div>
+      <p style="margin:0;font-size:14.5px">A free SQL formatter, beautifier and minifier that runs privately in your browser — no signup, no limits.</p>
+    </div>
+    <nav aria-label="Footer" style="display:flex;flex-direction:column;gap:9px;font-size:15px">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+      <a href="https://dev.fixoraa.tech/sqlformatter/">SQL Formatter</a>
+    </nav>
+  </div>
+  <div style="border-top:1px solid #7C2D12">
+    <div class="wrap" style="padding-top:16px;padding-bottom:16px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between">
+      <span>© 2026 QueryPretty. Format SQL beautifully, free forever.</span>
+      <span>Made by <a href="https://fixoraa.tech">Fixoraa</a></span>
+    </div>
+  </div>
+</footer>
+
+<script id="qp-lib">
+(function (global) {
+  'use strict';
+  var KEYWORDS = ('SELECT FROM WHERE GROUP BY ORDER HAVING LIMIT OFFSET JOIN INNER LEFT RIGHT FULL OUTER CROSS ON AND OR NOT IN IS NULL LIKE BETWEEN EXISTS CASE WHEN THEN ELSE END AS DISTINCT ALL UNION INTERSECT EXCEPT INSERT INTO VALUES UPDATE SET DELETE CREATE TABLE DROP ALTER ADD PRIMARY KEY FOREIGN REFERENCES INDEX VIEW WITH RECURSIVE RETURNING CONFLICT DO NOTHING ASC DESC NULLS FIRST LAST OVER PARTITION ROWS RANGE UNBOUNDED PRECEDING FOLLOWING CURRENT ROW WINDOW FILTER WITHIN ROLLUP CUBE GROUPING SETS PIVOT TOP PERCENT TIES FETCH ONLY FOR SHARE NOWAIT SKIP LOCKED CAST EXTRACT INTERVAL TRUE FALSE UNKNOWN ANY SOME SIMILAR ESCAPE COLLATE USING NATURAL MATERIALIZED TEMP TEMPORARY IF EXISTS CASCADE RESTRICT CONSTRAINT UNIQUE CHECK DEFAULT GENERATED ALWAYS IDENTITY SEQUENCE SCHEMA DATABASE GRANT REVOKE BEGIN COMMIT ROLLBACK TRANSACTION SAVEPOINT').split(' ');
+  var KW = {};
+  KEYWORDS.forEach(function (k) { KW[k] = true; });
+
+  function tokenize(sql) {
+    var tokens = [], i = 0, n = sql.length;
+    while (i < n) {
+      var c = sql[i];
+      if (c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f') { i++; continue; }
+      if (c === '-' && sql[i + 1] === '-') {
+        var j = sql.indexOf('\n', i); if (j === -1) j = n;
+        tokens.push({ type: 'comment', value: sql.slice(i, j).trim() }); i = j; continue;
+      }
+      if (c === '/' && sql[i + 1] === '*') {
+        var k = sql.indexOf('*/', i + 2); k = (k === -1) ? n : k + 2;
+        tokens.push({ type: 'comment', value: sql.slice(i, k) }); i = k; continue;
+      }
+      if (c === "'") {
+        var s = i + 1;
+        while (s < n) { if (sql[s] === "'") { if (sql[s + 1] === "'") { s += 2; continue; } s++; break; } s++; }
+        tokens.push({ type: 'string', value: sql.slice(i, s) }); i = s; continue;
+      }
+      if (c === '"' || c === '`') {
+        var q = sql.indexOf(c, i + 1); q = (q === -1) ? n : q + 1;
+        tokens.push({ type: 'quoted', value: sql.slice(i, q) }); i = q; continue;
+      }
+      if (c === '[') {
+        var b = sql.indexOf(']', i + 1); b = (b === -1) ? n : b + 1;
+        tokens.push({ type: 'quoted', value: sql.slice(i, b) }); i = b; continue;
+      }
+      if (/[0-9]/.test(c) || (c === '.' && /[0-9]/.test(sql[i + 1] || ''))) {
+        var m = /^[0-9]*\.?[0-9]+([eE][+-]?[0-9]+)?/.exec(sql.slice(i));
+        tokens.push({ type: 'number', value: m[0] }); i += m[0].length; continue;
+      }
+      if (/[A-Za-z_@#]/.test(c)) {
+        var w = /^[A-Za-z_@#][A-Za-z0-9_$#]*/.exec(sql.slice(i));
+        tokens.push({ type: 'word', value: w[0] }); i += w[0].length; continue;
+      }
+      var two = sql.slice(i, i + 2);
+      if (['<=', '>=', '<>', '!=', '||', '::', ':='].indexOf(two) !== -1) {
+        tokens.push({ type: 'op', value: two }); i += 2; continue;
+      }
+      tokens.push({ type: 'punct', value: c }); i++;
+    }
+    return tokens;
+  }
+
+  function caseWord(tok, mode) {
+    if (tok.type !== 'word') return tok.value;
+    var up = tok.value.toUpperCase();
+    if (!KW[up]) return tok.value;
+    if (mode === 'upper') return up;
+    if (mode === 'lower') return up.toLowerCase();
+    return tok.value;
+  }
+
+  var JOIN_STARTS = { JOIN: 1, INNER: 1, LEFT: 1, RIGHT: 1, FULL: 1, CROSS: 1 };
+  var CLAUSES = { FROM: 1, WHERE: 1, HAVING: 1, LIMIT: 1, OFFSET: 1, VALUES: 1, SET: 1, RETURNING: 1, WINDOW: 1, UNION: 1, INTERSECT: 1, EXCEPT: 1, FETCH: 1, FOR: 1 };
+
+  function formatSQL(sql, opts) {
+    opts = opts || {};
+    var mode = opts.keywordCase || 'upper';
+    var indentUnit = ' '.repeat(opts.indentSize || 2);
+    var tokens = tokenize(String(sql || ''));
+    if (!tokens.length) return '';
+    var lines = [], cur = null, curLevel = 0;
+    var depth = 0, caseStack = [], parenStack = [];
+    var selectList = false, expectItem = false, betweenPending = 0;
+    var prev = null;
+
+    function flush() { if (cur !== null && cur.trim() !== '') lines.push(indentUnit.repeat(Math.max(0, curLevel)) + cur.trim()); cur = null; }
+    function startLine(level, text) { flush(); curLevel = level; cur = text; }
+    function append(text, tok) {
+      if (cur === null) { curLevel = depth; cur = text; prev = tok; return; }
+      var noSpace = false;
+      if (text === ',' || text === ';' || text === ')' || text === '.') noSpace = true;
+      if (prev && (prev.value === '(' || prev.value === '.')) noSpace = true;
+      if (text === '(' && prev && prev.type === 'word' && !KW[prev.value.toUpperCase()]) noSpace = true;
+      cur += (noSpace ? '' : ' ') + text;
+      prev = tok;
+    }
+    function wordAt(idx) {
+      var t = tokens[idx];
+      return (t && t.type === 'word') ? t.value.toUpperCase() : null;
+    }
+
+    for (var idx = 0; idx < tokens.length; idx++) {
+      var tok = tokens[idx];
+      var up = (tok.type === 'word') ? tok.value.toUpperCase() : null;
+      var text = caseWord(tok, mode);
+
+      if (tok.type === 'comment') {
+        if (tok.value.indexOf('--') === 0) { if (cur !== null) { append(text, tok); flush(); } else { startLine(depth, text); flush(); } }
+        else append(text, tok);
+        continue;
+      }
+
+      if (expectItem && up !== 'DISTINCT' && up !== 'ALL' && up !== 'TOP') {
+        startLine(depth + 1, text); expectItem = false; prev = tok;
+        if (up === 'CASE') { caseStack.push(depth + 1); flush(); }
+        continue;
+      }
+
+      if (up === 'SELECT') {
+        startLine(depth, text); selectList = true; expectItem = true; prev = tok; continue;
+      }
+      if ((up === 'GROUP' || up === 'ORDER') && wordAt(idx + 1) === 'BY') {
+        selectList = false;
+        startLine(depth, text + ' ' + caseWord(tokens[idx + 1], mode));
+        prev = tokens[idx + 1]; idx++; continue;
+      }
+      if (up === 'INSERT' && wordAt(idx + 1) === 'INTO') {
+        selectList = false; startLine(depth, text + ' ' + caseWord(tokens[idx + 1], mode)); prev = tokens[idx + 1]; idx++; continue;
+      }
+      if (up === 'DELETE' && wordAt(idx + 1) === 'FROM') {
+        selectList = false; startLine(depth, text + ' ' + caseWord(tokens[idx + 1], mode)); prev = tokens[idx + 1]; idx++; continue;
+      }
+      if (JOIN_STARTS[up]) {
+        selectList = false;
+        var joinText = text, consumed = 0;
+        var seq = [wordAt(idx + 1), wordAt(idx + 2)];
+        if (up !== 'JOIN') {
+          if (seq[0] === 'OUTER' && seq[1] === 'JOIN') { joinText += ' ' + caseWord(tokens[idx + 1], mode) + ' ' + caseWord(tokens[idx + 2], mode); consumed = 2; }
+          else if (seq[0] === 'JOIN') { joinText += ' ' + caseWord(tokens[idx + 1], mode); consumed = 1; }
+          else { append(text, tok); continue; }
+        }
+        startLine(depth, joinText); prev = tokens[idx + consumed]; idx += consumed; continue;
+      }
+      if (up === 'WITH' && depth === 0 && (cur === null || /;$/.test(cur.trim()))) {
+        startLine(depth, text); prev = tok; continue;
+      }
+      if (up === 'UPDATE' && (cur === null || /;$/.test(cur.trim()))) {
+        selectList = false; startLine(depth, text); prev = tok; continue;
+      }
+      if (CLAUSES[up]) {
+        selectList = false;
+        if (up === 'UNION' && wordAt(idx + 1) === 'ALL') {
+          startLine(depth, text + ' ' + caseWord(tokens[idx + 1], mode)); prev = tokens[idx + 1]; idx++; continue;
+        }
+        startLine(depth, text); prev = tok; continue;
+      }
+      if (up === 'BETWEEN') { betweenPending++; append(text, tok); continue; }
+      if (up === 'AND' || up === 'OR') {
+        if (up === 'AND' && betweenPending > 0) { betweenPending--; append(text, tok); continue; }
+        startLine(caseStack.length ? caseStack[caseStack.length - 1] + 2 : depth + 1, text); prev = tok; continue;
+      }
+      if (up === 'CASE') { var caseBase = (cur === null) ? depth : curLevel; append(text, tok); caseStack.push(caseBase); flush(); continue; }
+      if (up === 'WHEN' || up === 'ELSE') { startLine((caseStack.length ? caseStack[caseStack.length - 1] : depth) + 1, text); prev = tok; continue; }
+      if (up === 'END') { var endBase = caseStack.length ? caseStack.pop() : depth; startLine(endBase, text); prev = tok; continue; }
+
+      if (tok.value === '(') {
+        var nextUp = wordAt(idx + 1);
+        var isSub = (nextUp === 'SELECT' || nextUp === 'WITH');
+        append(text, tok);
+        parenStack.push(isSub);
+        if (isSub) { flush(); depth++; }
+        continue;
+      }
+      if (tok.value === ')') {
+        var wasSub = parenStack.pop();
+        if (wasSub) { flush(); depth = Math.max(0, depth - 1); startLine(depth, text); prev = tok; }
+        else append(text, tok);
+        continue;
+      }
+      if (tok.value === ',') {
+        append(text, tok);
+        if (selectList && parenStack.length === depth && caseStack.length === 0) expectItem = true;
+        continue;
+      }
+      if (tok.value === ';') { append(text, tok); flush(); selectList = false; caseStack = []; betweenPending = 0; continue; }
+
+      append(text, tok);
+    }
+    flush();
+    return lines.join('\n');
+  }
+
+  function minifySQL(sql, opts) {
+    opts = opts || {};
+    var mode = opts.keywordCase || 'preserve';
+    var tokens = tokenize(String(sql || '')).filter(function (t) { return t.type !== 'comment'; });
+    var out = '', prev = null;
+    tokens.forEach(function (tok) {
+      var text = caseWord(tok, mode);
+      if (prev) {
+        var need = false;
+        var prevWordish = /[A-Za-z0-9_$#'"\]]$/.test(prev.value);
+        var curWordish = /^[A-Za-z0-9_$#@'"\[]/.test(text);
+        if (prevWordish && curWordish) need = true;
+        if (prev.value === ')' && curWordish) need = true;
+        if (text === '(' && prev.type === 'word' && KW[prev.value.toUpperCase()]) need = true;
+        if (need) out += ' ';
+      }
+      out += text; prev = tok;
+    });
+    return out.trim();
+  }
+
+  global.QueryPretty = { formatSQL: formatSQL, minifySQL: minifySQL, tokenize: tokenize };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script>
+(function () {
+  var input = document.getElementById('sqlIn'), output = document.getElementById('sqlOut');
+  var caseOpt = document.getElementById('caseOpt'), indentOpt = document.getElementById('indentOpt');
+  var liveOpt = document.getElementById('liveOpt'), msg = document.getElementById('msg');
+  var mode = 'format';
+  var SAMPLE = "with active_users as (select id, name, city from users where last_login > '2026-01-01' and status='active'), totals as (select user_id, sum(amount) as total_spent, count(*) as orders from orders group by user_id) select u.id, u.name, u.city, t.total_spent, case when t.total_spent >= 1000 then 'gold' when t.total_spent >= 500 then 'silver' else 'bronze' end as tier from active_users u left join totals t on t.user_id = u.id where u.city in (select city from cities where country='IN') and t.total_spent between 100 and 5000 order by t.total_spent desc limit 20;";
+
+  function stats(el, target) {
+    var v = el.value;
+    document.getElementById(target).textContent = v.length + ' chars · ' + (v ? v.split('\n').length : 0) + ' lines';
+  }
+  function run(showMsg) {
+    var sql = input.value.trim();
+    stats(input, 'inStats');
+    if (!sql) {
+      output.value = ''; stats(output, 'outStats');
+      if (showMsg) { msg.className = 'msg err'; msg.textContent = 'Paste a SQL query first — or click “Try a sample query”.'; }
+      return;
+    }
+    var opts = { keywordCase: caseOpt.value, indentSize: parseInt(indentOpt.value, 10) };
+    output.value = (mode === 'minify') ? QueryPretty.minifySQL(sql, opts) : QueryPretty.formatSQL(sql, opts);
+    stats(output, 'outStats');
+    if (showMsg) {
+      msg.className = 'msg ok';
+      msg.textContent = (mode === 'minify')
+        ? 'Minified to ' + output.value.length + ' characters (comments removed).'
+        : 'Formatted into ' + output.value.split('\n').length + ' lines. Ready to copy.';
+    }
+  }
+  document.getElementById('formatBtn').addEventListener('click', function () { mode = 'format'; run(true); });
+  document.getElementById('minifyBtn').addEventListener('click', function () { mode = 'minify'; run(true); });
+  document.getElementById('sampleBtn').addEventListener('click', function () { input.value = SAMPLE; mode = 'format'; run(true); input.focus(); });
+  document.getElementById('clearBtn').addEventListener('click', function () {
+    input.value = ''; output.value = ''; msg.textContent = '';
+    stats(input, 'inStats'); stats(output, 'outStats'); input.focus();
+  });
+  document.getElementById('copyBtn').addEventListener('click', function () {
+    if (!output.value) { msg.className = 'msg err'; msg.textContent = 'Nothing to copy yet — format a query first.'; return; }
+    function done() { msg.className = 'msg ok'; msg.textContent = 'Copied to clipboard.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(output.value).then(done, function () { output.select(); document.execCommand('copy'); done(); });
+    } else { output.select(); document.execCommand('copy'); done(); }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    if (!output.value) { msg.className = 'msg err'; msg.textContent = 'Nothing to download yet — format a query first.'; return; }
+    var blob = new Blob([output.value + '\n'], { type: 'text/sql' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'formatted-query.sql';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+    msg.className = 'msg ok'; msg.textContent = 'Downloaded formatted-query.sql';
+  });
+  input.addEventListener('input', function () { stats(input, 'inStats'); if (liveOpt.checked) run(false); });
+  caseOpt.addEventListener('change', function () { run(false); });
+  indentOpt.addEventListener('change', function () { if (mode === 'format') run(false); });
+  stats(input, 'inStats'); stats(output, 'outStats');
+})();
+</script>
+</body>
+</html>

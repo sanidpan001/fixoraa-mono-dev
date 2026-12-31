@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Battery Drain Estimator: How Long Will Your Battery</title>
+<meta name="description" content="Estimate your phone battery life from battery capacity and daily usage intensity, and see the drain rate per hour before you leave the house.">
+<link rel="canonical" href="https://dev.fixoraa.tech/phonebattery/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Phone Battery Drain Estimator: How Long Will Your Battery Last?">
+<meta property="og:description" content="Estimate your phone battery life from battery capacity and daily usage intensity, and see the drain rate per hour before you leave the house.">
+<meta property="og:url" content="https://dev.fixoraa.tech/phonebattery/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PhoneBattery",
+      "url": "https://dev.fixoraa.tech/phonebattery/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Estimate your phone battery life from battery capacity and daily usage intensity, and see the drain rate per hour before you leave the house.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long should a 5000 mAh phone battery last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At moderate use of about 250 mA average draw, a 5000 mAh battery lasts around 20 hours of mixed use, though screen-on gaming or video shortens that sharply."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my battery drain faster than the estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Screen brightness, weak mobile signal, background apps, and heat all raise real draw above the average, so heavy days can drain 30 to 50 percent faster than a moderate estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does fast charging damage battery life?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Occasional fast charging is fine, but sustained heat is the real enemy. Keeping the phone cool and avoiding constant 0 to 100 percent cycles preserves long-term capacity better than avoiding fast charging alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What drains a phone battery most?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually the display, followed by video streaming, gaming, and poor signal areas where the radio works harder. Lowering brightness and using Wi-Fi instead of weak mobile data helps most."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it bad to charge my phone overnight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern phones stop at full charge and trickle safely, so overnight charging is not harmful in itself. Heat and keeping the battery at 100 percent for weeks matter more than the overnight habit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I make my phone battery last longer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Lower screen brightness, shorten screen timeout, limit background refresh for rarely used apps, and turn on battery saver on long days. Together these can add several hours of use."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF8E7; --surface:#FFFFFF; --accent:#B45309; --accent-ink:#FFFFFF;
+  --ink:#2A1E08; --muted:#5C4326; --line:#EAD9B8;
+  --display:'Fraunces',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.45rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Phone Battery Drain Estimator: How Long Will Your Battery">
+<meta name="twitter:description" content="Estimate your phone battery life from battery capacity and daily usage intensity, and see the drain rate per hour before you leave the house.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Phone Battery Drain Estimator: How Long Will Your Battery", "item": "https://dev.fixoraa.tech/phonebattery/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="PhoneBattery home">
+      <span class="fx-logo-tile" aria-hidden="true">🔋</span>
+      <span class="fx-brand">PhoneBattery</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-phonebattery-card" aria-label="PhoneBattery tool">
+<div class="tool-card"><h1>Phone Battery Drain Estimator</h1><p class="sub">Enter your battery capacity and how hard you use your phone on a typical day.</p>
+<div class="presets"><button type="button" data-preset="cap:4000,drain:250">Mid phone, moderate use</button><button type="button" data-preset="cap:5000,drain:400">Big battery, heavy use</button><button type="button" data-preset="cap:3000,drain:150">Small battery, light use</button></div>
+<div class="row"><div class="fld"><label for="cap">Battery capacity (mAh)</label><input id="cap" type="number" value="5000" min="1000" max="10000" step="100"></div>
+<div class="fld"><label for="drain">Usage intensity</label><select id="drain"><option value="150">Light — calls, messages, little video</option><option value="250" selected>Moderate — social, browsing, some video</option><option value="400">Heavy — gaming, video, hotspot</option></select></div></div>
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Estimate battery life</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter capacity and usage to see your estimated battery life.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>How long will your phone battery actually last?</h2>
+<p>A phone battery rating in milliamp-hours sounds precise, but it rarely predicts your day. A 5000 mAh battery does not deliver 5000 mAh of useful life in any simple sense, because the phone never draws power at one steady rate. The screen, the processor, the radio, and the apps all take turns, and the total depends on what you actually do. A day of calls and messages might draw an average of 150 milliamps, while an afternoon of gaming and video can average 400 milliamps or more. That is why two people with the same phone can finish the day at 40 percent and 5 percent. The estimator on this page uses that average-draw idea: divide capacity by typical draw, and you get a realistic hours figure for light, moderate, or heavy use.</p>
+<p>Understanding average draw is the key to reading any battery claim. Manufacturers quote capacity, not endurance, because endurance depends on you. Screen-on time dominates for most people, since a bright, high-refresh display can draw more than everything else combined. Video streaming adds a steady load, gaming spikes the processor and graphics, and navigation combines screen, GPS, and radio into one of the heaviest combinations. Standby is cheap by comparison, but a weak signal changes that: when your phone struggles to reach a tower, its radio boosts power and drains quietly in your pocket. Heat makes everything worse, because a hot battery delivers less usable energy and ages faster.</p>
+<h2>Why the same phone lasts different days</h2>
+<p>Your battery life varies day to day for reasons that have little to do with battery health. A day spent mostly on Wi-Fi with good signal is gentle, while a day of travel, hotspotting, and photography is brutal. Background activity matters too: apps refreshing feeds, syncing photos, and tracking location add a constant trickle that adds up over sixteen waking hours. Notifications wake the screen dozens of times, and each wake costs a little power. Even the weather plays a role, since cold temporarily reduces usable capacity and heat accelerates wear. Judging your battery by its worst day, rather than its average, gives a fairer picture of what you need.</p>
+<p>Battery health also enters the picture over time. A phone battery is a consumable part, and after two or three years it may hold only 80 percent of its original capacity. That turns a 5000 mAh battery into an effective 4000 mAh one, which is why an old phone seems to die early even though nothing else changed. Most phones now report battery health in settings, and that figure is worth checking before blaming apps. If health is below 80 percent, a battery replacement often restores the phone more cheaply than any settings tweak. Until then, treat estimates as applying to a new battery, and knock off a fifth for an aged one.</p>
+<h2>The habits that add hours</h2>
+<p>The biggest single saving is screen brightness. An automatic brightness setting that adapts to the room usually beats a fixed high brightness, and shortening the screen timeout from two minutes to thirty seconds saves dozens of needless lit minutes a day. High refresh rate displays look smooth but cost power, so dropping to a standard rate on long days is a fair trade. Dark mode helps mainly on OLED screens, where black pixels are truly off, and helps little on LCD screens. Turning off always-on display, limiting background refresh for apps you rarely open, and using Wi-Fi instead of a weak mobile signal are the next best levers, each worth a noticeable slice of the day.</p>
+<p>Charging habits shape the long term more than the daily total. Lithium batteries age fastest at extremes: sitting at 100 percent in heat, or repeatedly running to zero. Charging in smaller top-ups, roughly between 20 and 80 percent, is gentler, though it is not worth obsessing over. Overnight charging is fine on modern phones, which stop at full and trickle, but a hot pillow or a thick case trapping heat during charging is not. Fast charging is convenient and safe in moderation; its heat is the cost, so save it for when you actually need speed, and use a slower charger overnight or at your desk.</p>
+<h2>Reading the estimate honestly</h2>
+<p>Use the estimator as a planning tool, not a promise. Pick the intensity that matches your real day, not the day you wish you had, and compare the result with what you actually observe. If the estimate says twenty hours and you get fourteen, your real average draw is higher than the moderate figure, which usually means more screen time, more video, or worse signal than assumed. That gap is useful information: it tells you which habit to change. For travel days, plan for the heavy figure and carry a power bank sized to at least half your battery capacity. For ordinary days, the moderate figure is usually the honest one, and a phone that clears it with room to spare is a phone you can stop worrying about.</p>
+<table><tr><th>Battery</th><th>Light use</th><th>Moderate use</th><th>Heavy use</th></tr><tr><td>3000 mAh</td><td>20 hours</td><td>12 hours</td><td>7.5 hours</td></tr><tr><td>4000 mAh</td><td>26.7 hours</td><td>16 hours</td><td>10 hours</td></tr><tr><td>5000 mAh</td><td>33.3 hours</td><td>20 hours</td><td>12.5 hours</td></tr><tr><td>6000 mAh</td><td>40 hours</td><td>24 hours</td><td>15 hours</td></tr></table>
+<h2>When to replace a battery instead of managing it</h2>
+<p>Settings can only recover so much. If your phone dies by mid-afternoon on a light day, shuts off above 20 percent, or swells even slightly, the battery itself is the problem, and no habit fixes it. Swelling is a safety issue: stop using the phone and get it replaced promptly. For ordinary aging, compare the cost of a replacement with the value of the phone; on a phone you otherwise like, a new battery is usually the best money you can spend. After replacement, the estimator's figures apply again in full, and the daily anxiety about percentage points mostly disappears.</p>
+<ul><li>Lower brightness and shorten screen timeout for the biggest saving.</li><li>Use Wi-Fi where signal is strong instead of a weak mobile connection.</li><li>Limit background refresh for apps you rarely open.</li><li>Charge between 20 and 80 percent when convenient, and keep the phone cool.</li><li>Check battery health before blaming apps for short life.</li></ul>
+<p>Battery life is ultimately a match between capacity, draw, and habit. Capacity is fixed when you buy the phone, but draw is yours to control, and habit decides how much of the day the phone actually serves you. Estimate honestly, change one habit at a time, and measure the result over a week rather than a day. That patient approach beats chasing percentage points, and it turns a number on a spec sheet into a day that simply works.</p>
+<h2>A week-long battery audit</h2>
+<p>A single day of observation misleads, because battery life swings with travel, signal, and workload. A week-long audit gives the truth: each evening, note the battery percentage, the screen-on time shown in settings, and the rough mix of the day, such as travel, video, or mostly Wi-Fi. After seven days, patterns emerge clearly. You will see which days drain fastest and what they share, usually weak signal, long video, or a particular app running in the background. Compare the week's average with the estimator's figures, and adjust the intensity you plan for. If your average matches the heavy figure, planning for moderate use will disappoint you every busy day, while planning for heavy use and carrying a small power bank removes the anxiety entirely.</p>
+<ul><li>Record screen-on time and end-of-day percentage for seven days.</li><li>Note signal quality and travel days alongside the numbers.</li><li>Check battery usage by app in settings for surprises.</li><li>Plan travel days on the heavy figure, ordinary days on moderate.</li><li>Re-audit after a battery replacement or a major software update.</li></ul>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How long should a 5000 mAh phone battery last?</summary><p>At moderate use of about 250 mA average draw, a 5000 mAh battery lasts around 20 hours of mixed use, though screen-on gaming or video shortens that sharply.</p></details>
+<details><summary>Why does my battery drain faster than the estimate?</summary><p>Screen brightness, weak mobile signal, background apps, and heat all raise real draw above the average, so heavy days can drain 30 to 50 percent faster than a moderate estimate.</p></details>
+<details><summary>Does fast charging damage battery life?</summary><p>Occasional fast charging is fine, but sustained heat is the real enemy. Keeping the phone cool and avoiding constant 0 to 100 percent cycles preserves long-term capacity better than avoiding fast charging alone.</p></details>
+<details><summary>What drains a phone battery most?</summary><p>Usually the display, followed by video streaming, gaming, and poor signal areas where the radio works harder. Lowering brightness and using Wi-Fi instead of weak mobile data helps most.</p></details>
+<details><summary>Is it bad to charge my phone overnight?</summary><p>Modern phones stop at full charge and trickle safely, so overnight charging is not harmful in itself. Heat and keeping the battery at 100 percent for weeks matter more than the overnight habit.</p></details>
+<details><summary>How do I make my phone battery last longer?</summary><p>Lower screen brightness, shorten screen timeout, limit background refresh for rarely used apps, and turn on battery saver on long days. Together these can add several hours of use.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/wifirange/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">WiFi Coverage Range Estimator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/dlcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DlCalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/camcheck/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CamCheck</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cssfilter/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CssFilter</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/datacap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Data Cap Calculator: Days Until Your Data Runs Out</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gitaid/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GitAid</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsonpath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSONPath</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">PhoneBattery</div>
+    <p>PhoneBattery turns your battery size and usage style into a realistic hours-of-use estimate and hourly drain rate.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcPhone(cap, drain) {
+  var hours = Math.round(cap / drain * 10) / 10;
+  var pct = Math.round(drain / cap * 1000) / 10;
+  return { hours: hours, pct: pct };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+        var cap = parseFloat(document.getElementById("cap").value) || 0;
+var drain = parseFloat(document.getElementById("drain").value) || 0;
+        var bad = false; var vals = [cap,drain]; for (var k = 0; k < vals.length; k++) { if (!(vals[k] > 0)) { bad = true; } }
+        if (bad) { document.getElementById('res').textContent = 'Please enter a positive number in every field, then try again.'; return; }
+        var r = calcPhone(cap,drain);
+        var out = '<b>' + r.hours + ' hours</b> of estimated use, draining about <b>' + r.pct + '% per hour</b> at this intensity.';
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 80));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

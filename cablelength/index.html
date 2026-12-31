@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cable Signal Loss Calculator: Length vs Signal Loss by Cable</title>
+<meta name="description" content="Estimate signal loss in dB from cable length and type, and check whether the run stays within a 10 dB budget.">
+<link rel="canonical" href="https://dev.fixoraa.tech/cablelength/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cable Signal Loss Calculator: Length vs Signal Loss by Cable Type">
+<meta property="og:description" content="Estimate signal loss in dB from cable length and type, and check whether the run stays within a 10 dB budget.">
+<meta property="og:url" content="https://dev.fixoraa.tech/cablelength/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CableLength",
+      "url": "https://dev.fixoraa.tech/cablelength/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Estimate signal loss in dB from cable length and type, and check whether the run stays within a 10 dB budget.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much signal does a long HDMI cable lose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Copper HDMI loses roughly 0.4 dB per metre in this model, so a 10 m run loses about 4 dB. Beyond 15 to 20 m, passive copper often struggles and an active or fibre cable is safer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the maximum Ethernet cable length?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cat6 Ethernet is specified to 100 m for a full channel including patch leads. Loss grows with length and frequency, so keep runs under 90 m of fixed cable plus patch cords."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does coax lose less signal than HDMI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Per metre, coax generally loses less at the frequencies used here, about 0.12 dB per metre in this model, but real loss depends heavily on frequency and cable quality."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a 10 dB budget mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a planning rule of thumb used by this calculator: runs estimated under 10 dB of loss are usually fine, while runs over it deserve an amplifier, repeater or better cable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do better cables reduce loss?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Thicker conductors, better shielding and higher-grade cable all reduce loss per metre. For marginal runs, upgrading the cable is often cheaper than adding active equipment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my long cable work sometimes and not others?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Marginal links fail with temperature, interference or a different source device. A run near the loss budget may work today and drop out tomorrow, which is why margin matters."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF7E6; --surface:#FFFFFF; --accent:#92400E; --accent-ink:#FFFFFF;
+  --ink:#241505; --muted:#5E3F16; --line:#EAD9B8;
+  --display:'DM Serif Display',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.6rem;box-shadow:0 12px 30px rgba(0,0,0,.08)}
+.tool-card h1{font-family:var(--display);font-size:1.8rem;line-height:1.2;margin-bottom:.5rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cable Signal Loss Calculator: Length vs Signal Loss by Cable">
+<meta name="twitter:description" content="Estimate signal loss in dB from cable length and type, and check whether the run stays within a 10 dB budget.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Cable Signal Loss Calculator: Length vs Signal Loss by Cable", "item": "https://dev.fixoraa.tech/cablelength/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="CableLength home">
+      <span class="fx-logo-tile" aria-hidden="true">🔌</span>
+      <span class="fx-brand">CableLength</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-cable-loss" aria-label="CableLength tool">
+<div class="tool-card"><h1>Cable Length Signal-Loss Calculator</h1><p class="sub">Long cables lose signal. Check the estimated loss before you run cable through walls or ceilings.</p>
+<div class="presets"><button type="button" data-preset="lenM:50,type:cat6">Network run: 50 m Cat6</button><button type="button" data-preset="lenM:10,type:hdmi">TV link: 10 m HDMI</button><button type="button" data-preset="lenM:100,type:coax">Antenna run: 100 m coax</button></div>
+<div class="row"><div class="fld"><label for="lenM">Cable length (metres)</label><input id="lenM" type="number" value="50" min="1" max="500"></div>
+<div class="fld"><label for="type">Cable type</label><select id="type"><option value="cat6" selected>Cat6 Ethernet</option><option value="hdmi">HDMI copper</option><option value="coax">Coaxial</option><option value="usb">USB copper</option></select></div></div>
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Estimate signal loss</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter your details to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why long cables misbehave</h2>
+<p>A cable that works perfectly at two metres can fail mysteriously at twenty, and the reason is not a fault in the cable but physics accumulating with length. Every metre of copper resists the signal a little, absorbs a little energy, and admits a little interference, and those small losses add up linearly until the signal arriving at the far end is too weak or too distorted for the receiver to decode reliably. The result is not usually a clean failure: a long HDMI cable shows sparkles, dropouts, or a blank screen that comes and goes, while a long Ethernet run negotiates at a slower speed or drops packets intermittently. The calculator on this page estimates that accumulated loss in decibels from cable length and type, so a run can be judged before it is buried in a wall or ceiling where fixing it is expensive.</p>
+<p>Decibels are the right unit for this because signal loss is multiplicative in nature but additive in decibels, which makes long runs easy to reason about. A loss of three decibels means roughly half the signal power is gone, six decibels means three quarters, and ten decibels means ninety percent. Different cable types lose signal at different rates, because conductor thickness, shielding, and construction differ: the model here uses about 0.18 decibels per metre for Cat6 Ethernet, 0.4 for copper HDMI, 0.12 for coaxial cable, and 0.3 for copper USB. These are planning figures, not laboratory measurements for a specific cable, and real loss varies with frequency, cable quality, and connectors, but they are accurate enough to separate safe runs from marginal ones, which is the decision that matters.</p>
+<h2>Ethernet: the hundred-metre rule and its fine print</h2>
+<p>Ethernet's hundred-metre limit is the best-known cable rule in home networking, and it is often quoted without its fine print. The limit covers the whole channel: the fixed cable in the wall, plus patch leads at both ends, plus connectors. A ninety-metre fixed run with five-metre patch leads at each end is already at the limit, and a run that measures ninety-five metres of fixed cable alone is over it once patching is counted. Loss also rises with frequency, so a cable that passes at one gigabit may fail at ten gigabits over the same length, because higher frequencies lose more per metre. When planning a run near the limit, measure the actual path including rises, bends, and service loops, not the straight-line distance on a floor plan, and keep a margin of several metres rather than aiming exactly at one hundred.</p>
+<p>Cable quality changes the margin considerably. Solid-core cable is the right choice for fixed runs, because its thicker conductors lose less signal and terminate more reliably in wall sockets, while stranded cable suits patch leads that flex. Shielding helps in electrically noisy environments, such as runs parallel to mains cables or near motors, but shielded cable only helps if it is terminated and grounded correctly; a badly installed shielded run can perform worse than a good unshielded one. For runs that must exceed the limit, the honest solutions are a network switch as a repeater at the midpoint, a fibre run with media converters, or moving the equipment closer together. Passive wishful thinking is not a solution, and neither is a cheap extender that adds latency and unreliability.</p>
+<h2>HDMI, coax, and USB: different cables, different breaking points</h2>
+<p>HDMI over copper is the most fragile of the common home cables, because its high-frequency video signals lose energy fast: at the model's 0.4 decibels per metre, a fifteen-metre run has already lost six decibels, and many passive cables struggle beyond ten to fifteen metres at full 4K resolution. Lower resolutions survive longer runs, which is why a cable that works fine at 1080p can fail when the same system is upgraded to 4K: the signal got faster, not the cable longer. For runs beyond fifteen metres, active HDMI cables, which amplify the signal along the run, or fibre HDMI cables, which convert to light, are the reliable choices. They cost more, but they cost less than opening a finished wall to replace a passive cable that never worked.</p>
+<p>Coaxial cable is more forgiving per metre, at about 0.12 decibels per metre in this model, but antenna and satellite runs are often very long, so the total still matters: a hundred-metre coax run loses about twelve decibels, which is enough to push a weak broadcast signal below the receiver's threshold. Amplifiers help, but they amplify noise as well as signal, so an amplifier placed at the far end of a long, lossy run amplifies a degraded signal, while an amplifier near the antenna boosts a clean signal before loss occurs. USB over copper is the shortest-range of all in practice: the specification limits passive USB runs to about five metres, and longer runs need active extension cables or conversion to another medium. The calculator's loss figure for USB is a planning guide, not a substitute for the specification's length limits.</p>
+<table><tr><th>Cable type</th><th>Loss per metre (model)</th><th>Typical safe run</th></tr><tr><td>Cat6 Ethernet</td><td>0.18 dB</td><td>Up to 100 m channel</td></tr><tr><td>HDMI copper</td><td>0.4 dB</td><td>Up to 10 to 15 m passive</td></tr><tr><td>Coaxial</td><td>0.12 dB</td><td>Depends on signal strength</td></tr><tr><td>USB copper</td><td>0.3 dB</td><td>About 5 m passive</td></tr></table>
+<h2>Planning a run that works first time</h2>
+<p>A reliable cable run is planned on paper before a single hole is drilled. Measure the route, including vertical rises and bends, add ten percent for service loops and routing around obstacles, and run the calculator with that total. If the estimate exceeds the ten-decibel budget used here, or approaches a specification limit, change the plan now: choose a better cable, add an active device, split the run, or move the equipment. Running the cable first and testing afterwards reverses the cheap and expensive steps, because testing is cheap and re-running a finished installation is not. Test every run before walls are closed, with the actual equipment that will use it, at the actual resolution and speed it must carry, because a test with easier equipment proves nothing.</p>
+<p>Installation details protect the margin the calculator predicts. Keep data cables away from mains cables where possible, crossing at right angles rather than running parallel, because parallel runs invite interference that adds to loss in practice. Do not kink cables or bend them tighter than the manufacturer's minimum radius, because a kink changes the cable's electrical properties at that point and creates a reflection that degrades the signal. Leave service loops at both ends, a little extra cable coiled neatly, so a damaged connector can be re-terminated without re-running the whole cable. These details cost nothing during installation and save a great deal afterwards, which is why professionals insist on them even when the customer cannot see them.</p>
+<ul><li>Measure the real route, including rises and bends, not the floor-plan distance.</li><li>Add ten percent for service loops and routing.</li><li>Test with actual equipment at actual resolution before closing walls.</li><li>Keep data cables away from mains runs where possible.</li><li>Never kink a cable or bend it tighter than its rated radius.</li></ul>
+<p>Use the calculator above on every long run before you commit to it. A minute of arithmetic now is worth far more than an afternoon of fault-finding later, when the cable is already hidden and the screen is already blank.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How much signal does a long HDMI cable lose?</summary><p>Copper HDMI loses roughly 0.4 dB per metre in this model, so a 10 m run loses about 4 dB. Beyond 15 to 20 m, passive copper often struggles and an active or fibre cable is safer.</p></details>
+<details><summary>What is the maximum Ethernet cable length?</summary><p>Cat6 Ethernet is specified to 100 m for a full channel including patch leads. Loss grows with length and frequency, so keep runs under 90 m of fixed cable plus patch cords.</p></details>
+<details><summary>Does coax lose less signal than HDMI?</summary><p>Per metre, coax generally loses less at the frequencies used here, about 0.12 dB per metre in this model, but real loss depends heavily on frequency and cable quality.</p></details>
+<details><summary>What does a 10 dB budget mean?</summary><p>It is a planning rule of thumb used by this calculator: runs estimated under 10 dB of loss are usually fine, while runs over it deserve an amplifier, repeater or better cable.</p></details>
+<details><summary>Do better cables reduce loss?</summary><p>Yes. Thicker conductors, better shielding and higher-grade cable all reduce loss per metre. For marginal runs, upgrading the cable is often cheaper than adding active equipment.</p></details>
+<details><summary>Why does my long cable work sometimes and not others?</summary><p>Marginal links fail with temperature, interference or a different source device. A run near the loss budget may work today and drop out tomorrow, which is why margin matters.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/alphablend/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Color Alpha Blending Calculator: RGBA Over Background Result</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/bitratecalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BitrateCalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/breakpoint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/chmodly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Chmodly</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/csvstats/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CSV Statistics Calculator: Column Stats, Rows &amp; Summary</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/datacap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Data Cap Calculator: Days Until Your Data Runs Out</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/digitaldeclutter/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Digital Declutter Calculator: Apps, Photos, and Files to Clear</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/dlcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DlCalc</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">CableLength</div>
+    <p>CableLength estimates signal loss from run length and cable type, so long runs do not surprise you.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcCable(lenM, type) {
+  var rate = {cat6: 0.18, hdmi: 0.4, coax: 0.12, usb: 0.3}[type] || 0.18;
+  var loss = Math.round(lenM * rate * 10) / 10;
+  var status = loss <= 10 ? 'within budget' : 'over budget';
+  return { loss: loss, status: status };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+var lenM = parseFloat(document.getElementById('lenM').value) || 0;
+var type = document.getElementById('type').value;
+        var bad = false; var vals = [lenM]; for (var k = 0; k < vals.length; k++) { if (!(vals[k] > 0)) { bad = true; } }
+        if (bad) { document.getElementById('res').textContent = 'Please enter a positive number in every field, then try again.'; return; }
+        var r = calcCable(lenM, type);
+        var out = 'Estimated signal loss is <b>' + r.loss + ' dB</b> over ' + lenM + ' m of ' + type + ' cable: <b>' + r.status + '</b> against a 10 dB budget.';
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 90));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

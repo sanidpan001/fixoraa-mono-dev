@@ -4,8 +4,8 @@
 <link rel="canonical" href="https://dev.fixoraa.tech/markforge/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MarkForge — Free Online Markdown Editor with Live Preview &amp; Linter</title>
-<meta name="description" content="MarkForge is a free online markdown editor with instant markdown preview online, a built-in Markdown linter, YAML frontmatter panel, outline sidebar and one-click themed HTML export. A fast markdown to html converter that runs 100% in your browser.">
+<title>Free Online Markdown Editor with Live Preview &amp; | MarkForge</title>
+<meta name="description" content="MarkForge is a free online markdown editor with instant markdown preview online, a built-in Markdown linter, YAML frontmatter panel, outline sidebar and…">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
@@ -68,6 +68,16 @@ tailwind.config = {
   #seo-article strong { color:#f1f5f9; }
   @media print { .no-print { display:none !important; } }
 </style>
+<meta property="og:title" content="Free Online Markdown Editor with Live Preview &amp; | MarkForge">
+<meta property="og:description" content="MarkForge is a free online markdown editor with instant markdown preview online, a built-in Markdown linter, YAML frontmatter panel, outline sidebar and…">
+<meta property="og:url" content="https://dev.fixoraa.tech/markforge/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Online Markdown Editor with Live Preview &amp; | MarkForge">
+<meta name="twitter:description" content="MarkForge is a free online markdown editor with instant markdown preview online, a built-in Markdown linter, YAML frontmatter panel, outline sidebar and…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "MarkForge", "item": "https://dev.fixoraa.tech/markforge/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
 </head>
 <body id="top" class="min-h-screen">
 
@@ -229,23 +239,22 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- BOTTOM AD (verbatim) -->
-<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pb-4" role="complementary" aria-label="Advertisement">
-  <div class="mx-auto text-center" style="max-width:300px">
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
     <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
     <div class="flex justify-center overflow-hidden">
-      <script>
-(function(grnp){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = grnp || {};
-s.src = "\/\/peacefulbicycle.com\/bnXtVJsnd.GElF0oYVWQcY\/Qe\/mf9qu-ZqUtlZk\/PzTHcx1LM\/jWIZwkMTj\/U\/t-NrzmUnyOMsj\/AzydO\/Qx";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
 </script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
     </div>
   </div>
 </div>
@@ -736,7 +745,7 @@ var MarkForge = (function () {
 
   function inlineHtmlToMd(s) {
     var t = String(s);
-    t = t.replace(/<img[^>]*>/gi, function (m) {
+    t = t.replace(/<img[^ alt="MarkForge">]*>/gi, function (m) {
       var src = (m.match(/src="([^"]*)"/i) || [])[1] || '';
       var alt = (m.match(/alt="([^"]*)"/i) || [])[1] || '';
       return '![' + alt + '](' + src + ')';
@@ -825,7 +834,9 @@ var MarkForge = (function () {
       '<title>' + safeTitle + '</title>\n<style>\n' + css + '\n</style>\n</head>\n<body>\n' +
       '<main class="doc">\n<h1 class="doc-title">' + safeTitle + '</h1>\n' +
       '<div class="doc-meta">Exported with MarkForge Markdown Studio</div>\n' +
-      String(bodyHtml || '') + '\n</main>\n<footer style="padding:18px 12px 26px"><p class="fx-credit" style="text-align:center;font-size:12.5px;opacity:.62;margin:10px auto 2px;letter-spacing:.01em">Made by <a href="https://fixoraa.tech" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px">Fixoraa</a></p></footer>
+      String(bodyHtml || '') + '\n</main>\n<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/buttongen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ButtonForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/mdtohtml/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">MdToHtml</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/textshadow/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TextShadow</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cssclamp/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CssClamp</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/hexsum/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HexSum</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/ignorepilot/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">IgnorePilot</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jwtdecoder/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JWT Decoder Online</a></li></ul></section>
+<footer style="padding:18px 12px 26px"><p class="fx-credit" style="text-align:center;font-size:12.5px;opacity:.62;margin:10px auto 2px;letter-spacing:.01em">Made by <a href="https://fixoraa.tech" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px">Fixoraa</a></p></footer>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
 </body>\n</html>\n';
   }
 

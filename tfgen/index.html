@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraform Snippet Generator: AWS Resource Config Builder</title>
+<meta name="description" content="Generate clean Terraform snippets for AWS resources like S3 buckets, EC2 instances, and security groups, ready to paste into your config.">
+<link rel="canonical" href="https://dev.fixoraa.tech/tfgen/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Terraform Snippet Generator: AWS Resource Config Builder">
+<meta property="og:description" content="Generate clean Terraform snippets for AWS resources like S3 buckets, EC2 instances, and security groups, ready to paste into your config.">
+<meta property="og:url" content="https://dev.fixoraa.tech/tfgen/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "TfGen",
+      "url": "https://dev.fixoraa.tech/tfgen/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Generate clean Terraform snippets for AWS resources like S3 buckets, EC2 instances, and security groups, ready to paste into your config.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Terraform used for?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Terraform provisions cloud infrastructure from declarative configuration files, so servers, buckets, networks, and databases can be created, reviewed, versioned, and rebuilt repeatably instead of by manual console clicks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a Terraform resource block?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A resource block declares one piece of infrastructure with a type like aws_s3_bucket, a local label, and arguments like bucket name and tags. Terraform creates and manages that resource from the block."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why must resource names be slugified?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Terraform labels must be valid identifiers without spaces or punctuation. TfGen lowercases names and replaces non-alphanumeric runs with underscores, so My Web Server becomes my_web_server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to change the AMI in the EC2 snippet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AMI identifiers differ by region and change over time, so replace the placeholder with a current image for your region before applying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the security group snippet safe to use as-is?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It allows HTTPS from anywhere, which suits a public web server but should be narrowed to specific addresses or groups for anything sensitive. Review every rule before applying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is Terraform state?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "State is Terraform's record mapping your configuration to real resource IDs. Store it remotely with locking and encryption, and never edit it by hand."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between plan and apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plan previews changes without making them, while apply performs them. Always read the plan, especially for resources marked for replacement, before applying."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where should secrets go in Terraform?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a secrets manager or sensitive variables supplied at apply time, never hard-coded in files or committed to version control. Rotate any secret that was ever committed."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF1F2; --surface:#FFFFFF; --accent:#9F1239; --accent-ink:#FFFFFF;
+  --ink:#2B121A; --muted:#5E3A44; --line:#F3CBD5;
+  --display:'Archivo',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.2rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.codeblock{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-top:1rem;white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:.9rem;overflow:auto}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terraform Snippet Generator: AWS Resource Config Builder">
+<meta name="twitter:description" content="Generate clean Terraform snippets for AWS resources like S3 buckets, EC2 instances, and security groups, ready to paste into your config.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Terraform Snippet Generator: AWS Resource Config Builder", "item": "https://dev.fixoraa.tech/tfgen/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="TfGen home">
+      <span class="fx-logo-tile" aria-hidden="true">🏗️</span>
+      <span class="fx-brand">TfGen</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-tf-blocks" aria-label="TfGen tool">
+<div class="tool-card"><h1>Terraform Snippet Generator</h1><p class="sub">Choose a resource, name it, and get a clean Terraform block with sensible defaults.</p>
+<div class="presets"><button type="button" data-preset="resType:s3,resName:My Website Bucket">S3 bucket</button><button type="button" data-preset="resType:ec2,resName:Web Server">EC2 instance</button><button type="button" data-preset="resType:sg,resName:Web Security Group">Security group</button></div>
+<div class="row"><div class="fld"><label for="resType">Resource type</label><select id="resType"><option value="s3" selected>S3 bucket</option><option value="ec2">EC2 instance</option><option value="sg">Security group</option></select></div>
+<div class="fld"><label for="resName">Resource name</label><input id="resName" type="text" value="My Website Bucket"></div></div>
+<div class="row"><div class="fld"><label for="region">AWS region</label><input id="region" type="text" value="us-east-1"></div>
+<div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Generate snippet</button></div></div>
+<pre class="codeblock" id="codeOut" aria-live="polite">Your Terraform snippet will appear here.</pre>
+<div class="result" id="res" aria-live="polite">Choose a resource and press Generate.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button> <button class="btn2" id="dlBtn" type="button">Download .tf</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What is Terraform, and why generate snippets instead of writing them by hand?</h2>
+<p>Terraform is an infrastructure-as-code tool that lets you describe cloud resources, such as servers, storage buckets, networks, and databases, in declarative configuration files, and then create, update, or destroy those resources by applying the files. Instead of clicking through a cloud console and hoping you remember every setting, you write what you want in HashiCorp Configuration Language, store the files in version control, and let Terraform work out the steps to reach that state. The benefits are consistency, reviewability, and repeatability: the same file produces the same infrastructure in development, staging, and production, changes can be reviewed like code, and a destroyed environment can be rebuilt from the files alone. For teams managing more than a handful of resources, that discipline quickly becomes indispensable.</p>
+<p>Writing Terraform by hand is straightforward once you know the syntax, but it is also repetitive and error-prone, especially for common resources. Every S3 bucket needs a resource block, a name, and tags; every EC2 instance needs an AMI, an instance type, and tags; every security group needs rules with ports, protocols, and address ranges. A snippet generator removes the boilerplate and the typos: it produces a correctly structured block with a valid resource name, sensible defaults, and placeholders for the values you must choose deliberately, such as the AMI for your region or the ports your application actually needs. The snippet is a starting point, not a finished production configuration, and the time it saves is best spent reviewing the defaults rather than typing brackets.</p>
+<h2>How TfGen works</h2>
+<p>Choose a resource type, type a human-readable name, and choose a region, and TfGen produces a Terraform block for that resource. The human-readable name is converted into a Terraform-safe identifier by lowercasing it, replacing every run of non-alphanumeric characters with a single underscore, and trimming leading and trailing underscores, so My Web Server becomes my_web_server and prod-DB_01! becomes prod_db_01. This conversion matters because Terraform resource labels must follow identifier rules, and a name with spaces or punctuation would otherwise cause a syntax error on your first apply. The generated block also includes a comment noting the provider region, so the snippet documents where it is intended to run, even though the region itself belongs in your provider configuration rather than in each resource.</p>
+<p>The three templates cover the resources most beginners and small projects need first. The S3 bucket template creates a bucket with a name derived from your label and a Name tag, which is the minimum useful bucket and a clean base for adding versioning, encryption, or public access blocks later. The EC2 template creates a t3.micro instance, the smallest general-purpose size that fits in most free tiers, with a placeholder AMI that you must replace with a current image for your region, because AMI identifiers differ by region and change as new images are released. The security group template creates a group allowing inbound HTTPS traffic on port 443 from anywhere, which is a common starting point for a web server, but which you should narrow to specific addresses or to another security group before using it for anything sensitive.</p>
+<h2>Terraform basics for new users</h2>
+<p>A Terraform configuration is organised into blocks. A resource block declares one piece of infrastructure, with a type, such as aws_s3_bucket, a local label, such as my_website_bucket, and arguments, such as bucket and tags. A provider block says which cloud Terraform should talk to and in which region, and a variable block lets you parameterise values that change between environments, such as instance sizes or domain names. State is Terraform's record of what it has created, stored in a state file that maps your configuration to real resource identifiers, and it must be protected and shared carefully, ideally in remote state with locking, because losing or corrupting state can cause Terraform to try to recreate resources that already exist. The workflow is plan, review, apply: terraform plan shows what would change without changing anything, and terraform apply performs the change after you confirm.</p>
+<p>Modules are the next step once you have several resources that belong together. A module is a folder of Terraform files that can be reused with different inputs, so a module for a web server might create an instance, a security group, and a DNS record together, and each environment calls the module with its own size and name. Variables, outputs, and locals keep modules flexible and readable, and the registry and community modules can save time, though they should be reviewed and pinned to specific versions, because an unpinned module can change underneath you. Start with flat files for a single project, extract a module when you repeat the same pattern a third time, and keep the module's interface small, with a handful of well-named variables rather than dozens of knobs.</p>
+<h2>Choosing sensible defaults, and where to change them</h2>
+<p>Every default in a generated snippet deserves a moment of thought before you apply it. For S3, consider whether the bucket needs versioning, which protects against accidental deletion and overwriting, server-side encryption, which is now a sensible default for most data, and a public access block, which should block public access unless the bucket is genuinely intended to serve a public website. For EC2, confirm the AMI for your region, choose an instance type that matches the workload rather than defaulting to the smallest, and attach the instance to a security group and a subnet deliberately, rather than accepting console defaults. For security groups, replace open address ranges with the narrowest range that works, prefer security group references over raw addresses for traffic between your own resources, and remove rules you do not need, because every open port is an invitation.</p>
+<p>Tagging deserves attention disproportionate to its size in the snippet. Consistent tags for environment, owner, project, and cost centre make it possible to find resources, attribute costs, and clean up forgotten infrastructure, and they cost nothing to add at creation time while being tedious to retrofit later. A simple tagging convention, applied from the first snippet, scales to hundreds of resources without effort, while an untagged estate becomes a mystery within months. Similarly, naming deserves a convention: use lowercase, hyphens or underscores consistently, include the environment and the purpose, and avoid embedding dates or personal names that will confuse future maintainers. The generator's slug conversion is a small step toward that discipline, but the convention itself is yours to define and enforce.</p>
+<h2>From snippet to production</h2>
+<p>A snippet becomes production configuration through review, testing, and automation. First, run terraform fmt to normalise formatting, and terraform validate to catch syntax errors, both of which are fast and should run before every commit. Next, run terraform plan and read the output carefully, especially for resources that will be replaced rather than updated, because replacement destroys and recreates, which can cause downtime or data loss for stateful resources such as databases. Use a version control workflow with pull requests, so another person reviews infrastructure changes before they apply, and store state remotely with locking, so two people cannot apply conflicting changes at the same time. Finally, automate applies through a pipeline for routine environments, while keeping manual approval for production, which balances speed with safety.</p>
+<p>Secrets must never appear in snippets or in version control. Passwords, API keys, and private keys belong in a secrets manager or in variables marked sensitive and supplied at apply time, never hard-coded in a resource block. Similarly, avoid committing state files that contain sensitive values, and use remote state with encryption. If a secret has ever been committed, rotate it, because removing it from the current commit does not remove it from history. These practices sound bureaucratic for a single snippet, but they are the habits that keep a growing infrastructure estate safe, and they are far easier to adopt at the start than to retrofit after a leak.</p>
+<h2>Common Terraform mistakes</h2>
+<p>The most common beginner mistake is applying a plan without reading it, and being surprised when a resource is replaced. The second is editing resources in the cloud console after Terraform created them, which causes drift: the real infrastructure no longer matches the configuration, and the next apply will try to revert the manual change, sometimes destructively. The third is using a placeholder AMI or an open security group from an example without adapting it, which is exactly why generated snippets carry warnings to review those values. The fourth is storing state locally and sharing it by email or chat, which invites corruption and conflicts. The fifth is writing one enormous file for everything, which becomes hard to review and risky to change, when splitting by concern, such as networking, compute, and storage, would make each change smaller and safer.</p>
+<table><tr><th>Resource</th><th>Key arguments</th><th>Check before applying</th></tr>
+<tr><td>S3 bucket</td><td>bucket, tags</td><td>Versioning, encryption, public access block</td></tr>
+<tr><td>EC2 instance</td><td>ami, instance_type, tags</td><td>AMI for your region, size, security group</td></tr>
+<tr><td>Security group</td><td>ingress rules, description</td><td>Narrow CIDR ranges, needed ports only</td></tr></table>
+<ul><li>Generate the boilerplate, then review every default before applying.</li><li>Replace placeholder AMIs with a current image for your region.</li><li>Narrow security group rules to the smallest range that works.</li><li>Tag everything consistently from the first resource.</li><li>Plan, review, and apply; never apply a plan you have not read.</li></ul>
+<p>Terraform rewards the boring virtues: small changes, reviewed plans, consistent names, and secrets kept out of code. Generate a clean snippet, adapt it deliberately, and your infrastructure will be as maintainable as your application code.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What is Terraform used for?</summary><p>Terraform provisions cloud infrastructure from declarative configuration files, so servers, buckets, networks, and databases can be created, reviewed, versioned, and rebuilt repeatably instead of by manual console clicks.</p></details>
+<details><summary>What is a Terraform resource block?</summary><p>A resource block declares one piece of infrastructure with a type like aws_s3_bucket, a local label, and arguments like bucket name and tags. Terraform creates and manages that resource from the block.</p></details>
+<details><summary>Why must resource names be slugified?</summary><p>Terraform labels must be valid identifiers without spaces or punctuation. TfGen lowercases names and replaces non-alphanumeric runs with underscores, so My Web Server becomes my_web_server.</p></details>
+<details><summary>Do I need to change the AMI in the EC2 snippet?</summary><p>Yes. AMI identifiers differ by region and change over time, so replace the placeholder with a current image for your region before applying.</p></details>
+<details><summary>Is the security group snippet safe to use as-is?</summary><p>It allows HTTPS from anywhere, which suits a public web server but should be narrowed to specific addresses or groups for anything sensitive. Review every rule before applying.</p></details>
+<details><summary>What is Terraform state?</summary><p>State is Terraform's record mapping your configuration to real resource IDs. Store it remotely with locking and encryption, and never edit it by hand.</p></details>
+<details><summary>What is the difference between plan and apply?</summary><p>Plan previews changes without making them, while apply performs them. Always read the plan, especially for resources marked for replacement, before applying.</p></details>
+<details><summary>Where should secrets go in Terraform?</summary><p>In a secrets manager or sensitive variables supplied at apply time, never hard-coded in files or committed to version control. Rotate any secret that was ever committed.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cspbuilder/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CSP Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/curlsmith/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CurlSmith</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gridgencss/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GridGenCSS</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/nginxconf/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Nginx Config Generator: Static, Proxy &amp; PHP</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/barforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BarForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/bezierlab/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cubic Bezier Visualizer: CSS Easing Curve Generator &amp; Preview</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">TfGen</div>
+    <p>TfGen builds ready-to-paste Terraform snippets for common AWS resources.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function tfSlug(name) {
+  return String(name).trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-tfgen') || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-tfgen') || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem('fxhist-tfgen', JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+
+        var type = document.getElementById('resType').value;
+        var raw = document.getElementById('resName').value || 'example';
+        var region = document.getElementById('region').value || 'us-east-1';
+        var id = tfSlug(raw);
+        if (!id) { id = 'example'; }
+        var code = '';
+        if (type === 's3') {
+          code = 'resource "aws_s3_bucket" "' + id + '" {\n  bucket = "' + id + '"\n  tags = {\n    Name = "' + raw + '"\n  }\n}';
+        } else if (type === 'ec2') {
+          code = 'resource "aws_instance" "' + id + '" {\n  ami           = "ami-0c55b159cbfafe1f0"\n  instance_type = "t3.micro"\n  tags = {\n    Name = "' + raw + '"\n  }\n}';
+        } else {
+          code = 'resource "aws_security_group" "' + id + '" {\n  name        = "' + raw + '"\n  description = "Managed by TfGen"\n  ingress {\n    from_port   = 443\n    to_port     = 443\n    protocol    = "tcp"\n    cidr_blocks = ["0.0.0.0/0"]\n  }\n}';
+        }
+        var co = document.getElementById('codeOut');
+        if (co) { co.textContent = '# Provider region: ' + region + '\n' + code; }
+        document.getElementById('res').innerHTML = '<b>' + type.toUpperCase() + ' snippet ready</b> &mdash; resource name <code>' + id + '</code> in ' + region + '. Review the AMI and ports before applying.';
+        saveHist(type + ' / ' + id);
+
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+if (typeof document !== 'undefined') {
+  var dl = document.getElementById('dlBtn');
+  if (dl) { dl.onclick = function () {
+    var co = document.getElementById('codeOut');
+    if (!co) { return; }
+    try {
+      var blob = new Blob([co.textContent], { type: 'text/plain' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = 'main.tf'; a.click();
+    } catch (e) {}
+  }; }
+}
+
+</script>
+</body>
+</html>

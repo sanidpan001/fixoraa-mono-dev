@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pin Generator: Create a Secure 4-Digit PIN Online</title>
+<meta name="description" content="Generate a secure random PIN in seconds and check any PIN for repeats, sequences, and weak patterns with our free pin generator.">
+<link rel="canonical" href="https://dev.fixoraa.tech/pingen/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Pin Generator: Create a Secure 4-Digit PIN Online">
+<meta property="og:description" content="Generate a secure random PIN in seconds and check any PIN for repeats, sequences, and weak patterns with our free pin generator.">
+<meta property="og:url" content="https://dev.fixoraa.tech/pingen/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PinGen",
+      "url": "https://dev.fixoraa.tech/pingen/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Generate a secure random PIN in seconds and check any PIN for repeats, sequences, and weak patterns with our free pin generator.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the most secure PIN length?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six digits is the best balance for most uses, with one million combinations. Four digits suits bank cards that lock after a few wrong tries, while eight digits suits high-security safes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 1234 really that bad as a PIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. 1234 is the most commonly used PIN in leaked data, so it is one of the first codes an attacker tries. Avoid any ascending or descending sequence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use my birth year as a PIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Birth years, anniversaries, and other personal dates are easy to discover from social media or a stolen wallet, so they make very weak PINs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a randomly generated PIN be weak?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Occasionally, by chance, a random code can be a repeat like 1111 or a sequence like 1234. PinGen warns you about these patterns so you can generate a fresh code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I remember a random PIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Turn the digits into a silly story or image, split longer codes into chunks of three, and practise typing the code several times in the first hour and again the next day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to check my PIN on this page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. PinGen runs entirely in your browser and never sends your PIN to a server. Still, avoid entering a real PIN on a shared or public computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should I change my PIN?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Change it whenever it may have been seen, after a card or device is lost, or when someone who knew it no longer needs access. Routine changes every few months are sensible for door locks and safes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reuse the same PIN for everything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Reusing one PIN means a single leak compromises your bank card, phone, and door lock at once. Use a different code for each important system."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF7ED; --surface:#FFFFFF; --accent:#9A3412; --accent-ink:#FFFFFF;
+  --ink:#1F1A17; --muted:#5B4A42; --line:#F0D9C4;
+  --display:'Fraunces',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.2rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.note{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pin Generator: Create a Secure 4-Digit PIN Online">
+<meta name="twitter:description" content="Generate a secure random PIN in seconds and check any PIN for repeats, sequences, and weak patterns with our free pin generator.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Pin Generator: Create a Secure 4", "item": "https://dev.fixoraa.tech/pingen/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="PinGen home">
+      <span class="fx-logo-tile" aria-hidden="true">🔢</span>
+      <span class="fx-brand">PinGen</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-pin-pad" aria-label="PinGen tool">
+<div class="tool-card"><h1>Pin Generator</h1><p class="sub">Generate a random PIN, or paste a PIN to check it for repeats and obvious sequences.</p>
+<div class="presets"><button type="button" data-preset="pinLen:4">4 digits</button><button type="button" data-preset="pinLen:6">6 digits</button><button type="button" data-preset="pinLen:8">8 digits</button></div>
+<div class="row"><div class="fld"><label for="pinLen">PIN length</label><select id="pinLen"><option value="4" selected>4 digits</option><option value="6">6 digits</option><option value="8">8 digits</option></select></div>
+<div class="fld"><label for="pinIn">Check a PIN (optional)</label><input id="pinIn" type="text" inputmode="numeric" placeholder="e.g. 4829"></div></div>
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="genBtn" type="button">Generate secure PIN</button></div>
+<div class="fld"><label>&nbsp;</label><button class="btn2" id="checkBtn" type="button">Check this PIN</button></div></div>
+<div class="result" id="res" aria-live="polite">Choose a length and press Generate, or enter a PIN and press Check.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p>
+<p class="note">Tip: never reuse a PIN from your birth year, address, or phone number, and never share a PIN with anyone who asks for it.</p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What is a PIN generator, and why does PIN quality matter?</h2>
+<p>A personal identification number, or PIN, is the short numeric password that guards your bank card, your phone SIM, your door lock, and many workplace systems. A PIN generator creates a random sequence of digits so you do not have to invent one yourself, and that randomness matters far more than most people realise. When people choose their own PIN, they overwhelmingly pick birth years, anniversaries, repeated digits, and simple sequences, and attackers know this. Studies of leaked PIN data have repeatedly found that a small handful of codes, such as 1234, 1111, and 0000, account for a surprisingly large share of all PINs in use, which means a thief who tries the most common codes first has a real chance of success. A random generator removes that human bias entirely, giving every digit an equal chance and producing codes that cannot be guessed from your personal details.</p>
+<p>Length is the second big decision. A four digit PIN has ten thousand possible combinations, which sounds like a lot until you remember that most systems lock you out after only a few wrong attempts, and that the most common codes are tried first. A six digit PIN has one million combinations, and an eight digit PIN has one hundred million, so each extra pair of digits multiplies the search space enormously. The trade off is memorability: longer codes are harder to remember, and a PIN you cannot remember is a PIN you will write down somewhere unsafe or reset constantly. For a bank card, four digits is the standard because the card itself adds a second factor, while for a phone, a safe, or a door lock, six digits is a sensible middle ground that is still easy to learn with a little practice.</p>
+<h2>How PinGen works</h2>
+<p>PinGen gives you two tools in one place. The generator picks each digit independently at random, so a code like 4829 is just as likely as 1111, and you can choose four, six, or eight digits depending on what the system you are setting up allows. The checker, meanwhile, takes any PIN you type in and tests it against the two most dangerous patterns: every digit the same, and digits running in an unbroken ascending or descending sequence. It also verifies the format, confirming that the code has exactly the length you selected and contains digits only, which catches typos and stray characters before you commit to a code. Together, these two features cover the whole workflow: generate a fresh code, check that it is not accidentally weak, and copy it somewhere safe while you memorise it.</p>
+<p>It is worth understanding what the checker does not do. It cannot tell whether a code matches your birthday, your house number, or your phone number, because it never asks for that information, and that privacy is deliberate. Your PIN should never be typed into a website that stores it, and PinGen never sends your code anywhere: everything happens in your own browser, and nothing is uploaded or saved on a server. The history shown on the page is stored only in your own browser, and you should still clear it or avoid generating a PIN on a shared computer. Treat any PIN you generate as secret from the moment it appears on screen, and change it immediately if you suspect anyone else has seen it.</p>
+<h2>Choosing a PIN you can actually remember</h2>
+<p>A random PIN is only useful if you can remember it without writing it on a sticky note, so use a memory technique rather than falling back to a meaningful date. One reliable method is to turn the digits into a short story or image: 4829 could be four cats, eight legs, two ears, and nine lives, which is silly enough to stick. Another method is chunking, where you split a six digit code into two groups of three and learn each group separately, the way phone numbers are easier to remember in chunks. Practise typing the new code several times in the first hour, then again the next day, because spaced repetition builds the muscle memory that lets you enter a PIN without thinking. If you must write a code down while learning it, keep it in a password manager rather than on paper, and delete the note once the code feels automatic.</p>
+<p>Some systems impose their own rules, and it helps to know them before you generate. Many banks accept only four digits, some phones allow up to eight, and some safes reject codes with repeated digits or simple sequences outright. If a system rejects your generated code, generate another one rather than weakening it yourself by changing one digit to something obvious. Avoid codes that start with zero if the system might trim leading zeros, and avoid codes that spell a word on a keypad if that word is guessable. Above all, use a different PIN for each important system: reusing the same code for your bank card, your phone, and your front door means a single leak compromises everything at once.</p>
+<h2>Common PIN mistakes to avoid</h2>
+<p>The most common mistake is choosing a date. Birth years, wedding anniversaries, and children's birthdays feel personal and memorable, but they are also the first things an attacker can learn from social media, a stolen wallet, or a casual conversation. The second mistake is repetition: 7777, 0000, and 1212 look like codes but behave like no code at all, because they are among the first guesses in any attack. The third mistake is the sequence, whether ascending like 1234 or descending like 9876, which is equally predictable. A fourth mistake is the keypad pattern, such as 2580 down the middle column or 1397 around the corners, which looks random on screen but is obvious on the physical keypad. Finally, many people never change a PIN they were given by default, such as 0000 or 1234, and default codes are public knowledge.</p>
+<p>Another subtle risk is shoulder surfing, where someone watches you type your code in a shop, at an ATM, or on a train. Shield the keypad with your other hand, be aware of cameras and mirrors, and change your code if you think it was observed. Smudge patterns on a touchscreen can also reveal a code, so wipe the screen occasionally if you enter a PIN on a shared tablet. For door locks and safes, change the code when someone who knew it moves out, leaves a job, or no longer needs access, because access control only works when the list of people who know the code matches the list of people who should. A PIN is a shared secret, and every person who knows it is another way it can leak.</p>
+<h2>How long should a PIN be?</h2>
+<table><tr><th>Length</th><th>Combinations</th><th>Best for</th></tr>
+<tr><td>4 digits</td><td>10,000</td><td>Bank cards with lockout and a second factor</td></tr>
+<tr><td>6 digits</td><td>1,000,000</td><td>Phones, safes, and door locks</td></tr>
+<tr><td>8 digits</td><td>100,000,000</td><td>High-security safes and alarm panels</td></tr></table>
+<p>The table makes the maths clear, but the practical answer depends on lockout policy. A system that locks after three failed attempts makes even a four digit code fairly safe against blind guessing, provided you avoid the most common codes, because an attacker gets only three guesses out of ten thousand. A system with no lockout, or a very generous one, needs a longer code, because an attacker can keep trying. Check whether your device wipes itself or locks for a long period after failed attempts, and choose length accordingly. Remember too that a PIN is rarely the only defence: a bank card needs the card itself, a phone can require a fingerprint as well, and a good safe has a physical key or a time delay on top of the code.</p>
+<h2>Randomness, explained simply</h2>
+<p>True randomness means each digit is independent of the others: knowing the first three digits tells you nothing about the fourth. Human-chosen codes fail this test badly, because people favour certain digits, avoid others, and repeat patterns without realising it. A computer generator picks each digit with an equal one-in-ten chance, which is why a generated code can contain repeats or sequences by chance: 1111 is a perfectly valid random outcome, just a bad choice to keep, because its weakness is not that it is unlikely but that it is predictable to an attacker who tries common codes first. That is why PinGen checks every generated code and warns you when it lands on a weak pattern, so you can generate again rather than accepting a code that an attacker would try early.</p>
+<p>If you generate a code and it happens to be a sequence, do not be tempted to keep it because it feels lucky or easy. Generate again: randomness is cheap, and a fresh code costs nothing. Similarly, do not edit a generated code by hand to make it memorable, because the edit usually reintroduces a pattern, such as changing the last digit to your birth month. Trust the generator, learn the code with a memory trick, and practise it until it feels natural. After a week of regular use, even an eight digit code becomes automatic, and the security benefit lasts for as long as you keep the code secret.</p>
+<h2>Keeping your PIN safe day to day</h2>
+<p>Good PIN hygiene is mostly about habits. Never tell anyone your PIN, including people who claim to be from your bank: legitimate organisations never ask for it, and anyone who does is attempting fraud. Never enter a PIN on a website, in an email reply, or in a text message, because PINs belong only on the keypad of the device they protect. Change a PIN immediately if a card is lost, a phone is stolen, or a door lock code may have been seen, and do not reuse an old code after changing it. If you manage PINs for a household or a small business, give each person their own code where the system allows it, so you can revoke one person's access without changing everyone else's code, and keep a record of who knows what without writing the codes themselves down.</p>
+<ul><li>Generate, do not invent: random codes beat meaningful dates every time.</li><li>Use six digits for phones, safes, and locks; four is fine for bank cards.</li><li>Reject repeats, sequences, and keypad patterns, even when they occur by chance.</li><li>Memorise with a story or chunking, and practise in the first hour.</li><li>Never share a PIN, never type it into a website, and change it after any suspected exposure.</li></ul>
+<p>A strong PIN is a small thing that protects large things: your money, your home, and your private data. Generate a random code, check it for weak patterns, learn it properly, and keep it to yourself, and you will have done more for your security in thirty seconds than most people manage in a year of worrying about it.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What is the most secure PIN length?</summary><p>Six digits is the best balance for most uses, with one million combinations. Four digits suits bank cards that lock after a few wrong tries, while eight digits suits high-security safes.</p></details>
+<details><summary>Is 1234 really that bad as a PIN?</summary><p>Yes. 1234 is the most commonly used PIN in leaked data, so it is one of the first codes an attacker tries. Avoid any ascending or descending sequence.</p></details>
+<details><summary>Should I use my birth year as a PIN?</summary><p>No. Birth years, anniversaries, and other personal dates are easy to discover from social media or a stolen wallet, so they make very weak PINs.</p></details>
+<details><summary>Can a randomly generated PIN be weak?</summary><p>Occasionally, by chance, a random code can be a repeat like 1111 or a sequence like 1234. PinGen warns you about these patterns so you can generate a fresh code.</p></details>
+<details><summary>How do I remember a random PIN?</summary><p>Turn the digits into a silly story or image, split longer codes into chunks of three, and practise typing the code several times in the first hour and again the next day.</p></details>
+<details><summary>Is it safe to check my PIN on this page?</summary><p>Yes. PinGen runs entirely in your browser and never sends your PIN to a server. Still, avoid entering a real PIN on a shared or public computer.</p></details>
+<details><summary>How often should I change my PIN?</summary><p>Change it whenever it may have been seen, after a card or device is lost, or when someone who knew it no longer needs access. Routine changes every few months are sensible for door locks and safes.</p></details>
+<details><summary>Can I reuse the same PIN for everything?</summary><p>No. Reusing one PIN means a single leak compromises your bank card, phone, and door lock at once. Use a different code for each important system.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/redirectgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Redirect Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gitignoregen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">.gitignore Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/hexsum/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HexSum</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/ignorepilot/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">IgnorePilot</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/passsmith/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PassSmith</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/privacypolicy/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy Policy Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/readmeforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ReadmeForge</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">PinGen</div>
+    <p>PinGen creates random PINs and checks any PIN for weak patterns before you use it.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function checkPin(pin, length) {
+  var s = String(pin);
+  var valid = /^[0-9]+$/.test(s) && s.length === length;
+  var allSame = s.length > 0 && s.split('').every(function (c) { return c === s[0]; });
+  var seq = false;
+  if (s.length > 1 && /^[0-9]+$/.test(s)) {
+    var up = true, down = true;
+    for (var i = 1; i < s.length; i++) {
+      if (Number(s[i]) !== Number(s[i - 1]) + 1) { up = false; }
+      if (Number(s[i]) !== Number(s[i - 1]) - 1) { down = false; }
+    }
+    seq = up || down;
+  }
+  return { valid: valid, length: s.length, allSame: allSame, sequential: seq };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-pingen') || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-pingen') || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem('fxhist-pingen', JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('genBtn');
+  if (btn) { btn.onclick = function () {
+
+        var len = parseInt(document.getElementById('pinLen').value, 10) || 4;
+        var pin = '';
+        for (var k = 0; k < len; k++) { pin += Math.floor(Math.random() * 10); }
+        var c = checkPin(pin, len);
+        var warn = (c.allSame || c.sequential) ? ' This one looks weak, generate again.' : ' No obvious repeat or sequence pattern.';
+        document.getElementById('res').innerHTML = '<b>' + pin + '</b> &mdash; ' + len + '-digit PIN generated.' + warn;
+        saveHist(pin + ' (' + len + ' digits)');
+
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+if (typeof document !== 'undefined') {
+  var cb = document.getElementById('checkBtn');
+  if (cb) { cb.onclick = function () {
+    var pin = (document.getElementById('pinIn').value || '').trim();
+    var len = parseInt(document.getElementById('pinLen').value, 10) || 4;
+    if (!pin) { document.getElementById('res').textContent = 'Enter a PIN to check it first.'; return; }
+    var c = checkPin(pin, len);
+    var msg = c.valid ? 'Valid format for a ' + len + '-digit PIN.' : 'Not a valid ' + len + '-digit PIN: use exactly ' + len + ' digits, numbers only.';
+    if (c.allSame) { msg += ' Warning: every digit is the same, which is very easy to guess.'; }
+    if (c.sequential) { msg += ' Warning: the digits run in sequence, which is one of the first guesses an attacker tries.'; }
+    document.getElementById('res').innerHTML = '<b>' + pin + '</b> &mdash; ' + msg;
+  }; }
+}
+
+</script>
+</body>
+</html>

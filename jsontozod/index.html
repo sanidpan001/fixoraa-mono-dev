@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generate Zod Schemas from JSON Instantly | JSON to Zod</title>
+<meta name="description" content="Free JSON to Zod converter: paste any JSON and get a ready-to-paste Zod validation schema plus the inferred TypeScript type via z.infer.">
+<link rel="canonical" href="https://dev.fixoraa.tech/jsontozod/">
+<meta property="og:title" content="JSON to Zod — Generate Zod Schemas from JSON Instantly | ZodForge">
+<meta property="og:description" content="Paste JSON, get a Zod validation schema and its z.infer TypeScript type. Optional detection, enum suggestions, object modes — free, instant, private.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dev.fixoraa.tech/jsontozod/">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F3F9F4; --ink:#17352C; --muted:#3E5F54; --accent:#06684C; --accent-dark:#0C2B23; --mint:#DFF2E4; }
+  html{scroll-behavior:smooth}
+  body{background:var(--paper); color:var(--ink); font-family:'Public Sans',system-ui,sans-serif;}
+  .display{font-family:'Fraunces',serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .btn-accent{background:var(--accent); color:#fff;}
+  .btn-accent:hover{background:#05563F;}
+  .seg input{position:absolute; opacity:0; pointer-events:none;}
+  .seg span{display:inline-block; padding:.45rem .9rem; border-radius:999px; font-weight:600; font-size:.85rem; color:var(--muted); cursor:pointer; border:1.5px solid transparent;}
+  .seg input:checked + span{background:var(--accent); color:#fff;}
+  .seg input:focus-visible + span{outline:2px solid var(--accent); outline-offset:2px;}
+  .preset-chip{border:1.5px solid #BFE3CE; background:#fff; color:var(--ink); border-radius:999px; padding:.5rem 1rem; font-weight:600; font-size:.85rem; cursor:pointer;}
+  .preset-chip:hover{border-color:var(--accent); background:var(--mint);}
+  textarea:focus, input[type=text]:focus{outline:2px solid var(--accent); outline-offset:1px;}
+  .rail-line{background:repeating-linear-gradient(to bottom,#9CCDB1 0 6px,transparent 6px 12px);}
+  @media (max-width:1023px){ .rail-line{background:repeating-linear-gradient(to right,#9CCDB1 0 6px,transparent 6px 12px);} }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ZodForge — JSON to Zod Schema Generator",
+  "url": "https://dev.fixoraa.tech/jsontozod/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (web browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Paste JSON and generate a ready-to-paste Zod validation schema plus the inferred TypeScript type via z.infer, with optional-field detection, enum suggestions and strict, strip or passthrough object modes."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What does a JSON to Zod converter actually produce?", "acceptedAnswer": { "@type": "Answer", "text": "It produces a Zod schema — runtime validation code such as z.object({ name: z.string() }) — plus the TypeScript type inferred from it with z.infer. Unlike a plain TypeScript interface, a Zod schema can parse and validate real data at runtime, rejecting payloads that do not match and returning typed, trusted values." } },
+    { "@type": "Question", "name": "How is null handled — .nullable() or a union?", "acceptedAnswer": { "@type": "Answer", "text": "ZodForge uses the union idiom: a value that is only ever null becomes z.null(), and a field observed as both a string and null becomes z.union([z.string(), z.null()]). That is exactly what z.string().nullable() is shorthand for in Zod, so you can rewrite it as .nullable() if your codebase prefers that style — the behaviour is identical." } },
+    { "@type": "Question", "name": "How are optional fields detected?", "acceptedAnswer": { "@type": "Answer", "text": "When your JSON is an array of objects, ZodForge compares the keys of every item. A key that is missing from at least one item is emitted with .optional(), because the data itself proves that key is not always present. A key present in every item stays required. Optional is about absence; nullable is about an explicit null value — the generator keeps the two ideas separate, just as Zod does." } },
+    { "@type": "Question", "name": "What is the difference between strict, strip and passthrough object modes?", "acceptedAnswer": { "@type": "Answer", "text": "They control what happens to object keys that are not in the schema. Strip is Zod's default: unknown keys are silently removed from the parsed result. Passthrough (.passthrough()) keeps unknown keys in the output. Strict (.strict()) makes parsing fail if any unknown key appears. ZodForge applies the mode you choose to every generated z.object, consistently." } },
+    { "@type": "Question", "name": "When does ZodForge suggest a z.enum, and when should I turn it off?", "acceptedAnswer": { "@type": "Answer", "text": "Inside an array of objects, if a string field takes no more than four distinct values across the items — like a status that is only ever live, draft or paused — ZodForge emits z.enum with those values instead of a loose z.string(). Turn enum detection off when the field is genuinely free text that merely happens to repeat in your sample, such as names or cities, otherwise you will reject legitimate future values." } },
+    { "@type": "Question", "name": "Is my JSON uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. The conversion runs entirely in your browser with JavaScript. Your JSON is never uploaded, stored or logged, so it is safe to use with internal API responses, staging payloads and other data you would not paste into a server-side tool. There is no account and no usage limit." } }
+  ]
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Generate Zod Schemas from JSON Instantly | JSON to Zod">
+<meta name="twitter:description" content="Free JSON to Zod converter: paste any JSON and get a ready-to-paste Zod validation schema plus the inferred TypeScript type via z.infer.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "JSON to Zod", "item": "https://dev.fixoraa.tech/jsontozod/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body class="antialiased">
+
+<header class="sticky top-0 z-40 bg-[#FDFEFB]/95 backdrop-blur border-b border-[#D8EDDD]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://dev.fixoraa.tech/jsontozod/" class="flex items-center gap-3 mr-auto">
+      <span class="display flex items-center justify-center w-11 h-11 rounded-2xl text-white text-lg font-extrabold shadow-sm" style="background:var(--accent)" aria-hidden="true">Zf</span>
+      <span class="leading-tight">
+        <span class="display block text-xl font-extrabold tracking-tight">ZodForge</span>
+        <span class="block text-xs font-medium" style="color:var(--muted)">JSON → Zod schema, forged instantly</span>
+      </span>
+    </a>
+    <span class="hidden md:inline-block text-xs font-bold px-3 py-1.5 rounded-full" style="background:var(--mint); color:var(--accent-dark)">✦ Unlimited Free Usage</span>
+    <nav class="flex gap-2" aria-label="Main site">
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-full font-semibold text-sm border-[1.5px] border-[#BFE3CE] bg-white hover:border-[#06684C]">Home</a>
+      <a href="https://fixoraa.tech" class="btn-accent px-4 py-2 rounded-full font-semibold text-sm">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6">
+  <section class="pt-8 pb-2 text-center max-w-3xl mx-auto">
+    <h1 class="display text-4xl sm:text-5xl font-extrabold leading-tight">JSON to Zod, <span style="color:var(--accent)">forged in seconds.</span></h1>
+    <p class="mt-3 text-base sm:text-lg" style="color:var(--muted)">Paste a JSON payload — an API response, a config, a fixture — and get a ready-to-paste <strong class="mono text-[0.95em]" style="color:var(--ink)">z.object</strong> validation schema plus its <strong class="mono text-[0.95em]" style="color:var(--ink)">z.infer</strong> TypeScript type. Missing keys become <span class="mono text-[0.95em]">.optional()</span>, repeating string fields can become <span class="mono text-[0.95em]">z.enum</span>, and everything runs privately in your browser.</p>
+  </section>
+
+  <!-- Preset ribbon -->
+  <div class="mt-6 flex items-center gap-2 flex-wrap justify-center" role="group" aria-label="Sample presets">
+    <span class="text-xs font-bold uppercase tracking-[0.14em]" style="color:var(--muted)">Try a sample:</span>
+    <button type="button" class="preset-chip" data-preset="user">👤 API user</button>
+    <button type="button" class="preset-chip" data-preset="product">🛒 Product list</button>
+    <button type="button" class="preset-chip" data-preset="config">⚙️ App config</button>
+    <button type="button" class="preset-chip" id="clearBtn">Clear</button>
+  </div>
+
+  <!-- Controls -->
+  <section class="mt-4 bg-white border border-[#D8EDDD] rounded-3xl shadow-sm p-4 sm:p-5" aria-label="Generator options">
+    <div class="flex flex-wrap items-end gap-x-6 gap-y-4">
+      <label class="block">
+        <span class="block text-xs font-bold uppercase tracking-[0.12em] mb-1.5" style="color:var(--muted)">Root schema name</span>
+        <input type="text" id="rootName" value="Root" spellcheck="false" class="mono w-44 rounded-xl border-[1.5px] border-[#BFE3CE] px-3 py-2 text-sm bg-[#FDFEFB]" aria-label="Root schema name">
+      </label>
+      <fieldset>
+        <legend class="text-xs font-bold uppercase tracking-[0.12em] mb-1.5" style="color:var(--muted)">Object mode</legend>
+        <div class="seg relative inline-flex bg-[#EFF7F1] rounded-full p-1 gap-1" role="radiogroup" aria-label="Object mode">
+          <label><input type="radio" name="objmode" value="strip" checked><span>Strip · default</span></label>
+          <label><input type="radio" name="objmode" value="strict"><span>.strict()</span></label>
+          <label><input type="radio" name="objmode" value="passthrough"><span>.passthrough()</span></label>
+        </div>
+      </fieldset>
+      <label class="flex items-center gap-2 cursor-pointer pb-1">
+        <input type="checkbox" id="hoistToggle" class="w-5 h-5 accent-[#06684C]">
+        <span class="text-sm font-semibold">Hoist nested objects<br class="sm:hidden"> <span class="font-medium" style="color:var(--muted)">into named schemas</span></span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer pb-1">
+        <input type="checkbox" id="enumToggle" class="w-5 h-5 accent-[#06684C]" checked>
+        <span class="text-sm font-semibold">Enum detection<br class="sm:hidden"> <span class="font-medium" style="color:var(--muted)">≤ 4 distinct strings → z.enum</span></span>
+      </label>
+    </div>
+    <p class="mt-3 text-xs leading-relaxed" style="color:var(--muted)">Null idiom: a value seen only as <span class="mono">null</span> becomes <span class="mono">z.null()</span>; a field seen as both a type and <span class="mono">null</span> becomes a <span class="mono">z.union([… , z.null()])</span> — the explicit form of <span class="mono">.nullable()</span>. Integers and floats both map to <span class="mono">z.number()</span>, because JSON has a single numeric type.</p>
+  </section>
+
+  <!-- Dual panes with centre rail -->
+  <section class="mt-5 grid lg:grid-cols-[1fr_auto_1fr] gap-4 items-stretch" aria-label="JSON to Zod converter">
+    <div class="bg-white border border-[#D8EDDD] rounded-3xl shadow-sm overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#E4F2E8] bg-[#FDFEFB]">
+        <label for="jsonInput" class="font-bold text-sm">{ } JSON input</label>
+        <span id="inputStats" class="mono text-xs" style="color:var(--muted)">0 chars</span>
+      </div>
+      <textarea id="jsonInput" spellcheck="false" class="mono flex-1 w-full min-h-[340px] p-4 text-sm leading-relaxed bg-white resize-y" placeholder="Paste your JSON here — e.g. an API response…"></textarea>
+      <div id="errorBox" class="hidden mx-4 mb-4 rounded-xl border-[1.5px] border-[#E5A3A3] bg-[#FDF1F1] px-4 py-3 text-sm font-medium text-[#7A1F1F]" role="alert"></div>
+    </div>
+
+    <div class="flex lg:flex-col items-center justify-center gap-3 px-1" aria-hidden="true">
+      <div class="rail-line lg:w-[2px] w-full lg:h-full h-[2px] flex-1 rounded"></div>
+      <button type="button" id="convertBtn" class="btn-accent display shrink-0 w-14 h-14 lg:w-16 lg:h-16 rounded-full text-2xl shadow-md" title="Convert JSON to Zod" aria-label="Convert JSON to Zod">→</button>
+      <div class="rail-line lg:w-[2px] w-full lg:h-full h-[2px] flex-1 rounded"></div>
+    </div>
+
+    <div class="rounded-3xl shadow-sm overflow-hidden flex flex-col" style="background:var(--accent-dark)">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[#1E4A3C]">
+        <label for="zodOutput" class="font-bold text-sm text-white">Zod schema output</label>
+        <span id="outputStats" class="mono text-xs text-[#BFE3CE]">0 fields</span>
+      </div>
+      <textarea id="zodOutput" readonly spellcheck="false" class="mono flex-1 w-full min-h-[340px] p-4 text-sm leading-relaxed resize-y" style="background:var(--accent-dark); color:#DFF2E4" placeholder="Your Zod schema will appear here…"></textarea>
+      <div class="flex gap-2 p-4 pt-2 flex-wrap">
+        <button type="button" id="copyBtn" class="px-4 py-2 rounded-full font-semibold text-sm text-white border-[1.5px] border-[#3E7D68] hover:bg-[#14382D]">Copy schema</button>
+        <button type="button" id="downloadBtn" class="px-4 py-2 rounded-full font-semibold text-sm" style="background:var(--mint); color:var(--accent-dark)">Download .ts</button>
+        <span id="copyMsg" class="text-sm font-semibold self-center" style="color:#BFE3CE" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-4 flex flex-wrap gap-x-6 gap-y-1 justify-center text-sm font-medium" style="color:var(--muted)" aria-live="polite">
+    <span>Fields: <strong id="statFields" style="color:var(--ink)">0</strong></span>
+    <span>Objects: <strong id="statObjects" style="color:var(--ink)">0</strong></span>
+    <span>Arrays: <strong id="statArrays" style="color:var(--ink)">0</strong></span>
+    <span>Optional: <strong id="statOptionals" style="color:var(--ink)">0</strong></span>
+    <span>Enums: <strong id="statEnums" style="color:var(--ink)">0</strong></span>
+  </div>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<article class="mx-auto max-w-4xl px-4 sm:px-6 pb-4" id="article">
+  <h2 class="display text-3xl font-extrabold mt-8">Why Runtime Validation Matters More Than Types Alone</h2>
+  <p class="mt-4 leading-relaxed">TypeScript developers live with a comfortable illusion: because a field is declared as a string in an interface, it will be a string when the code runs. Interfaces, however, are erased at compile time. They check the code you wrote, not the data you receive. The JSON that arrives from an API, a webhook, a config file, a message queue or local storage has never read your interfaces. A backend deploys, a third-party API changes a field from a number to a formatted string, one record in ten thousand carries a null where you expected an object — and your beautifully typed application discovers the truth in production, usually as an undefined-property crash three functions away from the actual cause.</p>
+  <p class="mt-4 leading-relaxed">Runtime validation closes that gap. Instead of trusting data at the boundary, you parse it: the payload is checked against a schema the moment it enters your system, and either it conforms — in which case you receive a value that is genuinely, provably of the expected shape — or it fails loudly, at the boundary, with a precise description of which field was wrong and how. Bugs move from "somewhere deep in the app, eventually" to "this exact field, in this exact response, right now". That shift is why validation libraries have become standard equipment in serious TypeScript codebases, and Zod is the most widely adopted of them.</p>
+  <p class="mt-4 leading-relaxed">Zod's particular appeal is that the schema is the single source of truth. You define a schema once, as ordinary TypeScript code, and Zod infers the static type from it automatically with <span class="mono">z.infer</span>. There is no separate interface to keep in sync, no code generation step to run, and no possibility of the type and the validator drifting apart — they are the same artefact viewed from two sides. A schema also composes beautifully: small object schemas nest inside larger ones, arrays wrap element schemas, unions express "one of these shapes", and refinements layer domain rules on top of structural ones. The catch is that writing the first schema for a large, real payload by hand is tedious and error-prone. That is the exact job this JSON to Zod generator does for you: it studies a genuine sample of your data and writes the structural schema the sample proves.</p>
+
+  <h2 class="display text-3xl font-extrabold mt-10">Zod Basics: Reading a Generated Schema</h2>
+  <p class="mt-4 leading-relaxed">A generated schema reads almost like the JSON it came from. A nested JSON object becomes a nested <span class="mono">z.object</span>. A string becomes <span class="mono">z.string()</span>, a number becomes <span class="mono">z.number()</span> — JSON has only one numeric type, so integers and floats are both <span class="mono">z.number()</span>; if a field must specifically be an integer, add <span class="mono">.int()</span> yourself as a domain rule. A boolean becomes <span class="mono">z.boolean()</span>. An array becomes <span class="mono">z.array(...)</span> wrapping the schema for its elements, and when elements have genuinely different shapes, ZodForge emits a <span class="mono">z.union([...])</span> of every observed variant rather than pretending the data was tidier than it is: a mixed array like <span class="mono">[1, "a", null]</span> honestly becomes <span class="mono">z.array(z.union([z.number(), z.string(), z.null()]))</span>.</p>
+  <p class="mt-4 leading-relaxed">To use the output, paste it into a TypeScript file, import Zod with <span class="mono">import { z } from "zod"</span>, and call <span class="mono">RootSchema.parse(data)</span> where data enters your system. <span class="mono">parse</span> returns the validated, typed value or throws a <span class="mono">ZodError</span> describing every problem found; if you would rather handle failure as a value than an exception, <span class="mono">safeParse</span> returns a success flag and either the data or the error. Below the schema, ZodForge always emits the companion line <span class="mono">export type Root = z.infer&lt;typeof RootSchema&gt;</span>, so the rest of your codebase can import a normal TypeScript type that can never drift from the validator.</p>
+  <p class="mt-4 leading-relaxed">Two modifiers deserve attention because they change what "valid" means. Chained suffixes such as <span class="mono">.optional()</span> and the union-with-null pattern describe whether a key may be absent or explicitly null, covered in the next section. Object-level suffixes — <span class="mono">.strict()</span> and <span class="mono">.passthrough()</span> — describe what happens to keys the schema does not know about, covered after that. Everything else in a generated schema is pure structure, which is precisely why generated schemas are such a good starting point: you layer your own refinements — string formats, numeric ranges, cross-field rules — on top of a skeleton that is already faithful to real data.</p>
+
+  <h2 class="display text-3xl font-extrabold mt-10">Nullable vs Optional: Two Different Promises</h2>
+  <p class="mt-4 leading-relaxed">Beginners routinely confuse <span class="mono">nullable</span> and <span class="mono">optional</span>, and the confusion creates real bugs, because the two words answer two different questions. <em>Optional</em> answers: may this key be <strong>absent</strong> from the object? <em>Nullable</em> answers: may this key be present with the explicit value <strong>null</strong>? JSON APIs use both patterns constantly, and they are not interchangeable — a field that is always present but sometimes null is not optional, and a field that is sometimes missing entirely is not nullable.</p>
+  <p class="mt-4 leading-relaxed">ZodForge keeps the two ideas separate, deriving each from evidence in your sample. Optional detection works by comparison: when the input is an array of objects, the generator lines up every item and checks which keys each item actually carries. A key missing from even one item is emitted with <span class="mono">.optional()</span>, because the data itself has demonstrated that the key is not guaranteed. A key present in every item stays required — guessing it optional would weaken your schema for no reason. This is one of the strongest arguments for generating schemas from real samples of many records rather than from a single pretty example: a single hand-picked response hides every optional field your API actually produces.</p>
+  <p class="mt-4 leading-relaxed">Null is handled with the union idiom. A field observed only ever as null becomes <span class="mono">z.null()</span>. A field observed sometimes as a string and sometimes as null becomes <span class="mono">z.union([z.string(), z.null()])</span>. In Zod, <span class="mono">z.string().nullable()</span> is defined as exactly that union, so the two forms behave identically at runtime; the union form is used here because it generalises — a field seen as string, number and null becomes a three-member union, which <span class="mono">.nullable()</span> alone cannot express. If your team's style guide prefers <span class="mono">.nullable()</span> for the simple two-member case, rewriting it is safe and changes nothing. What you should not do is merge the concepts: marking a sometimes-null field <span class="mono">.optional()</span> will reject payloads where the key is present and null, and marking a sometimes-absent field nullable will reject payloads where it is simply missing. The generator's evidence-based split avoids both traps.</p>
+
+  <h2 class="display text-3xl font-extrabold mt-10">Object Modes: Strict, Strip and Passthrough</h2>
+  <p class="mt-4 leading-relaxed">What should happen when an object contains a key your schema does not mention? Zod offers three answers, and the right one depends on what the schema is guarding. The default, <strong>strip</strong>, silently removes unknown keys from the parsed output. Stripping is a sensible default for API responses you consume: the backend may add fields over time, your code ignores them, and the value you keep is exactly the shape you declared — no surprise properties leak deeper into the application.</p>
+  <p class="mt-4 leading-relaxed"><strong>Passthrough</strong>, applied with <span class="mono">.passthrough()</span>, keeps unknown keys in the output. Choose it when you are validating data you must forward or store intact — a proxy layer, a webhook relay, an import pipeline — where dropping fields would lose information that someone downstream needs, but you still want the known fields checked. <strong>Strict</strong>, applied with <span class="mono">.strict()</span>, makes parsing fail when any unknown key appears. Strict mode is the right choice at trust boundaries where an unexpected key is a signal worth surfacing: validating request bodies your own API accepts, checking configuration files for typos (a misspelled <span class="mono">timeot</span> key failing loudly beats a silently ignored timeout), or contract-testing a partner integration. ZodForge's object-mode toggle applies your choice to every generated <span class="mono">z.object</span> — root and nested alike — because mixing modes accidentally is a common source of "why did that key survive?" confusion. Pick deliberately: strip for consuming, passthrough for forwarding, strict for policing.</p>
+
+  <h2 class="display text-3xl font-extrabold mt-10">Enum Inference — and Its Honest Caveats</h2>
+  <p class="mt-4 leading-relaxed">Some string fields are not really free text. A status that is only ever <span class="mono">live</span>, <span class="mono">draft</span> or <span class="mono">paused</span>, a role that is only <span class="mono">admin</span> or <span class="mono">editor</span>, a currency that is only <span class="mono">USD</span> or <span class="mono">EUR</span> — these are enumerations wearing a string costume, and validating them as plain <span class="mono">z.string()</span> throws away real information. When an array of objects contains a string field that takes at most four distinct values across all items, ZodForge offers the tighter schema <span class="mono">z.enum([...])</span> with exactly those values. Validation then catches genuine errors — a misspelled or newly invented status fails at the boundary instead of flowing into a switch statement's default branch — and TypeScript narrows the field to a literal union type, so exhaustiveness checks in your code actually work.</p>
+  <p class="mt-4 leading-relaxed">The caveat, stated plainly: inference is not knowledge. A field can repeat a handful of values in your sample and still be free text in reality — four users in a sample might genuinely have only three distinct first names between them, and real cities, tags and SKUs repeat in small samples too. An over-eager enum rejects legitimate future data, which is often worse than a loose string. That is why enum detection here is deliberately conservative — it only fires across arrays of objects where a field demonstrably cycles through a small value set, the toggle is visible, and turning it off restores plain <span class="mono">z.string()</span> everywhere. The professional workflow is to treat a suggested enum as a question, not an answer: does this field have a closed vocabulary in the domain? If yes, keep the enum and enjoy the safety. If the field is open-ended, switch detection off. Your schema should encode what you know about the domain, with the sample as evidence — never the sample as the whole truth.</p>
+
+  <h2 class="display text-3xl font-extrabold mt-10">Naming, Hoisting and Working With the Output</h2>
+  <p class="mt-4 leading-relaxed">For shallow payloads, an inline nested schema is the clearest form. As payloads deepen, deeply nested inline schemas become hard to read, hard to reuse and hard to test in isolation. The hoist toggle answers that: every nested object is lifted into its own named constant — an address becomes <span class="mono">const AddressSchema = z.object(...)</span> — and parents reference the names instead of inlining the bodies. Referenced schemas can be imported individually, unit-tested against their own fixtures, and reused when the same shape appears in several endpoints. The root schema name is yours to set: name it after the domain concept — <span class="mono">UserSchema</span>, <span class="mono">OrderSchema</span>, <span class="mono">ConfigSchema</span> — and the inferred type follows automatically, since <span class="mono">z.infer</span> derives <span class="mono">User</span> from <span class="mono">UserSchema</span>. Names derived from array keys are singularised, so an <span class="mono">items</span> array yields an <span class="mono">ItemSchema</span>, keeping the generated code idiomatic rather than mechanical.</p>
+  <p class="mt-4 leading-relaxed">Finally, an honesty note about every generator, this one included: a schema generated from a sample can only describe what the sample shows. It cannot know that a string is really an email, that a number must be positive, or that one field must equal another. Treat the output as a faithful structural draft — most of the typing done, all of the shape right — and then add the semantic layer yourself: <span class="mono">.email()</span>, <span class="mono">.min()</span>, <span class="mono">.max()</span>, <span class="mono">.uuid()</span>, refinements and transforms. That division of labour is the efficient one: the machine does the tedious, error-prone transcription of shape, and you spend your judgement where judgement is actually needed.</p>
+</article>
+
+<section class="mx-auto max-w-4xl px-4 sm:px-6 pb-10" aria-label="Frequently asked questions">
+  <h2 class="display text-3xl font-extrabold mt-6">Frequently Asked Questions</h2>
+  <div class="mt-5 space-y-3">
+    <details class="bg-white border border-[#D8EDDD] rounded-2xl p-5">
+      <summary class="font-bold cursor-pointer">What does a JSON to Zod converter actually produce?</summary>
+      <p class="mt-2 leading-relaxed" style="color:var(--muted)">It produces a Zod schema — runtime validation code such as <span class="mono">z.object({ name: z.string() })</span> — plus the TypeScript type inferred from it with <span class="mono">z.infer</span>. Unlike a plain TypeScript interface, a Zod schema can parse and validate real data at runtime, rejecting payloads that do not match and returning typed, trusted values.</p>
+    </details>
+    <details class="bg-white border border-[#D8EDDD] rounded-2xl p-5">
+      <summary class="font-bold cursor-pointer">How is null handled — .nullable() or a union?</summary>
+      <p class="mt-2 leading-relaxed" style="color:var(--muted)">ZodForge uses the union idiom: a value that is only ever null becomes <span class="mono">z.null()</span>, and a field observed as both a string and null becomes <span class="mono">z.union([z.string(), z.null()])</span>. That is exactly what <span class="mono">z.string().nullable()</span> is shorthand for in Zod, so you can rewrite it as <span class="mono">.nullable()</span> if your codebase prefers that style — the behaviour is identical.</p>
+    </details>
+    <details class="bg-white border border-[#D8EDDD] rounded-2xl p-5">
+      <summary class="font-bold cursor-pointer">How are optional fields detected?</summary>
+      <p class="mt-2 leading-relaxed" style="color:var(--muted)">When your JSON is an array of objects, ZodForge compares the keys of every item. A key that is missing from at least one item is emitted with <span class="mono">.optional()</span>, because the data itself proves that key is not always present. A key present in every item stays required. Optional is about absence; nullable is about an explicit null value — the generator keeps the two ideas separate, just as Zod does.</p>
+    </details>
+    <details class="bg-white border border-[#D8EDDD] rounded-2xl p-5">
+      <summary class="font-bold cursor-pointer">What is the difference between strict, strip and passthrough object modes?</summary>
+      <p class="mt-2 leading-relaxed" style="color:var(--muted)">They control what happens to object keys that are not in the schema. Strip is Zod's default: unknown keys are silently removed from the parsed result. Passthrough (<span class="mono">.passthrough()</span>) keeps unknown keys in the output. Strict (<span class="mono">.strict()</span>) makes parsing fail if any unknown key appears. ZodForge applies the mode you choose to every generated <span class="mono">z.object</span>, consistently.</p>
+    </details>
+    <details class="bg-white border border-[#D8EDDD] rounded-2xl p-5">
+      <summary class="font-bold cursor-pointer">When does ZodForge suggest a z.enum, and when should I turn it off?</summary>
+      <p class="mt-2 leading-relaxed" style="color:var(--muted)">Inside an array of objects, if a string field takes no more than four distinct values across the items — like a status that is only ever live, draft or paused — ZodForge emits <span class="mono">z.enum</span> with those values instead of a loose <span class="mono">z.string()</span>. Turn enum detection off when the field is genuinely free text that merely happens to repeat in your sample, such as names or cities, otherwise you will reject legitimate future values.</p>
+    </details>
+    <details class="bg-white border border-[#D8EDDD] rounded-2xl p-5">
+      <summary class="font-bold cursor-pointer">Is my JSON uploaded to a server?</summary>
+      <p class="mt-2 leading-relaxed" style="color:var(--muted)">No. The conversion runs entirely in your browser with JavaScript. Your JSON is never uploaded, stored or logged, so it is safe to use with internal API responses, staging payloads and other data you would not paste into a server-side tool. There is no account and no usage limit.</p>
+    </details>
+  </div>
+</section>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/csvjson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CsvJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/envparse/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">EnvParse</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/fakerly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Fakerly</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/flatjson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FlatJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsondiff/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSON Diff Tool: Compare Two JSON Objects Side by Side</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsonpath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSONPath</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsonschema/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JsonSchema</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/manifestgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ManifestGen</a></li></ul></section>
+<footer class="border-t border-[#D8EDDD] bg-[#EFF7F1]">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row gap-4 items-center justify-between">
+    <div>
+      <p class="display font-extrabold text-lg">ZodForge</p>
+      <p class="text-sm" style="color:var(--muted)">Paste JSON, get a Zod validation schema and its inferred TypeScript type — free, instant and private in your browser.</p>
+    </div>
+    <nav class="flex gap-2 shrink-0" aria-label="Footer">
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-full font-semibold text-sm border-[1.5px] border-[#BFE3CE] bg-white">Home</a>
+      <a href="https://fixoraa.tech" class="px-4 py-2 rounded-full font-semibold text-sm border-[1.5px] border-[#BFE3CE] bg-white">More Tools</a>
+    </nav>
+  </div>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pb-8 text-sm" style="color:var(--muted)">Made by <a href="https://fixoraa.tech" class="font-bold underline" style="color:var(--accent)">Fixoraa</a></div>
+</footer>
+
+<script>
+/*GEN-START*/
+function zodPascal(str){
+  var parts = String(str).split(/[^A-Za-z0-9]+/).filter(Boolean);
+  var out = parts.map(function(p){ return p.charAt(0).toUpperCase() + p.slice(1); }).join('');
+  if (!out) out = 'Nested';
+  if (/^[0-9]/.test(out)) out = 'N' + out;
+  return out;
+}
+function zodSingular(word){
+  if (/ies$/.test(word) && word.length > 3) return word.slice(0, -3) + 'y';
+  if (/(ses|xes|zes|ches|shes)$/.test(word)) return word.slice(0, -2);
+  if (/s$/.test(word) && !/ss$/.test(word)) return word.slice(0, -1);
+  return word;
+}
+function zodIsObject(v){ return v !== null && typeof v === 'object' && !Array.isArray(v); }
+function zodTypeKey(v){ if (v === null) return 'null'; if (Array.isArray(v)) return 'array'; return typeof v; }
+
+function generateZod(value, options){
+  var opts = { rootName: 'Root', hoist: false, objectMode: 'strip', enumDetect: true };
+  if (options) for (var k in options) opts[k] = options[k];
+  var stats = { fields: 0, objects: 0, arrays: 0, enums: 0, optionals: 0 };
+  var hoisted = [];
+  var usedNames = {};
+  var rootBase = zodPascal(String(opts.rootName || 'Root').replace(/Schema$/, '')) || 'Root';
+  var rootSchemaName = rootBase + 'Schema';
+  usedNames[rootSchemaName] = true;
+
+  function uniqueName(base){
+    var name = base;
+    var i = 2;
+    while (usedNames[name]) { name = base + i; i++; }
+    usedNames[name] = true;
+    return name;
+  }
+  function modeSuffix(){
+    if (opts.objectMode === 'strict') return '.strict()';
+    if (opts.objectMode === 'passthrough') return '.passthrough()';
+    return '';
+  }
+  function keyText(key){
+    return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(key) ? key : JSON.stringify(key);
+  }
+  function primitiveSchema(v){
+    var t = typeof v;
+    if (t === 'string') return 'z.string()';
+    if (t === 'number') return 'z.number()';
+    if (t === 'boolean') return 'z.boolean()';
+    return 'z.unknown()';
+  }
+
+  function mergedObjectSchema(samples, hint, indent, isRoot){
+    stats.objects++;
+    var keys = [];
+    var seen = {};
+    samples.forEach(function(s){
+      Object.keys(s).forEach(function(key){ if (!seen[key]) { seen[key] = true; keys.push(key); } });
+    });
+    stats.fields += keys.length;
+    var padIn = ''; for (var a = 0; a < indent + 1; a++) padIn += '  ';
+    var pad = ''; for (var b = 0; b < indent; b++) pad += '  ';
+    var entries = keys.map(function(key){
+      var present = [];
+      samples.forEach(function(s){ if (Object.prototype.hasOwnProperty.call(s, key)) present.push(s[key]); });
+      var missing = samples.length - present.length;
+      var schema;
+      var allStrings = present.length > 0 && present.every(function(v){ return typeof v === 'string'; });
+      if (allStrings && opts.enumDetect && samples.length > 1 && present.length >= 3){
+        var distinct = [];
+        present.forEach(function(v){ if (distinct.indexOf(v) === -1) distinct.push(v); });
+        if (distinct.length >= 2 && distinct.length <= 4 && distinct.length < present.length){
+          schema = 'z.enum([' + distinct.map(function(v){ return JSON.stringify(v); }).join(', ') + '])';
+          stats.enums++;
+        }
+      }
+      if (!schema) schema = schemaForSamples(present, key, indent + 1);
+      if (missing > 0){ schema += '.optional()'; stats.optionals++; }
+      return padIn + keyText(key) + ': ' + schema;
+    });
+    var body;
+    if (!entries.length) body = 'z.object({})' + modeSuffix();
+    else body = 'z.object({\n' + entries.join(',\n') + ',\n' + pad + '})' + modeSuffix();
+    if (opts.hoist && !isRoot){
+      var name = uniqueName(zodPascal(zodSingular(hint || 'nested')) + 'Schema');
+      if (indent > 0){
+        var strip = ''; for (var c = 0; c < indent * 2; c++) strip += ' ';
+        body = body.split('\n').map(function(line, i){ return i === 0 ? line : line.replace(strip, ''); }).join('\n');
+      }
+      hoisted.push({ name: name, body: body });
+      return name;
+    }
+    return body;
+  }
+
+  function schemaForSamples(values, hint, indent){
+    if (!values.length) return 'z.unknown()';
+    var order = [];
+    var groups = {};
+    values.forEach(function(v){
+      var tk = zodTypeKey(v);
+      if (!groups[tk]) { groups[tk] = []; order.push(tk); }
+      groups[tk].push(v);
+    });
+    var members = order.map(function(tk){
+      var group = groups[tk];
+      if (tk === 'null') return 'z.null()';
+      if (tk === 'object') return mergedObjectSchema(group, hint, indent, false);
+      if (tk === 'array'){
+        stats.arrays++;
+        var elems = [];
+        group.forEach(function(arr){ elems = elems.concat(arr); });
+        if (!elems.length) return 'z.array(z.unknown())';
+        return 'z.array(' + schemaForSamples(elems, hint, indent) + ')';
+      }
+      return primitiveSchema(group[0]);
+    });
+    var unique = [];
+    members.forEach(function(m){ if (unique.indexOf(m) === -1) unique.push(m); });
+    if (unique.length === 1) return unique[0];
+    return 'z.union([' + unique.join(', ') + '])';
+  }
+
+  function schemaForRoot(v){
+    if (zodIsObject(v)) return mergedObjectSchema([v], rootBase, 0, true);
+    if (Array.isArray(v)){
+      stats.arrays++;
+      if (!v.length) return 'z.array(z.unknown())';
+      return 'z.array(' + schemaForSamples(v, rootBase, 0) + ')';
+    }
+    if (v === null) return 'z.null()';
+    return primitiveSchema(v);
+  }
+
+  var rootBody = schemaForRoot(value);
+  var lines = [];
+  lines.push('import { z } from "zod";');
+  lines.push('');
+  hoisted.forEach(function(h){
+    lines.push('const ' + h.name + ' = ' + h.body + ';');
+    lines.push('');
+  });
+  lines.push('export const ' + rootSchemaName + ' = ' + rootBody + ';');
+  lines.push('');
+  lines.push('export type ' + rootBase + ' = z.infer<typeof ' + rootSchemaName + '>;');
+  return { code: lines.join('\n'), stats: stats };
+}
+
+function generateZodFromJson(text, options){
+  var value;
+  try { value = JSON.parse(text); }
+  catch (e){
+    var msg = String(e && e.message ? e.message : e);
+    var posMatch = /position\s+(\d+)/i.exec(msg);
+    var friendly = 'Invalid JSON: ' + msg;
+    if (posMatch){
+      var pos = parseInt(posMatch[1], 10);
+      var upto = String(text).slice(0, pos);
+      var line = upto.split('\n').length;
+      var col = pos - upto.lastIndexOf('\n');
+      friendly += ' (line ' + line + ', column ' + col + ')';
+    }
+    return { ok: false, error: friendly };
+  }
+  var out = generateZod(value, options);
+  return { ok: true, code: out.code, stats: out.stats };
+}
+/*GEN-END*/
+</script>
+
+<script>
+(function(){
+  var input = document.getElementById('jsonInput');
+  var output = document.getElementById('zodOutput');
+  var errorBox = document.getElementById('errorBox');
+  var rootNameEl = document.getElementById('rootName');
+  var hoistEl = document.getElementById('hoistToggle');
+  var enumEl = document.getElementById('enumToggle');
+  var copyMsg = document.getElementById('copyMsg');
+  var debounce = null;
+
+  var PRESETS = {
+    user: { root: 'User', json: JSON.stringify({ id: 101, name: 'Maya Chen', email: 'maya@example.com', active: true, score: 9.5, nickname: null, roles: ['admin', 'editor'], address: { city: 'Pune', zip: '411001', geo: { lat: 18.52, lng: 73.86 } } }, null, 2) },
+    product: { root: 'Catalog', json: JSON.stringify({ products: [ { sku: 'A1', price: 499, status: 'live', stock: 12 }, { sku: 'A2', price: 899, status: 'draft' }, { sku: 'A3', price: 299, status: 'live', stock: 0 }, { sku: 'A4', price: 199, status: 'paused', stock: 5 } ], total: 4, currency: 'INR' }, null, 2) },
+    config: { root: 'Config', json: JSON.stringify({ app: { name: 'billing', debug: false, retries: 3 }, features: { beta: true, newCheckout: false }, endpoints: ['https://api.example.com', 'https://backup.example.com'], limits: { maxUsers: 50, timeoutMs: 30000 }, notes: null }, null, 2) }
+  };
+
+  function currentOptions(){
+    var mode = document.querySelector('input[name="objmode"]:checked');
+    return { rootName: rootNameEl.value.trim() || 'Root', hoist: hoistEl.checked, enumDetect: enumEl.checked, objectMode: mode ? mode.value : 'strip' };
+  }
+  function setStat(id, n){ document.getElementById(id).textContent = n; }
+  function convert(){
+    var text = input.value;
+    document.getElementById('inputStats').textContent = text.length + ' chars';
+    if (!text.trim()){
+      output.value = '';
+      errorBox.classList.add('hidden');
+      document.getElementById('outputStats').textContent = '0 fields';
+      setStat('statFields', 0); setStat('statObjects', 0); setStat('statArrays', 0); setStat('statOptionals', 0); setStat('statEnums', 0);
+      return;
+    }
+    var res = generateZodFromJson(text, currentOptions());
+    if (!res.ok){
+      errorBox.textContent = '⚠ ' + res.error + ' — fix the JSON and the schema will regenerate automatically.';
+      errorBox.classList.remove('hidden');
+      output.value = '';
+      document.getElementById('outputStats').textContent = 'invalid JSON';
+      return;
+    }
+    errorBox.classList.add('hidden');
+    output.value = res.code;
+    document.getElementById('outputStats').textContent = res.stats.fields + ' fields · ' + res.code.split('\n').length + ' lines';
+    setStat('statFields', res.stats.fields); setStat('statObjects', res.stats.objects); setStat('statArrays', res.stats.arrays); setStat('statOptionals', res.stats.optionals); setStat('statEnums', res.stats.enums);
+  }
+  function schedule(){ clearTimeout(debounce); debounce = setTimeout(convert, 250); }
+
+  input.addEventListener('input', schedule);
+  rootNameEl.addEventListener('input', schedule);
+  hoistEl.addEventListener('change', convert);
+  enumEl.addEventListener('change', convert);
+  document.querySelectorAll('input[name="objmode"]').forEach(function(r){ r.addEventListener('change', convert); });
+  document.getElementById('convertBtn').addEventListener('click', convert);
+  document.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var p = PRESETS[btn.getAttribute('data-preset')];
+      if (!p) return;
+      input.value = p.json;
+      rootNameEl.value = p.root;
+      convert();
+    });
+  });
+  document.getElementById('clearBtn').addEventListener('click', function(){ input.value = ''; convert(); input.focus(); });
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    if (!output.value) { copyMsg.textContent = 'Nothing to copy yet.'; return; }
+    function done(){ copyMsg.textContent = 'Copied ✓'; setTimeout(function(){ copyMsg.textContent = ''; }, 2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(output.value).then(done, function(){ output.select(); document.execCommand('copy'); done(); });
+    else { output.select(); document.execCommand('copy'); done(); }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', function(){
+    if (!output.value) { copyMsg.textContent = 'Nothing to download yet.'; return; }
+    var name = (rootNameEl.value.trim() || 'Root').replace(/[^A-Za-z0-9_-]+/g, '-').toLowerCase();
+    var blob = new Blob([output.value], { type: 'text/typescript' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name + '.schema.ts';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  var p = PRESETS.user;
+  input.value = p.json;
+  rootNameEl.value = p.root;
+  convert();
+})();
+</script>
+</body>
+</html>

@@ -1,145 +1,928 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DevTools — Free Online Developer Tools</title>
-<meta name="description" content="Free online developer tools: formatters, validators, generators, encoders, converters and debugging utilities for programmers. No signup, unlimited free usage.">
+<title>Free Developer Tools Online — JSON, Base64, Password &amp; QR</title>
+<meta name="description" content="154 free developer tools: JSON formatter, Base64, password generator, QR codes and more. No signup, runs in your browser.">
 <link rel="canonical" href="https://dev.fixoraa.tech/">
+<script>(function(){try{var t=localStorage.getItem('fixoraa-theme');document.documentElement.setAttribute('data-theme', t==='dark'?'dark':'light');}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Free Online Developer Tools", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://dev.fixoraa.tech/alphablend/", "name": "AlphaBlend"}, {"@type": "ListItem", "position": 2, "url": "https://dev.fixoraa.tech/animforge/", "name": "AnimForge"}, {"@type": "ListItem", "position": 3, "url": "https://dev.fixoraa.tech/apikeygen/", "name": "KeyForge"}, {"@type": "ListItem", "position": 4, "url": "https://dev.fixoraa.tech/barforge/", "name": "BarForge"}, {"@type": "ListItem", "position": 5, "url": "https://dev.fixoraa.tech/base32hex/", "name": "Base32Hex"}, {"@type": "ListItem", "position": 6, "url": "https://dev.fixoraa.tech/base64img/", "name": "Base64Img"}, {"@type": "ListItem", "position": 7, "url": "https://dev.fixoraa.tech/bezierlab/", "name": "BezierLab"}, {"@type": "ListItem", "position": 8, "url": "https://dev.fixoraa.tech/binbridge/", "name": "BinBridge"}, {"@type": "ListItem", "position": 9, "url": "https://dev.fixoraa.tech/bitratecalc/", "name": "BitrateCalc"}, {"@type": "ListItem", "position": 10, "url": "https://dev.fixoraa.tech/blendwave/", "name": "BlendWave"}, {"@type": "ListItem", "position": 11, "url": "https://dev.fixoraa.tech/breakpoint/", "name": "BreakPoint"}, {"@type": "ListItem", "position": 12, "url": "https://dev.fixoraa.tech/buttongen/", "name": "ButtonForge"}, {"@type": "ListItem", "position": 13, "url": "https://dev.fixoraa.tech/cablelength/", "name": "CableLength"}, {"@type": "ListItem", "position": 14, "url": "https://dev.fixoraa.tech/camcheck/", "name": "CamCheck"}, {"@type": "ListItem", "position": 15, "url": "https://dev.fixoraa.tech/certdays/", "name": "CertDays"}, {"@type": "ListItem", "position": 16, "url": "https://dev.fixoraa.tech/changeloggen/", "name": "ChangeLog"}, {"@type": "ListItem", "position": 17, "url": "https://dev.fixoraa.tech/chmodly/", "name": "Chmodly"}, {"@type": "ListItem", "position": 18, "url": "https://dev.fixoraa.tech/cipherlab/", "name": "CipherLab"}, {"@type": "ListItem", "position": 19, "url": "https://dev.fixoraa.tech/colorblindsim/", "name": "ColorBlindSim"}, {"@type": "ListItem", "position": 20, "url": "https://dev.fixoraa.tech/colorpalettepro/", "name": "PalettePro"}, {"@type": "ListItem", "position": 21, "url": "https://dev.fixoraa.tech/commitcraft/", "name": "CommitCraft"}, {"@type": "ListItem", "position": 22, "url": "https://dev.fixoraa.tech/contrastlab/", "name": "ContrastLab"}, {"@type": "ListItem", "position": 23, "url": "https://dev.fixoraa.tech/cookielens/", "name": "CookieLens"}, {"@type": "ListItem", "position": 24, "url": "https://dev.fixoraa.tech/cronhuman/", "name": "CronHuman"}, {"@type": "ListItem", "position": 25, "url": "https://dev.fixoraa.tech/cronsage/", "name": "CronSage"}, {"@type": "ListItem", "position": 26, "url": "https://dev.fixoraa.tech/cspbuilder/", "name": "ShieldHeader"}, {"@type": "ListItem", "position": 27, "url": "https://dev.fixoraa.tech/cssclamp/", "name": "CssClamp"}, {"@type": "ListItem", "position": 28, "url": "https://dev.fixoraa.tech/cssfilter/", "name": "CssFilter"}, {"@type": "ListItem", "position": 29, "url": "https://dev.fixoraa.tech/csvjson/", "name": "CsvJson"}, {"@type": "ListItem", "position": 30, "url": "https://dev.fixoraa.tech/csvstats/", "name": "CsvStats"}, {"@type": "ListItem", "position": 31, "url": "https://dev.fixoraa.tech/curlsmith/", "name": "CurlSmith"}, {"@type": "ListItem", "position": 32, "url": "https://dev.fixoraa.tech/datacap/", "name": "DataCap"}, {"@type": "ListItem", "position": 33, "url": "https://dev.fixoraa.tech/digitaldeclutter/", "name": "DigitalDeclutter"}, {"@type": "ListItem", "position": 34, "url": "https://dev.fixoraa.tech/dlcalc/", "name": "DlCalc"}, {"@type": "ListItem", "position": 35, "url": "https://dev.fixoraa.tech/dnsprop/", "name": "DNSProp"}, {"@type": "ListItem", "position": 36, "url": "https://dev.fixoraa.tech/dockerlens/", "name": "DockerLens"}, {"@type": "ListItem", "position": 37, "url": "https://dev.fixoraa.tech/edpicalc/", "name": "EDPICalc"}, {"@type": "ListItem", "position": 38, "url": "https://dev.fixoraa.tech/emailbatch/", "name": "EmailBatch"}, {"@type": "ListItem", "position": 39, "url": "https://dev.fixoraa.tech/envparse/", "name": "EnvParse"}, {"@type": "ListItem", "position": 40, "url": "https://dev.fixoraa.tech/epochly/", "name": "Epochly"}, {"@type": "ListItem", "position": 41, "url": "https://dev.fixoraa.tech/fakerly/", "name": "Fakerly"}, {"@type": "ListItem", "position": 42, "url": "https://dev.fixoraa.tech/filebackup/", "name": "FileBackup"}, {"@type": "ListItem", "position": 43, "url": "https://dev.fixoraa.tech/flatjson/", "name": "FlatJson"}, {"@type": "ListItem", "position": 44, "url": "https://dev.fixoraa.tech/flexforge/", "name": "FlexForge"}, {"@type": "ListItem", "position": 45, "url": "https://dev.fixoraa.tech/flexlab/", "name": "FlexLab"}, {"@type": "ListItem", "position": 46, "url": "https://dev.fixoraa.tech/gitaid/", "name": "GitAid"}, {"@type": "ListItem", "position": 47, "url": "https://dev.fixoraa.tech/gitcommands/", "name": "GitCompass"}, {"@type": "ListItem", "position": 48, "url": "https://dev.fixoraa.tech/gitignoregen/", "name": "IgnoreIvy"}, {"@type": "ListItem", "position": 49, "url": "https://dev.fixoraa.tech/glyphcode/", "name": "GlyphCode"}, {"@type": "ListItem", "position": 50, "url": "https://dev.fixoraa.tech/gridgencss/", "name": "GridGenCSS"}, {"@type": "ListItem", "position": 51, "url": "https://dev.fixoraa.tech/hashforge/", "name": "HashForge"}, {"@type": "ListItem", "position": 52, "url": "https://dev.fixoraa.tech/headerparse/", "name": "HeaderParse"}, {"@type": "ListItem", "position": 53, "url": "https://dev.fixoraa.tech/hexsum/", "name": "HexSum"}, {"@type": "ListItem", "position": 54, "url": "https://dev.fixoraa.tech/hook-forge/", "name": "HookForge"}, {"@type": "ListItem", "position": 55, "url": "https://dev.fixoraa.tech/htaccessgen/", "name": "HtaccessGen"}, {"@type": "ListItem", "position": 56, "url": "https://dev.fixoraa.tech/htpasswd/", "name": "HtPasswd"}, {"@type": "ListItem", "position": 57, "url": "https://dev.fixoraa.tech/htpasswdgen/", "name": "HtpasswdGen"}, {"@type": "ListItem", "position": 58, "url": "https://dev.fixoraa.tech/httpcache/", "name": "HttpCache"}, {"@type": "ListItem", "position": 59, "url": "https://dev.fixoraa.tech/huehive/", "name": "HueHive"}, {"@type": "ListItem", "position": 60, "url": "https://dev.fixoraa.tech/huename/", "name": "HueName"}, {"@type": "ListItem", "position": 61, "url": "https://dev.fixoraa.tech/ignorepilot/", "name": "IgnorePilot"}, {"@type": "ListItem", "position": 62, "url": "https://dev.fixoraa.tech/inboxzero/", "name": "InboxZero"}, {"@type": "ListItem", "position": 63, "url": "https://dev.fixoraa.tech/ipinfo/", "name": "IPInfo"}, {"@type": "ListItem", "position": 64, "url": "https://dev.fixoraa.tech/jsformat/", "name": "JSFormat"}, {"@type": "ListItem", "position": 65, "url": "https://dev.fixoraa.tech/jsondiff/", "name": "JsonDiff"}, {"@type": "ListItem", "position": 66, "url": "https://dev.fixoraa.tech/jsonpath/", "name": "JSONPath"}, {"@type": "ListItem", "position": 67, "url": "https://dev.fixoraa.tech/jsonschema/", "name": "JsonSchema"}, {"@type": "ListItem", "position": 68, "url": "https://dev.fixoraa.tech/jsontozod/", "name": "ZodForge"}, {"@type": "ListItem", "position": 69, "url": "https://dev.fixoraa.tech/jwtdecoder/", "name": "JwtLens"}, {"@type": "ListItem", "position": 70, "url": "https://dev.fixoraa.tech/keypeek/", "name": "KeyPeek"}, {"@type": "ListItem", "position": 71, "url": "https://dev.fixoraa.tech/kubegen/", "name": "KubeGen"}, {"@type": "ListItem", "position": 72, "url": "https://dev.fixoraa.tech/lineheight/", "name": "LineHeight"}, {"@type": "ListItem", "position": 73, "url": "https://dev.fixoraa.tech/linkaura/", "name": "LinkAura"}, {"@type": "ListItem", "position": 74, "url": "https://dev.fixoraa.tech/macaddr/", "name": "MacAddr"}, {"@type": "ListItem", "position": 75, "url": "https://dev.fixoraa.tech/macvendor/", "name": "MacVendor"}, {"@type": "ListItem", "position": 76, "url": "https://dev.fixoraa.tech/mailcheck/", "name": "MailCheck"}, {"@type": "ListItem", "position": 77, "url": "https://dev.fixoraa.tech/manifestgen/", "name": "ManifestGen"}, {"@type": "ListItem", "position": 78, "url": "https://dev.fixoraa.tech/markforge/", "name": "MarkForge"}, {"@type": "ListItem", "position": 79, "url": "https://dev.fixoraa.tech/mdtohtml/", "name": "MdToHtml"}, {"@type": "ListItem", "position": 80, "url": "https://dev.fixoraa.tech/metacheck/", "name": "MetaCheck"}, {"@type": "ListItem", "position": 81, "url": "https://dev.fixoraa.tech/mimemap/", "name": "MimeMap"}, {"@type": "ListItem", "position": 82, "url": "https://dev.fixoraa.tech/modelmint/", "name": "ModelMint"}, {"@type": "ListItem", "position": 83, "url": "https://dev.fixoraa.tech/monitorarm/", "name": "MonitorArm"}, {"@type": "ListItem", "position": 84, "url": "https://dev.fixoraa.tech/mousedpi/", "name": "MouseDpi"}, {"@type": "ListItem", "position": 85, "url": "https://dev.fixoraa.tech/nginxconf/", "name": "NginxConf"}, {"@type": "ListItem", "position": 86, "url": "https://dev.fixoraa.tech/ogcraft/", "name": "OgCraft"}, {"@type": "ListItem", "position": 87, "url": "https://dev.fixoraa.tech/ogimage/", "name": "OgImage"}, {"@type": "ListItem", "position": 88, "url": "https://dev.fixoraa.tech/oncallshift/", "name": "OnCallShift"}, {"@type": "ListItem", "position": 89, "url": "https://dev.fixoraa.tech/passphrase/", "name": "PassPhrase"}, {"@type": "ListItem", "position": 90, "url": "https://dev.fixoraa.tech/passsmith/", "name": "PassSmith"}, {"@type": "ListItem", "position": 91, "url": "https://dev.fixoraa.tech/passwordmeter/", "name": "PasswordMeter"}, {"@type": "ListItem", "position": 92, "url": "https://dev.fixoraa.tech/permitly/", "name": "Permitly"}, {"@type": "ListItem", "position": 93, "url": "https://dev.fixoraa.tech/phonebattery/", "name": "PhoneBattery"}, {"@type": "ListItem", "position": 94, "url": "https://dev.fixoraa.tech/pingen/", "name": "PinGen"}, {"@type": "ListItem", "position": 95, "url": "https://dev.fixoraa.tech/pkgjson/", "name": "PkgJson"}, {"@type": "ListItem", "position": 96, "url": "https://dev.fixoraa.tech/portatlas/", "name": "PortAtlas"}, {"@type": "ListItem", "position": 97, "url": "https://dev.fixoraa.tech/privacypolicy/", "name": "PolicyPilot"}, {"@type": "ListItem", "position": 98, "url": "https://dev.fixoraa.tech/pxremcalc/", "name": "PxRem"}, {"@type": "ListItem", "position": 99, "url": "https://dev.fixoraa.tech/querykit/", "name": "QueryKit"}, {"@type": "ListItem", "position": 100, "url": "https://dev.fixoraa.tech/radiusgen/", "name": "RadiusGen"}, {"@type": "ListItem", "position": 101, "url": "https://dev.fixoraa.tech/ratelimit/", "name": "RateLimit"}, {"@type": "ListItem", "position": 102, "url": "https://dev.fixoraa.tech/readmeforge/", "name": "ReadmeForge"}, {"@type": "ListItem", "position": 103, "url": "https://dev.fixoraa.tech/redirectgen/", "name": "Redirectly"}, {"@type": "ListItem", "position": 104, "url": "https://dev.fixoraa.tech/regexrex/", "name": "RegexRex"}, {"@type": "ListItem", "position": 105, "url": "https://dev.fixoraa.tech/robotsgen/", "name": "RobotsGen"}, {"@type": "ListItem", "position": 106, "url": "https://dev.fixoraa.tech/samplerate/", "name": "SampleRate"}, {"@type": "ListItem", "position": 107, "url": "https://dev.fixoraa.tech/scanova/", "name": "Scanova"}, {"@type": "ListItem", "position": 108, "url": "https://dev.fixoraa.tech/schemagen/", "name": "SchemaGen"}, {"@type": "ListItem", "position": 109, "url": "https://dev.fixoraa.tech/screenscope/", "name": "ScreenScope"}, {"@type": "ListItem", "position": 110, "url": "https://dev.fixoraa.tech/semverlab/", "name": "SemVerCheck"}, {"@type": "ListItem", "position": 111, "url": "https://dev.fixoraa.tech/sitemapgen/", "name": "SitemapGen"}, {"@type": "ListItem", "position": 112, "url": "https://dev.fixoraa.tech/slugifypro/", "name": "SlugifyPro"}, {"@type": "ListItem", "position": 113, "url": "https://dev.fixoraa.tech/specscope/", "name": "SpecScope"}, {"@type": "ListItem", "position": 114, "url": "https://dev.fixoraa.tech/sprintpoints/", "name": "SprintPoints"}, {"@type": "ListItem", "position": 115, "url": "https://dev.fixoraa.tech/sqlbuild/", "name": "SqlBuild"}, {"@type": "ListItem", "position": 116, "url": "https://dev.fixoraa.tech/sqlpolish/", "name": "SQLPolish"}, {"@type": "ListItem", "position": 117, "url": "https://dev.fixoraa.tech/srcsetgen/", "name": "SrcSetGen"}, {"@type": "ListItem", "position": 118, "url": "https://dev.fixoraa.tech/srihash/", "name": "SriHash"}, {"@type": "ListItem", "position": 119, "url": "https://dev.fixoraa.tech/standuptime/", "name": "StandupTime"}, {"@type": "ListItem", "position": 120, "url": "https://dev.fixoraa.tech/statusatlas/", "name": "StatusAtlas"}, {"@type": "ListItem", "position": 121, "url": "https://dev.fixoraa.tech/subnetly/", "name": "Subnetly"}, {"@type": "ListItem", "position": 122, "url": "https://dev.fixoraa.tech/svgpath/", "name": "SVGPath"}, {"@type": "ListItem", "position": 123, "url": "https://dev.fixoraa.tech/tabledata/", "name": "TableData"}, {"@type": "ListItem", "position": 124, "url": "https://dev.fixoraa.tech/tableforge/", "name": "TableForge"}, {"@type": "ListItem", "position": 125, "url": "https://dev.fixoraa.tech/tablemd/", "name": "TableMD"}, {"@type": "ListItem", "position": 126, "url": "https://dev.fixoraa.tech/tagcheck/", "name": "TagCheck"}, {"@type": "ListItem", "position": 127, "url": "https://dev.fixoraa.tech/termsgenerator/", "name": "ClauseCraft"}, {"@type": "ListItem", "position": 128, "url": "https://dev.fixoraa.tech/textshadow/", "name": "TextShadow"}, {"@type": "ListItem", "position": 129, "url": "https://dev.fixoraa.tech/tfgen/", "name": "TfGen"}, {"@type": "ListItem", "position": 130, "url": "https://dev.fixoraa.tech/ticketqueue/", "name": "TicketQueue"}, {"@type": "ListItem", "position": 131, "url": "https://dev.fixoraa.tech/tokenpeek/", "name": "TokenPeek"}, {"@type": "ListItem", "position": 132, "url": "https://dev.fixoraa.tech/tomlforge/", "name": "TOMLForge"}, {"@type": "ListItem", "position": 133, "url": "https://dev.fixoraa.tech/typescale/", "name": "TypeScale"}, {"@type": "ListItem", "position": 134, "url": "https://dev.fixoraa.tech/uaparse/", "name": "UAParse"}, {"@type": "ListItem", "position": 135, "url": "https://dev.fixoraa.tech/umbra/", "name": "Umbra"}, {"@type": "ListItem", "position": 136, "url": "https://dev.fixoraa.tech/uniinspect/", "name": "UniInspect"}, {"@type": "ListItem", "position": 137, "url": "https://dev.fixoraa.tech/uuidbatch/", "name": "UUIDBatch"}, {"@type": "ListItem", "position": 138, "url": "https://dev.fixoraa.tech/uuidmint/", "name": "UuidMint"}, {"@type": "ListItem", "position": 139, "url": "https://dev.fixoraa.tech/versematch/", "name": "VerseMatch"}, {"@type": "ListItem", "position": 140, "url": "https://dev.fixoraa.tech/viewporttest/", "name": "ViewportTest"}, {"@type": "ListItem", "position": 141, "url": "https://dev.fixoraa.tech/vimcheat/", "name": "VimCheat"}, {"@type": "ListItem", "position": 142, "url": "https://dev.fixoraa.tech/voltagedrop/", "name": "VoltageDrop"}, {"@type": "ListItem", "position": 143, "url": "https://dev.fixoraa.tech/waveforge/", "name": "WaveForge"}, {"@type": "ListItem", "position": 144, "url": "https://dev.fixoraa.tech/wifiplan/", "name": "WiFiPlan"}, {"@type": "ListItem", "position": 145, "url": "https://dev.fixoraa.tech/wifirange/", "name": "WiFiRange"}, {"@type": "ListItem", "position": 146, "url": "https://dev.fixoraa.tech/xmlescape/", "name": "XMLEscape"}, {"@type": "ListItem", "position": 147, "url": "https://dev.fixoraa.tech/xmljson/", "name": "XmlJson"}, {"@type": "ListItem", "position": 148, "url": "https://dev.fixoraa.tech/borderradiusgenerator/", "name": "CornerCraft"}, {"@type": "ListItem", "position": 149, "url": "https://dev.fixoraa.tech/sqlformatter/", "name": "QueryPretty"}, {"@type": "ListItem", "position": 150, "url": "https://dev.fixoraa.tech/base64decode/", "name": "Base64 Decode"}, {"@type": "ListItem", "position": 151, "url": "https://dev.fixoraa.tech/base64encode/", "name": "Base64 Encode"}, {"@type": "ListItem", "position": 152, "url": "https://dev.fixoraa.tech/downloadtime/", "name": "Download Time"}, {"@type": "ListItem", "position": 153, "url": "https://dev.fixoraa.tech/randomcolor/", "name": "Random Color"}, {"@type": "ListItem", "position": 154, "url": "https://dev.fixoraa.tech/videofilesize/", "name": "Video File Size"}]}</script>
 <style>
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; background: #f7f5f0; color: #223; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 32px; }
-  h1 { font-size: 2rem; margin: 0 0 8px; }
-  p.sub { color: #556; margin: 0 0 28px; }
-  ul { list-style: none; padding: 0; display: grid; gap: 10px; }
-  li a { display: block; background: #fff; border: 1px solid #e5e0d5; border-radius: 10px; padding: 14px 18px; color: #14532d; text-decoration: none; font-weight: 600; }
-  li a:hover { border-color: #14532d; }
-  footer { max-width: 760px; margin: 0 auto; padding: 12px 20px 40px; color: #667; font-size: .9rem; }
-  footer a { color: inherit; font-weight: 700; }
+:root{--grad:linear-gradient(120deg,#ff5a5f 0%,#f43f8e 38%,#9333ea 70%,#2e6bff 100%);}
+html[data-theme="light"]{--bg:250 250 248;--ink:10 10 10;--card:255 255 255;--card-border:15 23 42 / .08;--muted:71 85 105;--header-bg:250 250 248 / .8;--shadow:15 23 42 / .08;--input-bg:255 255 255;--cat-ink:147 51 234;--cat-bg:147 51 234 / .1;}
+html[data-theme="dark"]{--bg:11 14 21;--ink:248 250 252;--card:19 26 40;--card-border:248 250 252 / .09;--muted:148 163 184;--header-bg:11 14 21 / .78;--shadow:0 0 0 / .35;--input-bg:19 26 40;--cat-ink:192 132 252;--cat-bg:147 51 234 / .18;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",Inter,ui-sans-serif,system-ui,sans-serif;background:rgb(var(--bg));color:rgb(var(--ink));min-height:100vh;}
+.bg-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;background:rgb(var(--bg));}
+.bg-scene::before,.bg-scene::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;}
+.bg-scene::before{width:560px;height:560px;top:-180px;right:-120px;background:radial-gradient(circle,#9333ea,transparent 65%);}
+.bg-scene::before{animation:blob-drift 18s ease-in-out infinite alternate}
+.bg-scene::after{width:520px;height:520px;bottom:-220px;left:-140px;background:radial-gradient(circle,#2e6bff,transparent 65%);}
+.bg-scene::after{animation:blob-drift-2 22s ease-in-out infinite alternate}
+@keyframes blob-drift{0%{transform:translate(0) scale(1)}to{transform:translate(60px,40px) scale(1.15)}}
+@keyframes blob-drift-2{0%{transform:translate(0) scale(1.1)}to{transform:translate(-70px,-30px) scale(.95)}}
+html[data-theme="light"] .bg-scene::before{opacity:.25}html[data-theme="light"] .bg-scene::after{opacity:.22}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px);background:rgb(var(--header-bg));border-bottom:1px solid rgb(var(--card-border));}
+.header-in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:rgb(var(--ink));font-weight:800;font-size:19px;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:12px;font-weight:800;box-shadow:0 6px 16px rgb(var(--shadow))}
+.logo .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+nav a{color:rgb(var(--muted));text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px}
+nav a:hover{color:rgb(var(--ink));background:rgb(var(--ink) / .06)}
+#themeToggle{margin-left:6px;width:38px;height:38px;border-radius:11px;border:1px solid rgb(var(--card-border));background:rgb(var(--card));color:rgb(var(--ink));cursor:pointer;font-size:16px;display:grid;place-items:center}
+main{max-width:1120px;margin:0 auto;padding:52px 20px 30px}
+.hero{text-align:center;max-width:720px;margin:0 auto 38px}
+.hero h1{font-size:clamp(32px,5.4vw,50px);line-height:1.08;margin:0 0 14px;font-weight:800;letter-spacing:-.03em}
+.hero h1 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:rgb(var(--muted));font-size:16.5px;line-height:1.55;margin:0 0 26px}
+.search-wrap{position:relative;max-width:600px;margin:0 auto}
+.search-wrap svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);opacity:.55}
+#toolSearch{width:100%;padding:16px 20px 16px 50px;font-size:16.5px;font-family:inherit;border-radius:16px;border:1px solid rgb(var(--card-border));background:rgb(var(--input-bg));color:rgb(var(--ink));box-shadow:0 10px 30px rgb(var(--shadow));outline:none}
+#toolSearch:focus{border-color:#9333ea;box-shadow:0 0 0 4px rgb(147 51 234 / .18)}
+#resultCount{margin-top:12px;font-size:13.5px;color:rgb(var(--muted));min-height:18px}
+h2.section{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:36px 0 16px}
+h2.section .pill{font-size:11.5px;font-weight:700;background:var(--grad);color:#fff;padding:3px 9px;border-radius:99px;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:960px){.grid{grid-template-columns:1fr 1fr}}
+.card{position:relative;display:flex;flex-direction:column;gap:9px;text-decoration:none;color:rgb(var(--ink));background:rgb(var(--card));border:1px solid rgb(var(--card-border));border-radius:20px;padding:20px 22px 22px;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgb(var(--shadow));border-color:rgb(147 51 234 / .35)}
+.card-top{display:flex;align-items:center;gap:10px}
+.cat-pill{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgb(var(--cat-ink));background:rgb(var(--cat-bg));padding:6px 12px;border-radius:99px;white-space:nowrap}
+.new-pill{font-size:12.5px;font-weight:800;letter-spacing:.03em;color:#fff;background:var(--grad);padding:6px 15px;border-radius:99px;box-shadow:0 0 0 2px rgb(244 63 142 / .5),0 8px 22px rgb(244 63 142 / .35);white-space:nowrap}
+.arrow{margin-left:auto;color:rgb(var(--muted));font-size:17px;line-height:1}
+.card-name{font-weight:800;font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.card-desc{font-size:15px;line-height:1.5;color:rgb(var(--muted))}
+#noResults{display:none;text-align:center;color:rgb(var(--muted));padding:36px 0;font-size:15px}
+footer{border-top:1px solid rgb(var(--card-border));margin-top:56px}
+.footer-in{max-width:1120px;margin:0 auto;padding:24px 20px 34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:rgb(var(--muted));font-size:13.5px}
+footer a{color:rgb(var(--muted));font-weight:600;text-decoration:none}footer a:hover{color:rgb(var(--ink))}
+.hidden{display:none!important}
+@media (max-width:560px){nav a{padding:8px 7px;font-size:13.5px}.card-name{font-size:21px}}
 </style>
+<meta property="og:title" content="Free Developer Tools Online — JSON, Base64, Password &amp; QR"><meta property="og:description" content="154 free developer tools: JSON formatter, Base64, password generator, QR codes and more. No signup, runs in your browser."><meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+<div class="bg-scene"></div>
+<header><div class="header-in">
+<a class="logo" href="/"><span class="logo-mark">💻</span><span>Dev<span class="grad-text">Tools</span></span></a>
+<nav>
+<a href="https://fixoraa.tech/">Home</a>
+<a href="https://fixoraa.tech/">More Tools</a>
+<button id="themeToggle" type="button" aria-label="Toggle dark / light mode">☾</button>
+</nav></div></header>
 <main>
-  <h1>Developer Tools</h1>
-  <p class="sub">Free formatters, validators, generators, encoders, converters and debugging utilities for developers. Unlimited free usage, no signup.</p>
-  <ul>
-      <li><a href="binbridge/">BinBridge</a></li>
-      <li><a href="statusatlas/">StatusAtlas</a></li>
-      <li><a href="screenscope/">ScreenScope</a></li>
-      <li><a href="tableforge/">TableForge</a></li>
-      <li><a href="cronsage/">CronSage</a></li>
-      <li><a href="epochly/">Epochly</a></li>
-      <li><a href="fakerly/">Fakerly</a></li>
-      <li><a href="hexsum/">HexSum</a></li>
-      <li><a href="hook-forge/">HookForge</a></li>
-      <li><a href="huehive/">HueHive</a></li>
-      <li><a href="linkaura/">LinkAura</a></li>
-      <li><a href="ogcraft/">OgCraft</a></li>
-      <li><a href="passsmith/">PassSmith</a></li>
-      <li><a href="scanova/">Scanova</a></li>
-      <li><a href="sqlpolish/">SQLPolish</a></li>
-      <li><a href="uuidmint/">UuidMint</a></li>
-      <li><a href="tokenpeek/">TokenPeek</a></li>
-      <li><a href="querykit/">QueryKit</a></li>
-      <li><a href="permitly/">Permitly</a></li>
-      <li><a href="specscope/">SpecScope</a></li>
-      <li><a href="commitcraft/">CommitCraft</a></li>
-      <li><a href="curlsmith/">CurlSmith</a></li>
-      <li><a href="ignorepilot/">IgnorePilot</a></li>
-      <li><a href="cookielens/">CookieLens</a></li>
-      <li><a href="markforge/">MarkForge</a></li>
-      <li><a href="cipherlab/">CipherLab</a></li>
-      <li><a href="regexrex/">RegexRex</a></li>
-      <li><a href="hashforge/">HashForge</a></li>
-      <li><a href="blendwave/">BlendWave</a></li>
-      <li><a href="umbra/">Umbra</a></li>
-      <li><a href="modelmint/">ModelMint</a></li>
-      <li><a href="glyphcode/">GlyphCode</a></li>
-      <li><a href="chmodly/">Chmodly</a></li>
-      <li><a href="subnetly/">Subnetly</a></li>
-      <li><a href="waveforge/">WaveForge</a></li>
-      <li><a href="versematch/">VerseMatch</a></li>
-      <li><a href="uaparse/">UAParse</a></li>
-      <li><a href="mimemap/">MimeMap</a></li>
-      <li><a href="portatlas/">PortAtlas</a></li>
-      <li><a href="csvjson/">CsvJson</a></li>
-      <li><a href="keypeek/">KeyPeek</a></li>
-      <li><a href="jsonschema/">JsonSchema</a></li>
-      <li><a href="cssfilter/">CssFilter</a></li>
-      <li><a href="textshadow/">TextShadow</a></li>
-      <li><a href="metacheck/">MetaCheck</a></li>
-      <li><a href="htpasswd/">HtPasswd</a></li>
-      <li><a href="sqlbuild/">SqlBuild</a></li>
-      <li><a href="macaddr/">MacAddr</a></li>
-      <li><a href="base64img/">Base64Img</a></li>
-      <li><a href="jsonpath/">JSONPath</a></li>
-      <li><a href="macvendor/">MacVendor</a></li>
-      <li><a href="jsformat/">JSFormat</a></li>
-      <li><a href="envparse/">EnvParse</a></li>
-      <li><a href="cssclamp/">CssClamp</a></li>
-      <li><a href="radiusgen/">RadiusGen</a></li>
-      <li><a href="mdtohtml/">MdToHtml</a></li>
-      <li><a href="xmlescape/">XMLEscape</a></li>
-      <li><a href="base32hex/">Base32Hex</a></li>
-      <li><a href="colorblindsim/">ColorBlindSim</a></li>
-      <li><a href="dockerlens/">DockerLens</a></li>
-      <li><a href="htaccessgen/">HtaccessGen</a></li>
-      <li><a href="svgpath/">SVGPath</a></li>
-      <li><a href="cronhuman/">CronHuman</a></li>
-      <li><a href="uuidbatch/">UUIDBatch</a></li>
-      <li><a href="htpasswdgen/">HtpasswdGen</a></li>
-      <li><a href="slugifypro/">SlugifyPro</a></li>
-      <li><a href="viewporttest/">ViewportTest</a></li>
-      <li><a href="uniinspect/">UniInspect</a></li>
-      <li><a href="dlcalc/">DlCalc</a></li>
-      <li><a href="passwordmeter/">PasswordMeter</a></li>
-      <li><a href="colorpalettepro/">PalettePro</a></li>
-      <li><a href="tomlforge/">TOMLForge</a></li>
-      <li><a href="ipinfo/">IPInfo</a></li>
-      <li><a href="srcsetgen/">SrcSetGen</a></li>
-      <li><a href="barforge/">BarForge</a></li>
-      <li><a href="flexforge/">FlexForge</a></li>
-      <li><a href="manifestgen/">ManifestGen</a></li>
-      <li><a href="sitemapgen/">SitemapGen</a></li>
-      <li><a href="tagcheck/">TagCheck</a></li>
-      <li><a href="flatjson/">FlatJson</a></li>
-      <li><a href="dnsprop/">DNSProp</a></li>
-      <li><a href="certdays/">CertDays</a></li>
-      <li><a href="edpicalc/">EDPICalc</a></li>
-      <li><a href="bitratecalc/">BitrateCalc</a></li>
-      <li><a href="tabledata/">TableData</a></li>
-      <li><a href="typescale/">TypeScale</a></li>
-      <li><a href="mailcheck/">MailCheck</a></li>
-      <li><a href="srihash/">SriHash</a></li>
-      <li><a href="headerparse/">HeaderParse</a></li>
-      <li><a href="animforge/">AnimForge</a></li>
-      <li><a href="camcheck/">CamCheck</a></li>
-      <li><a href="flexlab/">FlexLab</a></li>
-      <li><a href="gridgencss/">GridGenCSS</a></li>
-      <li><a href="huename/">HueName</a></li>
-      <li><a href="pxremcalc/">PxRem</a></li>
-      <li><a href="robotsgen/">RobotsGen</a></li>
-      <li><a href="schemagen/">SchemaGen</a></li>
-      <li><a href="tablemd/">TableMD</a></li>
-      <li><a href="xmljson/">XmlJson</a></li>
-      <li><a href="buttongen/">ButtonForge</a></li>
-      <li><a href="changeloggen/">ChangeLog</a></li>
-      <li><a href="contrastlab/">ContrastLab</a></li>
-      <li><a href="httpcache/">HttpCache</a></li>
-      <li><a href="nginxconf/">NginxConf</a></li>
-      <li><a href="ogimage/">OgImage</a></li>
-      <li><a href="pkgjson/">PkgJson</a></li>
-      <li><a href="vimcheat/">VimCheat</a></li>
-        <li><a href="apikeygen/">KeyForge</a></li>
-      <li><a href="kubegen/">KubeGen</a></li>
-      <li><a href="monitorarm/">MonitorArm</a></li>
-      <li><a href="passphrase/">PassPhrase</a></li>
-      <li><a href="readmeforge/">ReadmeForge</a></li>
-      <li><a href="samplerate/">SampleRate</a></li>
-      <li><a href="semverlab/">SemVerCheck</a></li>
-      <li><a href="wifirange/">WiFiRange</a></li>
-</ul>
+<section class="hero">
+<h1 class="reveal">Every developer tool you need,<br><span class="grad-text">free forever.</span></h1>
+<p class="reveal">Fixoraa's developer tools, collected in one place — encoders, formatters, generators, testers and more. 154 tools, no signup, no watermark, unlimited free usage. Everything runs in your browser.</p>
+<div class="search-wrap reveal">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+<input id="toolSearch" type="search" placeholder="Search developer tools — try “json”, “base64”, “uuid”…" autocomplete="off">
+</div>
+<div id="resultCount"></div>
+</section>
+<section id="allSection">
+<h2 class="section reveal">All developer tools</h2>
+<div class="grid" id="allGrid">
+<a class="card" href="https://dev.fixoraa.tech/alphablend/" data-name="alphablend alphablend blend a transparent rgba color over any background and get the exact resulting rgb color and hex code.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">AlphaBlend</span>
+  <span class="card-desc">Blend a transparent RGBA color over any background and get the exact resulting RGB color and hex code.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/animforge/" data-name="animforge animforge animforge — free online css animation generator. build keyframes on a live stage, tune easing, set loop, direction and delay, preview on a real element, then copy clean">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">AnimForge</span>
+  <span class="card-desc">AnimForge — free online css animation generator. Build keyframes on a live stage, tune easing, set loop, direction and delay, preview on a real element, then copy clean</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/apikeygen/" data-name="apikeygen keyforge free api key generator: secure random keys with prefix, format, and length options, generated in your browser, never sent anywhere.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">KeyForge</span>
+  <span class="card-desc">Free API key generator: secure random keys with prefix, format, and length options, generated in your browser, never sent anywhere.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/barforge/" data-name="barforge barforge four retail/industrial symbologies with automatic ean/upc check-digit computat">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">BarForge</span>
+  <span class="card-desc">Four retail/industrial symbologies with automatic EAN/UPC check-digit computat</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/base32hex/" data-name="base32hex base32hex encodes and decodes base32, base58 and base85 with an alphabet selector and a">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Base32Hex</span>
+  <span class="card-desc">Encodes and decodes Base32, Base58 and Base85 with an alphabet selector and a</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/base64img/" data-name="base64img base64img drop an image → base64 with the full data uri, copy-ready css background and &lt;">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Base64Img</span>
+  <span class="card-desc">Drop an image → base64 with the full data URI, copy-ready CSS background and &lt;</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/bezierlab/" data-name="bezierlab bezierlab visualize and generate css cubic-bezier easing curves, preview the motion, and copy the exact timing function for your animations.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">BezierLab</span>
+  <span class="card-desc">Visualize and generate CSS cubic-bezier easing curves, preview the motion, and copy the exact timing function for your animations.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/binbridge/" data-name="binbridge binbridge text to binary, hex, octal &amp; decimal translator">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">BinBridge</span>
+  <span class="card-desc">Text to binary, hex, octal &amp; decimal translator</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/bitratecalc/" data-name="bitratecalc bitratecalc recommended video bitrate from resolution/fps/codec and platform preset, cappe">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">BitrateCalc</span>
+  <span class="card-desc">Recommended video bitrate from resolution/FPS/codec and platform preset, cappe</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/blendwave/" data-name="blendwave blendwave css gradient generator — linear, radial, conic">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">BlendWave</span>
+  <span class="card-desc">CSS gradient generator — linear, radial, conic</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/breakpoint/" data-name="breakpoint breakpoint plan responsive breakpoints and grid columns for any container width, with device sizes, column widths, and gutter totals.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">BreakPoint</span>
+  <span class="card-desc">Plan responsive breakpoints and grid columns for any container width, with device sizes, column widths, and gutter totals.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/buttongen/" data-name="buttongen buttonforge design a css button live: colours, padding, radius and presets, then copy clean css for any project.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ButtonForge</span>
+  <span class="card-desc">Design a CSS button live: colours, padding, radius and presets, then copy clean CSS for any project.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cablelength/" data-name="cablelength cablelength estimate signal loss in db from cable length and type, and check whether the run stays within a 10 db budget.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CableLength</span>
+  <span class="card-desc">Estimate signal loss in dB from cable length and type, and check whether the run stays within a 10 dB budget.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/camcheck/" data-name="camcheck camcheck camcheck — free online webcam test. one guided runway: camera bay with framing guides and a resolution and fps readout, mic bay with a live level meter and">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CamCheck</span>
+  <span class="card-desc">CamCheck — free online webcam test. One guided runway: camera bay with framing guides and a resolution and FPS readout, mic bay with a live level meter and</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/certdays/" data-name="certdays certdays domain → current certificate issuer, valid-from/expiry, exact days remaining w">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CertDays</span>
+  <span class="card-desc">Domain → current certificate issuer, valid-from/expiry, exact days remaining w</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/changeloggen/" data-name="changeloggen changelog generate a clean changelog in keep a changelog style: grouped entries, semver bump helper and markdown">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ChangeLog</span>
+  <span class="card-desc">Generate a clean changelog in Keep a Changelog style: grouped entries, semver bump helper and Markdown</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/chmodly/" data-name="chmodly chmodly chmod calculator and permission converter">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Chmodly</span>
+  <span class="card-desc">Chmod calculator and permission converter</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cipherlab/" data-name="cipherlab cipherlab encode and decode secret ciphers">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CipherLab</span>
+  <span class="card-desc">Encode and decode secret ciphers</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/colorblindsim/" data-name="colorblindsim colorblindsim simulates your palette under eight colour-vision types side by side, with per-">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ColorBlindSim</span>
+  <span class="card-desc">Simulates your palette under eight colour-vision types side by side, with per-</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/colorpalettepro/" data-name="colorpalettepro palettepro generates harmonious palettes and instantly pairs every colour with readable t">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PalettePro</span>
+  <span class="card-desc">Generates harmonious palettes and instantly pairs every colour with readable t</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/commitcraft/" data-name="commitcraft commitcraft build clean git commit messages">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CommitCraft</span>
+  <span class="card-desc">Build clean git commit messages</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/contrastlab/" data-name="contrastlab contrastlab free wcag contrast checker: live ratio, aa/aaa badges, multi-pair palette tester, large-text toggle and">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ContrastLab</span>
+  <span class="card-desc">Free WCAG contrast checker: live ratio, AA/AAA badges, multi-pair palette tester, large-text toggle and</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cookielens/" data-name="cookielens cookielens inspect and understand website cookies">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CookieLens</span>
+  <span class="card-desc">Inspect and understand website cookies</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cronhuman/" data-name="cronhuman cronhuman translates any cron expression into plain english, lists the next run times, a">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CronHuman</span>
+  <span class="card-desc">Translates any cron expression into plain English, lists the next run times, a</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cronsage/" data-name="cronsage cronsage cron expressions explained in plain english">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CronSage</span>
+  <span class="card-desc">Cron expressions explained in plain English</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cspbuilder/" data-name="cspbuilder shieldheader csp generator — build a content security policy header with presets, per-directive controls and safety warnings.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ShieldHeader</span>
+  <span class="card-desc">CSP generator — build a Content Security Policy header with presets, per-directive controls and safety warnings.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cssclamp/" data-name="cssclamp cssclamp generates clamp() from min/max size + viewport range, with a live resizable ty">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CssClamp</span>
+  <span class="card-desc">Generates clamp() from min/max size + viewport range, with a live resizable ty</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/cssfilter/" data-name="cssfilter cssfilter upload any photo, stack blur/brightness/contrast/saturate/hue filters live, co">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CssFilter</span>
+  <span class="card-desc">Upload any photo, stack blur/brightness/contrast/saturate/hue filters live, co</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/csvjson/" data-name="csvjson csvjson two-way conversion with delimiter auto-detect and nested-key flatten/unflatten">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CsvJson</span>
+  <span class="card-desc">Two-way conversion with delimiter auto-detect and nested-key flatten/unflatten</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/csvstats/" data-name="csvstats csvstats paste csv data and instantly get row and column counts plus sum, mean, minimum and maximum for every numeric column.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CsvStats</span>
+  <span class="card-desc">Paste CSV data and instantly get row and column counts plus sum, mean, minimum and maximum for every numeric column.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/curlsmith/" data-name="curlsmith curlsmith build and test api requests without code">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CurlSmith</span>
+  <span class="card-desc">Build and test API requests without code</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/datacap/" data-name="datacap datacap find how long your data lasts: enter your monthly cap and daily use to get days until the cap and leftover data.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">DataCap</span>
+  <span class="card-desc">Find how long your data lasts: enter your monthly cap and daily use to get days until the cap and leftover data.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/digitaldeclutter/" data-name="digitaldeclutter digitaldeclutter plan a digital clear-out: enter apps, photos, and files to remove and see your total items cleared and largest category.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">DigitalDeclutter</span>
+  <span class="card-desc">Plan a digital clear-out: enter apps, photos, and files to remove and see your total items cleared and largest category.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/dlcalc/" data-name="dlcalc dlcalc file size plus speed gives download and upload times with an efficiency slider">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">DlCalc</span>
+  <span class="card-desc">File size plus speed gives download and upload times with an efficiency slider</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/dnsprop/" data-name="dnsprop dnsprop query a/aaaa/cname/mx/txt/ns for a domain across multiple public resolvers (vi">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">DNSProp</span>
+  <span class="card-desc">Query A/AAAA/CNAME/MX/TXT/NS for a domain across multiple public resolvers (vi</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/dockerlens/" data-name="dockerlens dockerlens pick a stack and get a best-practice dockerfile plus .dockerignore, every line">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">DockerLens</span>
+  <span class="card-desc">Pick a stack and get a best-practice Dockerfile plus .dockerignore, every line</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/edpicalc/" data-name="edpicalc edpicalc edpi from dpi × in-game sens, cm/360 for the main shooters, a sens-converter b">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">EDPICalc</span>
+  <span class="card-desc">eDPI from DPI × in-game sens, cm/360 for the main shooters, a sens-converter b</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/emailbatch/" data-name="emailbatch emailbatch plan email batches: enter emails and emails per batch to get batches, minutes, and hours.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">EmailBatch</span>
+  <span class="card-desc">Plan email batches: enter emails and emails per batch to get batches, minutes, and hours.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/envparse/" data-name="envparse envparse parses .env, flags duplicates/empty/unquoted-space issues, exports to json — v">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">EnvParse</span>
+  <span class="card-desc">Parses .env, flags duplicates/empty/unquoted-space issues, exports to JSON — v</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/epochly/" data-name="epochly epochly convert unix timestamps to dates and back">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Epochly</span>
+  <span class="card-desc">Convert Unix timestamps to dates and back</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/fakerly/" data-name="fakerly fakerly generate fake data for testing your apps">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Fakerly</span>
+  <span class="card-desc">Generate fake data for testing your apps</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/filebackup/" data-name="filebackup filebackup work out total backup size: enter the number of files and the average size per file to get total megabytes, gigabytes, and drives needed.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">FileBackup</span>
+  <span class="card-desc">Work out total backup size: enter the number of files and the average size per file to get total megabytes, gigabytes, and drives needed.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/flatjson/" data-name="flatjson flatjson flatten with configurable separator and array handling (index keys or []), and">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">FlatJson</span>
+  <span class="card-desc">Flatten with configurable separator and array handling (index keys or []), and</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/flexforge/" data-name="flexforge flexforge a live stage where items can be added, resized and re-ordered while every flex">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">FlexForge</span>
+  <span class="card-desc">A live stage where items can be added, resized and re-ordered while every flex</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/flexlab/" data-name="flexlab flexlab flexlab — free online css flexbox playground. live boxes reacting to every flex property with the exact css generated underneath — diagrams can&#x27;t show grow ratios no">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">FlexLab</span>
+  <span class="card-desc">FlexLab — free online css flexbox playground. Live boxes reacting to every flex property with the exact CSS generated underneath — diagrams can&#x27;t show grow ratios No</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/gitaid/" data-name="gitaid gitaid git rescue guide — fix mistakes fast">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">GitAid</span>
+  <span class="card-desc">Git rescue guide — fix mistakes fast</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/gitcommands/" data-name="gitcommands gitcompass git commands cheat sheet and command builder — the exact git command for any task, with examples and an undo-anything panel.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">GitCompass</span>
+  <span class="card-desc">Git commands cheat sheet and command builder — the exact Git command for any task, with examples and an undo-anything panel.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/gitignoregen/" data-name="gitignoregen ignoreivy .gitignore generator — build a clean, deduplicated .gitignore for 32 stacks, with merge for your existing file.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">IgnoreIvy</span>
+  <span class="card-desc">.gitignore generator — build a clean, deduplicated .gitignore for 32 stacks, with merge for your existing file.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/glyphcode/" data-name="glyphcode glyphcode html entity encoder and decoder">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">GlyphCode</span>
+  <span class="card-desc">HTML entity encoder and decoder</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/gridgencss/" data-name="gridgencss gridgencss gridgencss — free online css grid generator. draw the grid visually (rows, columns, gaps, spanning) and copy minimal grid css — no framework classes, no bloat no signup,">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">GridGenCSS</span>
+  <span class="card-desc">GridGenCSS — free online css grid generator. Draw the grid visually (rows, columns, gaps, spanning) and copy minimal grid CSS — no framework classes, no bloat No signup,</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/hashforge/" data-name="hashforge hashforge hash generator — md5, sha-1, sha-256, sha-512">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HashForge</span>
+  <span class="card-desc">Hash generator — MD5, SHA-1, SHA-256, SHA-512</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/headerparse/" data-name="headerparse headerparse paste raw headers and see the received chain as a hop-by-hop timeline with per">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HeaderParse</span>
+  <span class="card-desc">Paste raw headers and see the Received chain as a hop-by-hop timeline with per</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/hexsum/" data-name="hexsum hexsum generate md5, sha-1 and sha-256 hashes">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HexSum</span>
+  <span class="card-desc">Generate MD5, SHA-1 and SHA-256 hashes</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/hook-forge/" data-name="hook-forge hookforge forge test webhooks for your integrations">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HookForge</span>
+  <span class="card-desc">Forge test webhooks for your integrations</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/htaccessgen/" data-name="htaccessgen htaccessgen build a production .htaccess file from plain toggles: www and https redirects,">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HtaccessGen</span>
+  <span class="card-desc">Build a production .htaccess file from plain toggles: www and HTTPS redirects,</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/htpasswd/" data-name="htpasswd htpasswd username + password → bcrypt/apr1/sha1 htpasswd lines generated 100% in-browse">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HtPasswd</span>
+  <span class="card-desc">Username + password → bcrypt/APR1/SHA1 htpasswd lines generated 100% in-browse</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/htpasswdgen/" data-name="htpasswdgen htpasswdgen creates .htpasswd entries with modern bcrypt and legacy hashes, plus the match">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HtpasswdGen</span>
+  <span class="card-desc">Creates .htpasswd entries with modern bcrypt and legacy hashes, plus the match</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/httpcache/" data-name="httpcache httpcache cache-control header generator: build correct headers from caching intent, with presets, cdn notes, and">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HttpCache</span>
+  <span class="card-desc">Cache-Control header generator: build correct headers from caching intent, with presets, CDN notes, and</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/huehive/" data-name="huehive huehive create and explore beautiful color palettes">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HueHive</span>
+  <span class="card-desc">Create and explore beautiful color palettes</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/huename/" data-name="huename huename huename — free online color name finder. paste hex/rgb → nearest named colour plus a shade/tint ramp and copy-ready css variables no signup, unlimited free usage.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">HueName</span>
+  <span class="card-desc">HueName — free online color name finder. Paste hex/RGB → nearest named colour plus a shade/tint ramp and copy-ready CSS variables No signup, unlimited free usage.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/ignorepilot/" data-name="ignorepilot ignorepilot generate perfect .gitignore files instantly">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">IgnorePilot</span>
+  <span class="card-desc">Generate perfect .gitignore files instantly</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/inboxzero/" data-name="inboxzero inboxzero work out days to inbox zero: enter inbox size and emails cleared per day to get days, weeks, and weekly pace.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">InboxZero</span>
+  <span class="card-desc">Work out days to inbox zero: enter inbox size and emails cleared per day to get days, weeks, and weekly pace.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/ipinfo/" data-name="ipinfo ipinfo your ip shown instantly on load (via a public ip api) plus a lookup box for an">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">IPInfo</span>
+  <span class="card-desc">Your IP shown instantly on load (via a public IP API) PLUS a lookup box for an</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/jsformat/" data-name="jsformat jsformat beautify with indent/quote options and minify with size-saved report, in one t">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">JSFormat</span>
+  <span class="card-desc">Beautify with indent/quote options AND minify with size-saved report, in one t</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/jsondiff/" data-name="jsondiff jsondiff compare two json objects and instantly see added, removed and changed keys, free and online.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">JsonDiff</span>
+  <span class="card-desc">Compare two JSON objects and instantly see added, removed and changed keys, free and online.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/jsonpath/" data-name="jsonpath jsonpath paste json, type a jsonpath expression and see matched values highlighted in a">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">JSONPath</span>
+  <span class="card-desc">Paste JSON, type a JSONPath expression and see matched values highlighted in a</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/jsonschema/" data-name="jsonschema jsonschema validate json against a schema with errors translated into plain english with">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">JsonSchema</span>
+  <span class="card-desc">Validate JSON against a schema with errors translated into plain English with</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/jsontozod/" data-name="jsontozod zodforge json to zod — generate zod validation schemas from any json instantly, with inferred typescript types.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ZodForge</span>
+  <span class="card-desc">JSON to Zod — generate Zod validation schemas from any JSON instantly, with inferred TypeScript types.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/jwtdecoder/" data-name="jwtdecoder jwtlens jwt decoder online — decode and inspect any jwt token free, with expiry verdict and signature check.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">JwtLens</span>
+  <span class="card-desc">JWT decoder online — decode and inspect any JWT token free, with expiry verdict and signature check.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/keypeek/" data-name="keypeek keypeek live key capture with event.key/code/keycode/ascii and a history tape of press">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">KeyPeek</span>
+  <span class="card-desc">Live key capture with event.key/code/keyCode/ASCII and a history tape of press</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/kubegen/" data-name="kubegen kubegen kubegen generates clean kubernetes deployment yaml from your app name, image, replicas, port and resource limits. copy or download production-ready yaml in seconds.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">KubeGen</span>
+  <span class="card-desc">KubeGen generates clean Kubernetes Deployment YAML from your app name, image, replicas, port and resource limits. Copy or download production-ready YAML in seconds.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/lineheight/" data-name="lineheight lineheight calculate the perfect css line height from any font size and ratio, with readable typography guidance for body text and headings.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">LineHeight</span>
+  <span class="card-desc">Calculate the perfect CSS line height from any font size and ratio, with readable typography guidance for body text and headings.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/linkaura/" data-name="linkaura linkaura create qr codes for links, wifi and more">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">LinkAura</span>
+  <span class="card-desc">Create QR codes for links, WiFi and more</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/macaddr/" data-name="macaddr macaddr paste any mac → all standard formats (colon, dash, cisco dotted, bare), validi">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MacAddr</span>
+  <span class="card-desc">Paste any MAC → all standard formats (colon, dash, Cisco dotted, bare), validi</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/macvendor/" data-name="macvendor macvendor vendor identification from the oui prefix (bundled dataset of common vendors),">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MacVendor</span>
+  <span class="card-desc">Vendor identification from the OUI prefix (bundled dataset of common vendors),</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/mailcheck/" data-name="mailcheck mailcheck paste a list → per-address verdict (valid format / likely typo with suggested">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MailCheck</span>
+  <span class="card-desc">Paste a list → per-address verdict (valid format / likely typo with suggested</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/manifestgen/" data-name="manifestgen manifestgen valid manifest.json built from plain inputs, paired with a live installability">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ManifestGen</span>
+  <span class="card-desc">Valid manifest.json built from plain inputs, paired with a live installability</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/markforge/" data-name="markforge markforge write and preview markdown like a pro">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MarkForge</span>
+  <span class="card-desc">Write and preview Markdown like a pro</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/mdtohtml/" data-name="mdtohtml mdtohtml converts markdown to a single clean html file (styled or raw), with table/code">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MdToHtml</span>
+  <span class="card-desc">Converts markdown to a single clean HTML file (styled or raw), with table/code</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/metacheck/" data-name="metacheck metacheck paste a page&#x27;s head/html → title &amp; description graded with pixel-length bars,">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MetaCheck</span>
+  <span class="card-desc">Paste a page&#x27;s head/HTML → title &amp; description graded with pixel-length bars,</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/mimemap/" data-name="mimemap mimemap drag any file in and get its real mime type, plus the searchable two-way refer">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MimeMap</span>
+  <span class="card-desc">Drag any file in and get its real MIME type, plus the searchable two-way refer</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/modelmint/" data-name="modelmint modelmint convert json to typescript interfaces">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ModelMint</span>
+  <span class="card-desc">Convert JSON to TypeScript interfaces</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/monitorarm/" data-name="monitorarm monitorarm check whether a monitor arm fits your monitor: weight capacity, vesa pattern, screen size and desk thickness.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MonitorArm</span>
+  <span class="card-desc">Check whether a monitor arm fits your monitor: weight capacity, VESA pattern, screen size and desk thickness.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/mousedpi/" data-name="mousedpi mousedpi convert mouse dpi and in-game sensitivity into edpi and centimetres per 360 turn, to compare settings fairly.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">MouseDpi</span>
+  <span class="card-desc">Convert mouse DPI and in-game sensitivity into eDPI and centimetres per 360 turn, to compare settings fairly.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/nginxconf/" data-name="nginxconf nginxconf free nginx config generator: static, reverse proxy and php-fpm server blocks with ssl snippets.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">NginxConf</span>
+  <span class="card-desc">Free nginx config generator: static, reverse proxy and PHP-FPM server blocks with SSL snippets.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/ogcraft/" data-name="ogcraft ogcraft preview and generate open graph social cards">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">OgCraft</span>
+  <span class="card-desc">Preview and generate Open Graph social cards</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/ogimage/" data-name="ogimage ogimage open graph meta tags generator: build og + twitter card tags, preview the social card, validate your">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">OgImage</span>
+  <span class="card-desc">Open Graph meta tags generator: build og + Twitter card tags, preview the social card, validate your</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/oncallshift/" data-name="oncallshift oncallshift share on-call fairly: enter people and weeks to get total hours, hours per person, and shifts.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">OnCallShift</span>
+  <span class="card-desc">Share on-call fairly: enter people and weeks to get total hours, hours per person, and shifts.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/passphrase/" data-name="passphrase passphrase calculate passphrase entropy and crack-time estimates from word count and wordlist size with the free passphrase calculator.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PassPhrase</span>
+  <span class="card-desc">Calculate passphrase entropy and crack-time estimates from word count and wordlist size with the free PassPhrase calculator.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/passsmith/" data-name="passsmith passsmith generate strong, secure passwords">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PassSmith</span>
+  <span class="card-desc">Generate strong, secure passwords</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/passwordmeter/" data-name="passwordmeter passwordmeter rates password strength with entropy bits, estimated crack times and specific">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PasswordMeter</span>
+  <span class="card-desc">Rates password strength with entropy bits, estimated crack times and specific</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/permitly/" data-name="permitly permitly pick the right open-source license">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Permitly</span>
+  <span class="card-desc">Pick the right open-source license</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/phonebattery/" data-name="phonebattery phonebattery estimate your phone battery life from battery capacity and daily usage intensity, and see the drain rate per hour before you leave the house.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PhoneBattery</span>
+  <span class="card-desc">Estimate your phone battery life from battery capacity and daily usage intensity, and see the drain rate per hour before you leave the house.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/pingen/" data-name="pingen pingen generate a secure random pin in seconds and check any pin for repeats, sequences, and weak patterns with our free pin generator.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PinGen</span>
+  <span class="card-desc">Generate a secure random PIN in seconds and check any PIN for repeats, sequences, and weak patterns with our free pin generator.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/pkgjson/" data-name="pkgjson pkgjson free package.json generator: set name and version, edit scripts, add dependencies with versions, and">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PkgJson</span>
+  <span class="card-desc">Free package.json generator: set name and version, edit scripts, add dependencies with versions, and</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/portatlas/" data-name="portatlas portatlas search by port or service name, with plain notes (&#x27;usually safe to close?&#x27;) fo">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PortAtlas</span>
+  <span class="card-desc">Search by port OR service name, with plain notes (&#x27;usually safe to close?&#x27;) fo</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/privacypolicy/" data-name="privacypolicy policypilot privacy policy generator — create a free privacy policy for your website or app with gdpr/ccpa sections.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PolicyPilot</span>
+  <span class="card-desc">Privacy policy generator — create a free privacy policy for your website or app with GDPR/CCPA sections.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/pxremcalc/" data-name="pxremcalc pxrem pxrem — free online px to rem converter. whole-table conversion at a custom base size with click-to-copy values — one-value tools force a round trip per size no signup,">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">PxRem</span>
+  <span class="card-desc">PxRem — free online px to rem converter. Whole-table conversion at a custom base size with click-to-copy values — one-value tools force a round trip per size No signup,</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/querykit/" data-name="querykit querykit url parser and utm link builder">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">QueryKit</span>
+  <span class="card-desc">URL parser and UTM link builder</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/radiusgen/" data-name="radiusgen radiusgen 8-value fancy radius editor with draggable corners, presets and blob animation">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">RadiusGen</span>
+  <span class="card-desc">8-value fancy radius editor with draggable corners, presets and blob animation</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/ratelimit/" data-name="ratelimit ratelimit convert any api rate limit between per-second, per-minute, and per-hour rates, and find the safe delay between requests.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">RateLimit</span>
+  <span class="card-desc">Convert any API rate limit between per-second, per-minute, and per-hour rates, and find the safe delay between requests.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/readmeforge/" data-name="readmeforge readmeforge readmeforge builds a clean, professional readme.md from your project name, description, features and licence. copy or download it for github in seconds.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ReadmeForge</span>
+  <span class="card-desc">ReadmeForge builds a clean, professional README.md from your project name, description, features and licence. Copy or download it for GitHub in seconds.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/redirectgen/" data-name="redirectgen redirectly redirect generator — create .htaccess and nginx 301 redirect rules from old-to-new url lists, with loop checks.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Redirectly</span>
+  <span class="card-desc">Redirect generator — create .htaccess and nginx 301 redirect rules from old-to-new URL lists, with loop checks.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/regexrex/" data-name="regexrex regexrex regex tester with live match highlighting">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">RegexRex</span>
+  <span class="card-desc">Regex tester with live match highlighting</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/robotsgen/" data-name="robotsgen robotsgen robotsgen — free online robots.txt generator. per-bot allow/disallow checklist including ai crawlers, sitemap lines, and a validated downloadable file no signup,">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">RobotsGen</span>
+  <span class="card-desc">RobotsGen — free online robots.txt generator. Per-bot allow/disallow checklist including AI crawlers, sitemap lines, and a validated downloadable file No signup,</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/samplerate/" data-name="samplerate samplerate audio file sizes by format, sample rate and bit depth, plus upload time.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SampleRate</span>
+  <span class="card-desc">Audio file sizes by format, sample rate and bit depth, plus upload time.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/scanova/" data-name="scanova scanova design and download custom qr codes">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Scanova</span>
+  <span class="card-desc">Design and download custom QR codes</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/schemagen/" data-name="schemagen schemagen schemagen — free online schema markup generator. forms for faq/article/product/recipe → valid json-ld plus a built-in sanity check (missing fields flagged) before you">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SchemaGen</span>
+  <span class="card-desc">SchemaGen — free online schema markup generator. Forms for FAQ/Article/Product/Recipe → valid JSON-LD plus a built-in sanity check (missing fields flagged) before you</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/screenscope/" data-name="screenscope screenscope what is my screen size? live viewport checker">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ScreenScope</span>
+  <span class="card-desc">What is my screen size? Live viewport checker</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/semverlab/" data-name="semverlab semvercheck free semver checker: validate semantic versions, compare precedence, and bump major, minor, or patch correctly.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SemVerCheck</span>
+  <span class="card-desc">Free SemVer checker: validate semantic versions, compare precedence, and bump major, minor, or patch correctly.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/sitemapgen/" data-name="sitemapgen sitemapgen build from a pasted/typed url list with per-url priority/changefreq, validated">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SitemapGen</span>
+  <span class="card-desc">Build from a pasted/typed URL list with per-URL priority/changefreq, validated</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/slugifypro/" data-name="slugifypro slugifypro turns titles into clean url slugs with transliteration, stop-word control and">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SlugifyPro</span>
+  <span class="card-desc">Turns titles into clean URL slugs with transliteration, stop-word control and</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/specscope/" data-name="specscope specscope css specificity score analyzer">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SpecScope</span>
+  <span class="card-desc">CSS specificity score analyzer</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/sprintpoints/" data-name="sprintpoints sprintpoints track sprint points: enter planned and completed points to get remaining, completion percent, and carryover.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SprintPoints</span>
+  <span class="card-desc">Track sprint points: enter planned and completed points to get remaining, completion percent, and carryover.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/sqlbuild/" data-name="sqlbuild sqlbuild pick columns, stack conditions with and/or grouping, joins by dropdown → clean">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SqlBuild</span>
+  <span class="card-desc">Pick columns, stack conditions with AND/OR grouping, joins by dropdown → clean</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/sqlpolish/" data-name="sqlpolish sqlpolish format and beautify sql queries instantly">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SQLPolish</span>
+  <span class="card-desc">Format and beautify SQL queries instantly</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/srcsetgen/" data-name="srcsetgen srcsetgen enter image widths once and get srcset + a computed sizes attribute from your">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SrcSetGen</span>
+  <span class="card-desc">Enter image widths once and get srcset + a computed sizes attribute from your</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/srihash/" data-name="srihash srihash generate sha256, sha384 and sha512 integrity values from pasted content or a f">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SriHash</span>
+  <span class="card-desc">Generate sha256, sha384 and sha512 integrity values from pasted content or a f</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/standuptime/" data-name="standuptime standuptime cost your standups: enter people, minutes each, and days per week to get daily, weekly, and monthly minutes.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">StandupTime</span>
+  <span class="card-desc">Cost your standups: enter people, minutes each, and days per week to get daily, weekly, and monthly minutes.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/statusatlas/" data-name="statusatlas statusatlas http status codes explained — searchable reference">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">StatusAtlas</span>
+  <span class="card-desc">HTTP status codes explained — searchable reference</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/subnetly/" data-name="subnetly subnetly ip subnet calculator with cidr splitter">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Subnetly</span>
+  <span class="card-desc">IP subnet calculator with CIDR splitter</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/svgpath/" data-name="svgpath svgpath paste path data to preview it live, then round coordinates, convert to relativ">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">SVGPath</span>
+  <span class="card-desc">Paste path data to preview it live, then round coordinates, convert to relativ</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/tabledata/" data-name="tabledata tabledata paste table html or a rendered table copied from a page → clean csv/json/markd">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TableData</span>
+  <span class="card-desc">Paste table HTML or a rendered table copied from a page → clean CSV/JSON/Markd</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/tableforge/" data-name="tableforge tableforge build tables &amp; export markdown, html or csv">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TableForge</span>
+  <span class="card-desc">Build tables &amp; export Markdown, HTML or CSV</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/tablemd/" data-name="tablemd tablemd tablemd — free online markdown table generator. paste csv/tsv/excel data → aligned markdown with per-column alignment and a rendered preview side by side no signup,">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TableMD</span>
+  <span class="card-desc">TableMD — free online markdown table generator. Paste CSV/TSV/Excel data → aligned Markdown with per-column alignment and a rendered preview side by side No signup,</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/tagcheck/" data-name="tagcheck tagcheck paste html → stack-based scan listing each unclosed/mismatched tag with open a">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TagCheck</span>
+  <span class="card-desc">Paste HTML → stack-based scan listing each unclosed/mismatched tag with open a</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/termsgenerator/" data-name="termsgenerator clausecraft terms and conditions generator — build a full terms of service with clause toggles and automatic section numbering.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ClauseCraft</span>
+  <span class="card-desc">Terms and conditions generator — build a full terms of service with clause toggles and automatic section numbering.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/textshadow/" data-name="textshadow textshadow multi-layer text-shadow builder with per-layer colour/blur/offset and style pr">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TextShadow</span>
+  <span class="card-desc">Multi-layer text-shadow builder with per-layer colour/blur/offset and style pr</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/tfgen/" data-name="tfgen tfgen generate clean terraform snippets for aws resources like s3 buckets, ec2 instances, and security groups, ready to paste into your config.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TfGen</span>
+  <span class="card-desc">Generate clean Terraform snippets for AWS resources like S3 buckets, EC2 instances, and security groups, ready to paste into your config.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/ticketqueue/" data-name="ticketqueue ticketqueue plan ticket clearing: enter tickets and agents to get tickets per agent, days, and daily capacity.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TicketQueue</span>
+  <span class="card-desc">Plan ticket clearing: enter tickets and agents to get tickets per agent, days, and daily capacity.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/tokenpeek/" data-name="tokenpeek tokenpeek decode and inspect jwt tokens instantly">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TokenPeek</span>
+  <span class="card-desc">Decode and inspect JWT tokens instantly</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/tomlforge/" data-name="tomlforge tomlforge pretty-print + validation with the exact failing line highlighted, and one-cli">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TOMLForge</span>
+  <span class="card-desc">Pretty-print + validation with the exact failing line highlighted, and one-cli</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/typescale/" data-name="typescale typescale base size + ratio → the full scale in px/rem with a live specimen at each step">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">TypeScale</span>
+  <span class="card-desc">Base size + ratio → the full scale in px/rem with a live specimen at each step</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/uaparse/" data-name="uaparse uaparse human verdict first, raw fields second, plus a library of real ua strings to l">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">UAParse</span>
+  <span class="card-desc">Human verdict first, raw fields second, plus a library of real UA strings to l</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/umbra/" data-name="umbra umbra box shadow generator with layers and presets">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Umbra</span>
+  <span class="card-desc">Box shadow generator with layers and presets</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/uniinspect/" data-name="uniinspect uniinspect every character gets a row with codepoint, utf-8 and utf-16 bytes, html entity">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">UniInspect</span>
+  <span class="card-desc">Every character gets a row with codepoint, UTF-8 and UTF-16 bytes, HTML entity</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/uuidbatch/" data-name="uuidbatch uuidbatch generates uuids in bulk with version and format options, and validates pasted">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">UUIDBatch</span>
+  <span class="card-desc">Generates UUIDs in bulk with version and format options, and validates pasted</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/uuidmint/" data-name="uuidmint uuidmint generate random uuids and guids">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">UuidMint</span>
+  <span class="card-desc">Generate random UUIDs and GUIDs</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/versematch/" data-name="versematch versematch explains why (major/minor/patch) and tests ranges (^, ~, &gt;=) with a plain-engl">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">VerseMatch</span>
+  <span class="card-desc">Explains WHY (major/minor/patch) and tests ranges (^, ~, &gt;=) with a plain-Engl</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/viewporttest/" data-name="viewporttest viewporttest previews any url-sized layout across phone, tablet, laptop and desktop frames">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">ViewportTest</span>
+  <span class="card-desc">Previews any URL-sized layout across phone, tablet, laptop and desktop frames</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/vimcheat/" data-name="vimcheat vimcheat searchable free vim cheat sheet: 40+ commands across normal, insert, visual and command modes with">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">VimCheat</span>
+  <span class="card-desc">Searchable free Vim cheat sheet: 40+ commands across normal, insert, visual and command modes with</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/voltagedrop/" data-name="voltagedrop voltagedrop calculate voltage drop over a wire run from voltage, current, distance, and wire resistance — and see whether your wire gauge is big enough.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">VoltageDrop</span>
+  <span class="card-desc">Calculate voltage drop over a wire run from voltage, current, distance, and wire resistance — and see whether your wire gauge is big enough.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/waveforge/" data-name="waveforge waveforge reproducible seed + up to 5 layers + one-click svg/css — design teams can shar">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">WaveForge</span>
+  <span class="card-desc">Reproducible seed + up to 5 layers + one-click SVG/CSS — design teams can shar</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/wifiplan/" data-name="wifiplan wifiplan plan household wifi data: enter devices and data per device to get total monthly usage and average daily use.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">WiFiPlan</span>
+  <span class="card-desc">Plan household WiFi data: enter devices and data per device to get total monthly usage and average daily use.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/wifirange/" data-name="wifirange wifirange estimate usable wifi range through walls and floors, and see where to place a router, extender or mesh node.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">WiFiRange</span>
+  <span class="card-desc">Estimate usable WiFi range through walls and floors, and see where to place a router, extender or mesh node.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/xmlescape/" data-name="xmlescape xmlescape pretty-prints xml, validates well-formedness with exact line numbers, minifies">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">XMLEscape</span>
+  <span class="card-desc">Pretty-prints XML, validates well-formedness with exact line numbers, minifies</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/xmljson/" data-name="xmljson xmljson xmljson — free online xml to json converter online. two-way xml↔json with attribute handling toggle, pretty print and error location no signup, unlimited free usage.">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">XmlJson</span>
+  <span class="card-desc">XmlJson — free online xml to json converter online. Two-way XML↔JSON with attribute handling toggle, pretty print and error location No signup, unlimited free usage.</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/borderradiusgenerator/" data-name="borderradiusgenerator cornercraft css border radius generator with blob mode and copy-ready code">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">CornerCraft</span>
+  <span class="card-desc">CSS border radius generator with blob mode and copy-ready code</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/sqlformatter/" data-name="sqlformatter querypretty sql formatter and beautifier online — free, private, instant">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">QueryPretty</span>
+  <span class="card-desc">SQL formatter and beautifier online — free, private, instant</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/base64decode/" data-name="base64decode base64 decode decode base64 text back to plain text">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Base64 Decode</span>
+  <span class="card-desc">Decode Base64 text back to plain text</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/base64encode/" data-name="base64encode base64 encode encode plain text to base64 instantly">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Base64 Encode</span>
+  <span class="card-desc">Encode plain text to Base64 instantly</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/downloadtime/" data-name="downloadtime download time calculate download time from file size and internet speed">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Download Time</span>
+  <span class="card-desc">Calculate download time from file size and internet speed</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/randomcolor/" data-name="randomcolor random color generate a random colour with hex code and live swatch">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Random Color</span>
+  <span class="card-desc">Generate a random colour with hex code and live swatch</span>
+</a>
+<a class="card" href="https://dev.fixoraa.tech/videofilesize/" data-name="videofilesize video file size estimate video file size from bitrate and duration">
+  <span class="card-top"><span class="cat-pill">DEV</span><span class="arrow">↗</span></span>
+  <span class="card-name">Video File Size</span>
+  <span class="card-desc">Estimate video file size from bitrate and duration</span>
+</a>
+</div>
+</section>
+<div id="noResults">No developer tool matches that search — try “json”, “base64”, “uuid”.</div>
 </main>
-<footer>Made by <a href="https://fixoraa.tech" target="_blank" rel="noopener">Fixoraa</a></footer>
+<footer><div class="footer-in">
+<span>154 free developer tools · Unlimited free usage · No signup</span>
+<span>Made by <a href="https://fixoraa.tech/">Fixoraa</a></span>
+</div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('themeToggle');
+  function paint(){btn.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾';}
+  paint();
+  btn.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('fixoraa-theme',next);}catch(e){}
+    paint();
+  });
+  var input=document.getElementById('toolSearch');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var count=document.getElementById('resultCount');
+  var allSection=document.getElementById('allSection');
+  var noResults=document.getElementById('noResults');
+  function apply(){
+    var q=input.value.trim().toLowerCase(), shown=0;
+    var tokens=q?q.split(/\s+/).map(function(t){return new RegExp('\\b'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')); }):[];
+    cards.forEach(function(c){
+      var dn=c.getAttribute('data-name');
+      var hit=!q||tokens.every(function(rx){return rx.test(dn);});
+      c.classList.toggle('hidden',!hit);
+      if(hit)shown++;
+    });
+    allSection.classList.toggle('hidden',shown===0);
+    noResults.style.display=shown===0?'block':'none';
+    count.textContent=q?('Showing '+shown+' of 154 developer tools'):'';
+  }
+  input.addEventListener('input',apply);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) return;
+  document.querySelectorAll('.card').forEach(function(c){ c.classList.add('reveal'); });
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.fromTo(el, {y:36, opacity:0}, {y:0, opacity:1, duration:.85, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 88%', once:true}});
+    });
+  }
+  if (window.Lenis) {
+    var lenis = new Lenis({ lerp:.1, smoothWheel:true, syncTouch:false });
+    if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  }
+  var input = document.getElementById('toolSearch');
+  if (input) input.addEventListener('input', function(){ if (window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); }, 60); });
+})();
+</script>
 </body>
 </html>

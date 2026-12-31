@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gitignore Generator - Create .gitignore Files Free</title>
+<meta name="description" content="Free gitignore generator: pick your languages and tools to build a ready .gitignore file for your repo. No signup, instant download in your browser.">
+<link rel="canonical" href="https://dev.fixoraa.tech/gitignoregen/">
+<meta property="og:title" content=".gitignore Generator — Create .gitignore for Node, Python, Java &amp; More | IgnoreIvy">
+<meta property="og:description" content="Pick your stack, merge your existing file, and download a clean deduplicated .gitignore in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dev.fixoraa.tech/gitignoregen/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body{font-family:'Inter',system-ui,sans-serif;background:#FFFBF2;color:#1C2A1E}
+  .font-display{font-family:'Fraunces',serif}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .ledger{background:#FFFFFF;background-image:repeating-linear-gradient(transparent,transparent 27px,#FEF3C7 28px); }
+  .vine-card{transition:all .15s ease}
+  .vine-card:hover{transform:translateY(-1px)}
+  .vine-card.selected{border-color:#14532D;background:#ECFDF5;box-shadow:0 4px 14px rgba(20,83,45,.12)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"IgnoreIvy — .gitignore Generator","url":"https://dev.fixoraa.tech/gitignoregen/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online .gitignore generator. Combine templates for languages, frameworks, IDEs and operating systems, merge with an existing .gitignore, and download a clean deduplicated file."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a .gitignore file and why do I need one?","acceptedAnswer":{"@type":"Answer","text":"A .gitignore file lists patterns for files and folders Git should not track, such as dependencies, build output, logs, editor settings and secrets like .env files. It keeps repositories clean, reviews focused and credentials out of version control."}},
+{"@type":"Question","name":"How do I create a .gitignore for Node, Python and React together?","acceptedAnswer":{"@type":"Answer","text":"Select Node.js, Python and React in IgnoreIvy. The output composes each template in a stable order, groups patterns under section comments and removes duplicates automatically, so shared rules like .env or dist/ appear only once."}},
+{"@type":"Question","name":"Can I merge this generator output with my existing .gitignore?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste your current .gitignore into the merge box. IgnoreIvy keeps your custom lines once, marks them in a separate merged section, and collapses any line that duplicates a generated pattern."}},
+{"@type":"Question","name":"Why is a file still tracked after I added it to .gitignore?","acceptedAnswer":{"@type":"Answer","text":".gitignore only affects untracked files. If a file was already committed, remove it from the index with git rm --cached filename, commit that removal, and the ignore rule will then apply."}},
+{"@type":"Question","name":"Should I commit my .env file if it is in .gitignore?","acceptedAnswer":{"@type":"Answer","text":"No. Files containing secrets should stay out of Git. Commit a .env.example with placeholder keys instead, and share real values through a secure channel or your hosting provider's environment settings."}},
+{"@type":"Question","name":"Is IgnoreIvy free and does my code leave my browser?","acceptedAnswer":{"@type":"Answer","text":"IgnoreIvy is completely free with unlimited usage and no signup. Template composition and merging run entirely in your browser, so your existing .gitignore content is never uploaded to a server."}}
+]}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gitignore Generator - Free .gitignore File Builder">
+<meta name="twitter:description" content="Build a clean .gitignore free for Node, Python, Java and more in seconds, copy or download instantly. No signup, runs fully in your browser.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Gitignore Generator", "item": "https://dev.fixoraa.tech/gitignoregen/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-[#14532D]/15">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <a href="https://dev.fixoraa.tech/gitignoregen/" class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-[#14532D] text-white flex items-center justify-center text-2xl shadow" aria-hidden="true">🌿</span>
+      <span><span class="font-display font-black text-2xl tracking-tight text-[#14532D] block leading-none">IgnoreIvy</span><span class="text-xs font-semibold text-[#3D5A45]">.gitignore Generator</span></span>
+    </a>
+    <div class="flex items-center gap-2 flex-wrap">
+      <span class="bg-[#FEF3C7] text-[#7C2D12] text-xs font-bold px-3 py-1.5 rounded-full border border-[#FDE68A]">Unlimited Free Usage</span>
+      <a href="https://fixoraa.tech" class="bg-[#14532D] text-white text-sm font-bold px-4 py-2 rounded-full">Home</a>
+      <a href="https://fixoraa.tech" class="bg-white text-[#14532D] border-2 border-[#14532D] text-sm font-bold px-4 py-2 rounded-full">More Tools</a>
+    </div>
+  </div>
+</header>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6">
+  <!-- Hero arch -->
+  <section class="mt-6 bg-[#14532D] text-white rounded-t-[3rem] rounded-b-3xl px-6 py-8 sm:px-10 text-center shadow-lg">
+    <h1 class="font-display font-black text-3xl sm:text-5xl leading-tight">.gitignore Generator</h1>
+    <p class="mt-3 text-[#D1E7D6] max-w-2xl mx-auto text-base sm:text-lg">Pick your languages, frameworks, IDEs and operating system. IgnoreIvy grows a clean, deduplicated <span class="mono text-white">.gitignore</span> for you — and can merge it with the file you already have.</p>
+    <p class="mt-3 text-sm text-[#D1E7D6]">No signup · No upload · Runs entirely in your browser · Copy or download in one click</p>
+  </section>
+
+  <!-- TOOL: vine-scroll-ledger layout -->
+  <section id="tool" class="mt-6 grid lg:grid-cols-[1fr_1.1fr] gap-6 items-start">
+    <!-- Left vine rail: library -->
+    <div class="bg-white rounded-3xl border-2 border-[#D6E8D0] p-5 shadow-sm">
+      <label for="searchBox" class="font-display font-bold text-xl text-[#14532D]">🌱 Choose your stack</label>
+      <input id="searchBox" type="text" placeholder="Search stacks — try node, python, terraform…" class="mt-3 w-full border-2 border-[#D6E8D0] rounded-2xl px-4 py-3 text-[#1C2A1E] focus:outline-none focus:border-[#14532D]" autocomplete="off">
+      <div class="mt-4">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#3D5A45] mb-2">Popular combos</p>
+        <div class="flex flex-wrap gap-2" id="presetBar">
+          <button data-preset="web-fullstack" class="presetBtn bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#7C2D12] font-bold text-sm px-3 py-2 rounded-full border border-[#FDE68A]">🌐 Web Full-Stack</button>
+          <button data-preset="mobile" class="presetBtn bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#7C2D12] font-bold text-sm px-3 py-2 rounded-full border border-[#FDE68A]">📱 Mobile</button>
+          <button data-preset="data-science" class="presetBtn bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#7C2D12] font-bold text-sm px-3 py-2 rounded-full border border-[#FDE68A]">📊 Data Science</button>
+          <button data-preset="java-enterprise" class="presetBtn bg-[#FEF3C7] hover:bg-[#FDE68A] text-[#7C2D12] font-bold text-sm px-3 py-2 rounded-full border border-[#FDE68A]">☕ Java Enterprise</button>
+        </div>
+      </div>
+      <div id="stackGrid" class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[430px] overflow-y-auto pr-1"></div>
+      <p id="noResults" class="hidden mt-3 text-sm text-[#3D5A45]">No stack matches that search. Try a shorter word like “go”, “java” or “code”.</p>
+      <div class="mt-4 flex gap-2">
+        <button id="clearBtn" class="flex-1 border-2 border-[#14532D] text-[#14532D] font-bold py-2.5 rounded-full text-sm">Clear all</button>
+        <span id="selCount" class="flex-1 text-center bg-[#ECFDF5] text-[#14532D] font-bold py-2.5 rounded-full text-sm border border-[#D6E8D0]">0 selected</span>
+      </div>
+      <details class="mt-5 bg-[#FFFBF2] border border-[#FDE68A] rounded-2xl p-4">
+        <summary class="font-bold text-[#14532D] cursor-pointer">🔀 Merge with your existing .gitignore</summary>
+        <p class="text-sm text-[#3D5A45] mt-2">Paste your current file below. Your custom lines are kept once and marked in a merged section; anything that duplicates a generated pattern is collapsed.</p>
+        <textarea id="existingBox" rows="6" class="mono mt-3 w-full border-2 border-[#D6E8D0] rounded-xl p-3 text-sm" placeholder="# paste your existing .gitignore here&#10;my-secret-folder/&#10;node_modules/"></textarea>
+        <button id="mergeBtn" class="mt-3 w-full bg-[#14532D] text-white font-bold py-3 rounded-full">Merge into output ↓</button>
+        <button id="unmergeBtn" class="mt-2 w-full text-sm font-semibold text-[#14532D] underline">Remove merged lines</button>
+      </details>
+    </div>
+
+    <!-- Right ledger pane: output -->
+    <div class="ledger rounded-3xl border-2 border-[#14532D]/25 p-5 shadow-md lg:sticky lg:top-24">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="font-display font-bold text-xl text-[#14532D]">📜 Your .gitignore</h2>
+        <span id="lineCount" class="text-xs font-bold bg-[#14532D] text-white px-3 py-1.5 rounded-full">0 lines</span>
+      </div>
+      <div id="chips" class="mt-3 flex flex-wrap gap-2"></div>
+      <pre id="output" class="mono mt-4 bg-[#1C2A1E] text-[#E7F0E6] rounded-2xl p-4 text-[13px] leading-6 overflow-auto max-h-[520px] min-h-[260px] whitespace-pre-wrap break-all"></pre>
+      <div class="mt-4 grid grid-cols-2 gap-3">
+        <button id="copyBtn" class="bg-[#14532D] text-white font-bold py-3.5 rounded-full text-base">📋 Copy .gitignore</button>
+        <button id="downloadBtn" class="bg-[#7C2D12] text-white font-bold py-3.5 rounded-full text-base">⬇ Download file</button>
+      </div>
+      <p id="copyMsg" class="text-center text-sm font-semibold text-[#14532D] mt-2 h-5"></p>
+      <p class="text-sm text-[#3D5A45]">Tip: save the file as <span class="mono font-semibold text-[#1C2A1E]">.gitignore</span> in your repository root, before your first commit. If a file is already tracked, run <span class="mono text-[#1C2A1E]">git rm --cached &lt;file&gt;</span> first.</p>
+    </div>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<article class="max-w-4xl mx-auto px-4 sm:px-6 py-10 prose-like">
+  <h2 class="font-display font-black text-3xl text-[#14532D]">What a .gitignore file does — and why generating one properly matters</h2>
+  <p class="mt-4 leading-8">Every Git repository quietly accumulates files that were never meant to be shared: dependency folders with tens of thousands of small files, compiled binaries, test coverage reports, log files, editor backups, operating system thumbnails, and — most dangerously — configuration files that contain passwords, API keys and database credentials. A <strong>.gitignore generator</strong> exists to stop that accumulation before the first commit. Instead of remembering dozens of patterns for every tool in your stack, you select the languages, frameworks, editors and operating systems you actually use, and the generator composes one clean file from trusted templates.</p>
+  <p class="mt-4 leading-8">The .gitignore file itself is disarmingly simple. It is a plain text file that lives in the root of your repository, with one pattern per line. Blank lines are ignored, lines beginning with a hash are comments, a trailing slash means “this is a directory”, an asterisk matches any sequence of characters, and an exclamation mark at the start of a line negates an earlier pattern so you can deliberately un-ignore one important file inside an otherwise ignored folder. That simplicity is deceptive, because the cost of getting it wrong is not simple at all. Commit <span class="mono">node_modules</span> once and every clone of your repository becomes slower forever. Commit a real <span class="mono">.env</span> file once and the secret inside it lives in Git history even after you delete the file, which means the only safe response is to rotate the credential. A generated file, built from patterns the community has refined over years, is cheap insurance against both mistakes.</p>
+
+  <h3 class="font-display font-bold text-2xl text-[#14532D] mt-8">How this .gitignore generator works</h3>
+  <p class="mt-3 leading-8">IgnoreIvy holds a library of templates for the stacks developers use every day — Node.js, Python, Java, Go, Rust, PHP, .NET and Ruby on the language side; React, Next.js, Vue, Angular and Svelte for front-end frameworks; Django, Flask, Laravel and Ruby on Rails for back-end frameworks; Android, iOS, Flutter and Unity for mobile and game work; macOS, Windows and Linux for operating systems; VS Code, JetBrains IDEs and Vim for editors; and Terraform, Docker, Jupyter, R and Elixir for infrastructure and specialised work. When you tick a stack, its patterns are added to the output immediately, grouped under a clear section heading. When two templates suggest the same pattern — and they often do, because <span class="mono">.env</span>, <span class="mono">dist/</span> and log patterns appear in many stacks — the pattern is written only once. The sections always appear in the same stable order, so re-generating a file for the same stack produces the same result, which makes reviews and diffs predictable for a whole team.</p>
+  <p class="mt-4 leading-8">Three extra features came directly from how developers actually work. First, <strong>popular combo presets</strong> — Web Full-Stack, Mobile, Data Science and Java Enterprise — apply a sensible bundle of templates in one click, so you do not have to hunt for five separate checkboxes when starting a common project type. Second, the <strong>merge mode</strong> solves the most common real-world situation: you already have a .gitignore, built up over months, with project-specific lines you cannot afford to lose. Paste it in, and IgnoreIvy keeps every custom line exactly once, places those lines in a clearly marked merged section, and collapses any pasted line that duplicates a generated pattern. Third, everything is <strong>instant and private</strong>. There is no Create button that reloads a page and no server round-trip. Selection, search, composition and merging all happen in your browser, and the line count updates as you work so you can see at a glance whether a file is suspiciously small for the stack you chose.</p>
+
+  <h3 class="font-display font-bold text-2xl text-[#14532D] mt-8">Creating a .gitignore for Node, Python, Java and modern frameworks</h3>
+  <p class="mt-3 leading-8">Different ecosystems litter a repository in different ways, which is exactly why a single hand-written template rarely survives contact with a real project. A Node.js project needs its dependency folder, package manager debug logs, coverage output and environment files ignored, while its lockfile should normally still be committed so installs are reproducible. A Python project needs bytecode caches, virtual environments, packaging metadata, test and type-checker caches, and notebook checkpoints ignored. A Java project built with Maven or Gradle needs compiled classes and the build output directory ignored, while the wrapper scripts that bootstrap the build should stay. React and Next.js add framework build folders and cache directories on top of the Node rules; Django adds local settings, static collection output and database files; Laravel adds the vendor folder, compiled views and its own environment file. Selecting each layer separately — language, then framework, then editor, then operating system — mirrors how your project is actually assembled, and the deduplication step is what keeps that layered approach from producing a bloated, contradictory file.</p>
+  <p class="mt-4 leading-8">Operating system and editor templates deserve the same respect as language templates. A team where one developer works on macOS, another on Windows and a third on Linux will otherwise trade a constant stream of tiny, pointless commits: thumbnail caches from one machine, desktop configuration files from another, folder view settings from a third. Editor files cause the same friction — local workspace state, history folders and personal settings are valuable to the person who created them and pure noise to everyone else. Including the macOS, Windows, Linux, VS Code and JetBrains templates by default in a shared repository is a small act of team hygiene that removes an entire category of review comments. Personal preferences that should not affect teammates belong in your global Git excludes file instead, which Git applies to every repository on your machine without changing any shared file.</p>
+
+  <h3 class="font-display font-bold text-2xl text-[#14532D] mt-8">.gitignore patterns, mistakes and best practices</h3>
+  <p class="mt-3 leading-8">A few pattern rules prevent most surprises. A pattern without a slash, such as <span class="mono">*.log</span>, matches at any depth in the tree. A pattern that starts with a slash only matches relative to the folder containing the .gitignore file. A trailing slash restricts the match to directories, which is both clearer and slightly faster. Double asterisks match across directory boundaries, so a pattern for caches at any depth can catch nested build folders in a monorepo. Negation is powerful but fragile: you cannot re-include a file if its parent directory is excluded, so negate the directory first, then the file inside it, step by step. Above all, remember the single most misunderstood rule in Git — .gitignore does not untrack anything. It only tells Git to stop noticing new, untracked files. If a file is already in the index, adding its name to .gitignore changes nothing until you remove it from the index with <span class="mono">git rm --cached</span> and commit that change.</p>
+  <p class="mt-4 leading-8">Good practice after generating a file is a two-minute review. Scan for secrets first: environment files, key and certificate extensions, credential helpers and local configuration should all be covered, and a committed <span class="mono">.env.example</span> with placeholder values should document what a new developer needs without exposing real values. Next, check that nothing your build needs is ignored by accident — generated code that must ship, lockfiles, database migrations and wrapper scripts are common casualties of over-broad patterns copied from the internet. Finally, test the result with <span class="mono">git status</span> and, when a file behaves unexpectedly, ask Git why with <span class="mono">git check-ignore -v</span>, which names the exact file, line and pattern responsible. That command turns .gitignore debugging from guesswork into a ten-second lookup.</p>
+  <p class="mt-4 leading-8">Whether you are starting a fresh repository, rescuing a messy one, or standardising templates across a team, the workflow is the same: generate from trusted templates for your real stack, merge in the hard-won custom lines you already own, review once for secrets and for overreach, and commit the result early. IgnoreIvy was built to make that workflow take under a minute — search, select, merge if you need to, copy or download, and get back to the code you actually wanted to write.</p>
+</article>
+
+<section class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+  <h2 class="font-display font-black text-3xl text-[#14532D]">Frequently asked questions</h2>
+  <div class="mt-6 space-y-4">
+    <details class="bg-white border-2 border-[#D6E8D0] rounded-2xl p-5" open><summary class="font-bold cursor-pointer">What is a .gitignore file and why do I need one?</summary><p class="mt-2 leading-7 text-[#3D5A45]">A .gitignore file lists patterns for files and folders Git should not track, such as dependencies, build output, logs, editor settings and secrets like .env files. It keeps repositories clean, reviews focused and credentials out of version control.</p></details>
+    <details class="bg-white border-2 border-[#D6E8D0] rounded-2xl p-5"><summary class="font-bold cursor-pointer">How do I create a .gitignore for Node, Python and React together?</summary><p class="mt-2 leading-7 text-[#3D5A45]">Select Node.js, Python and React in IgnoreIvy. The output composes each template in a stable order, groups patterns under section comments and removes duplicates automatically, so shared rules like .env or dist/ appear only once.</p></details>
+    <details class="bg-white border-2 border-[#D6E8D0] rounded-2xl p-5"><summary class="font-bold cursor-pointer">Can I merge this generator output with my existing .gitignore?</summary><p class="mt-2 leading-7 text-[#3D5A45]">Yes. Paste your current .gitignore into the merge box. IgnoreIvy keeps your custom lines once, marks them in a separate merged section, and collapses any line that duplicates a generated pattern.</p></details>
+    <details class="bg-white border-2 border-[#D6E8D0] rounded-2xl p-5"><summary class="font-bold cursor-pointer">Why is a file still tracked after I added it to .gitignore?</summary><p class="mt-2 leading-7 text-[#3D5A45]">.gitignore only affects untracked files. If a file was already committed, remove it from the index with git rm --cached filename, commit that removal, and the ignore rule will then apply.</p></details>
+    <details class="bg-white border-2 border-[#D6E8D0] rounded-2xl p-5"><summary class="font-bold cursor-pointer">Should I commit my .env file if it is in .gitignore?</summary><p class="mt-2 leading-7 text-[#3D5A45]">No. Files containing secrets should stay out of Git. Commit a .env.example with placeholder keys instead, and share real values through a secure channel or your hosting provider's environment settings.</p></details>
+    <details class="bg-white border-2 border-[#D6E8D0] rounded-2xl p-5"><summary class="font-bold cursor-pointer">Is IgnoreIvy free and does my code leave my browser?</summary><p class="mt-2 leading-7 text-[#3D5A45]">IgnoreIvy is completely free with unlimited usage and no signup. Template composition and merging run entirely in your browser, so your existing .gitignore content is never uploaded to a server.</p></details>
+  </div>
+</section>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/ignorepilot/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">IgnorePilot</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gitcommands/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Git Commands</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gitaid/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GitAid</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/readmeforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ReadmeForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/commitcraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CommitCraft</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/changeloggen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ChangeLog</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/robotsgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RobotsGen</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/sitemapgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SitemapGen</a></li></ul></section>
+<footer class="bg-[#14532D] text-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-3 gap-8">
+    <div><p class="font-display font-black text-2xl">🌿 IgnoreIvy</p><p class="mt-2 text-[#D1E7D6] text-sm leading-6">A free .gitignore generator that composes clean, deduplicated ignore files from real templates for your language, framework, editor and operating system — with merge and presets built in.</p></div>
+    <div><p class="font-bold">Explore</p><ul class="mt-3 space-y-2 text-[#D1E7D6] text-sm"><li><a class="underline" href="https://fixoraa.tech">Home</a></li><li><a class="underline" href="https://fixoraa.tech">More Tools</a></li><li><a class="underline" href="https://dev.fixoraa.tech/gitignoregen/">.gitignore Generator</a></li></ul></div>
+    <div><p class="font-bold">Good to know</p><p class="mt-3 text-[#D1E7D6] text-sm leading-6">No signup, no paywall, no watermark. Everything runs in your browser — your existing .gitignore is never uploaded.</p></div>
+  </div>
+  <div class="border-t border-white/20 py-5 text-center text-sm text-[#D1E7D6]">Made by <a href="https://fixoraa.tech" class="text-white font-bold underline">Fixoraa</a> · IgnoreIvy — grow a cleaner repository.</div>
+</footer>
+
+<script id="gitignore-core">
+const TEMPLATES = {
+node:{name:"Node.js",cat:"Language",patterns:["node_modules/","npm-debug.log*","yarn-debug.log*","yarn-error.log*","pnpm-debug.log*",".pnpm-store/",".env",".env.local",".env.*.local","coverage/",".nyc_output/","dist/",".npm",".eslintcache",".node_repl_history","*.tgz",".yarn/cache",".yarn/unplugged",".pnp.*"]},
+python:{name:"Python",cat:"Language",patterns:["__pycache__/","*.py[cod]","*$py.class",".Python","build/","dist/","*.egg-info/",".installed.cfg","*.egg",".venv/","venv/","ENV/","env/",".env",".pytest_cache/",".mypy_cache/",".ruff_cache/",".tox/",".coverage","htmlcov/",".ipynb_checkpoints","__pypackages__/"]},
+java:{name:"Java",cat:"Language",patterns:["*.class","*.log","*.jar","*.war","*.ear","target/",".gradle/","build/","out/","*.iml",".classpath",".project",".settings/","bin/","hs_err_pid*","replay_pid*","!.mvn/wrapper/maven-wrapper.jar"]},
+go:{name:"Go",cat:"Language",patterns:["*.exe","*.exe~","*.dll","*.so","*.dylib","*.test","*.out","go.work.sum","/vendor/",".env"]},
+rust:{name:"Rust",cat:"Language",patterns:["/target/","Cargo.lock.bak","**/*.rs.bk","*.pdb","debug/",".env"]},
+php:{name:"PHP",cat:"Language",patterns:["/vendor/",".env","*.log",".phpunit.result.cache","/storage/*.key","composer.phar",".php-cs-fixer.cache"]},
+dotnet:{name:"C# / .NET",cat:"Language",patterns:["[Dd]ebug/","[Rr]elease/","x64/","x86/","[Bb]in/","[Oo]bj/","[Ll]og/",".vs/","*.user","*.suo","*.userosscache","packages/","artifacts/","*.nupkg"]},
+ruby:{name:"Ruby",cat:"Language",patterns:["*.gem","*.rbc","/.config","/coverage/","/tmp/","/log/","*.log",".bundle/","vendor/bundle",".env",".byebug_history","/spec/tmp/"]},
+react:{name:"React",cat:"Framework",patterns:["node_modules/","/build",".env.local",".env.development.local",".env.test.local",".env.production.local","npm-debug.log*","yarn-debug.log*","yarn-error.log*",".eslintcache","storybook-static/"]},
+nextjs:{name:"Next.js",cat:"Framework",patterns:[".next/","out/","node_modules/",".env*.local",".env",".vercel","*.tsbuildinfo","next-env.d.ts",".swc/"]},
+vue:{name:"Vue.js",cat:"Framework",patterns:["node_modules/","dist/","dist-ssr/","*.local",".env.local","logs","*.log","npm-debug.log*","yarn-debug.log*","yarn-error.log*",".eslintcache","*.suo","*.ntvs*","*.njsproj","*.sln"]},
+angular:{name:"Angular",cat:"Framework",patterns:["/dist","/tmp","/out-tsc","node_modules/",".angular/","npm-debug.log","yarn-error.log",".env","coverage/",".sass-cache/"]},
+svelte:{name:"Svelte",cat:"Framework",patterns:["node_modules/","/build","/.svelte-kit","/package",".env",".env.*","!.env.example","vite.config.js.timestamp-*","vite.config.ts.timestamp-*"]},
+django:{name:"Django",cat:"Framework",patterns:["*.log","*.pot","*.pyc","__pycache__/","local_settings.py","db.sqlite3","db.sqlite3-journal","/media","/staticfiles",".env","*.egg-info/",".venv/","venv/"]},
+flask:{name:"Flask",cat:"Framework",patterns:["instance/",".webassets-cache",".env",".venv/","venv/","__pycache__/","*.pyc","*.py[cod]","/logs","*.log",".pytest_cache/"]},
+laravel:{name:"Laravel",cat:"Framework",patterns:["/vendor/","node_modules/",".env",".env.backup",".phpunit.result.cache","/public/hot","/public/storage","/storage/*.key","npm-debug.log","yarn-error.log","/.idea","/.vscode"]},
+rails:{name:"Ruby on Rails",cat:"Framework",patterns:["*.rbc","capybara-*.html",".rspec","/log","/tmp","/storage/","/node_modules","yarn-error.log",".env","/public/assets","/config/master.key","/db/*.sqlite3"]},
+android:{name:"Android",cat:"Mobile",patterns:["*.apk","*.aar","*.ap_","*.aab","*.dex","*.class","bin/","gen/","out/",".gradle/","build/","local.properties","*.iml",".idea/","*.jks","*.keystore","google-services.json",".externalNativeBuild",".cxx/"]},
+ios:{name:"iOS / Swift",cat:"Mobile",patterns:["build/","DerivedData/","*.pbxuser","*.mode1v3","*.perspectivev3","xcuserdata/","*.moved-aside","*.xcuserstate",".build/","Pods/","*.xcworkspace","Carthage/Build/","fastlane/report.xml","fastlane/Preview.html","fastlane/screenshots/**/*","fastlane/test_output"]},
+flutter:{name:"Flutter",cat:"Mobile",patterns:["**/doc/api/",".dart_tool/",".flutter-plugins",".packages","/build/","*.lock.bak",".pub-cache/",".pub/","**/android/**/gradle-wrapper.jar","**/ios/**/Podfile.lock",".env"]},
+unity:{name:"Unity",cat:"Game",patterns:["/[Ll]ibrary/","/[Tt]emp/","/[Oo]bj/","/[Bb]uild/","/[Bb]uilds/","/[Ll]ogs/","/[Uu]ser[Ss]ettings/","*.csproj","*.unityproj","*.sln","*.suo","*.tmp","*.user","*.userprefs","*.pidb","*.booproj","*.svd","*.pdb","*.mdb","sysinfo.txt"]},
+macos:{name:"macOS",cat:"OS",patterns:[".DS_Store",".AppleDouble",".LSOverride","Icon\r\r","._*",".DocumentRevisions-V100",".fseventsd",".Spotlight-V100",".TemporaryItems",".Trashes",".VolumeIcon.icns",".com.apple.timemachine.donotpresent",".AppleDB",".AppleDesktop","Network Trash Folder","Temporary Items",".apdisk"]},
+windows:{name:"Windows",cat:"OS",patterns:["Thumbs.db","Thumbs.db:encryptable","ehthumbs.db","ehthumbs_vista.db","*.stackdump","Desktop.ini","$RECYCLE.BIN/","*.cab","*.msi","*.msix","*.msm","*.msp","*.lnk"]},
+linux:{name:"Linux",cat:"OS",patterns:["*~",".fuse_hidden*",".directory",".Trash-*",".nfs*","*.swp","*.swo",".cache/","nohup.out"]},
+vscode:{name:"VS Code",cat:"Editor",patterns:[".vscode/*","!.vscode/settings.json","!.vscode/tasks.json","!.vscode/launch.json","!.vscode/extensions.json","*.code-workspace",".history/"]},
+jetbrains:{name:"JetBrains IDEs",cat:"Editor",patterns:[".idea/**/workspace.xml",".idea/**/tasks.xml",".idea/**/usage.statistics.xml",".idea/**/dictionaries",".idea/**/shelf",".idea/modules.xml","*.iml","*.ipr","out/",".idea/httpRequests",".idea/sonarlint/"]},
+vim:{name:"Vim",cat:"Editor",patterns:["[._]*.s[a-v][a-z]","!*.svg","[._]*.sw[a-p]","[._]s[a-rt-v][a-z]","[._]ss[a-gi-z]","[._]sw[a-p]","Session.vim","Sessionx.vim",".netrwhist","*~","tags","[._]*.un~"]},
+terraform:{name:"Terraform",cat:"Tool",patterns:["**/.terraform/*","*.tfstate","*.tfstate.*","crash.log","crash.*.log","*.tfvars","*.tfvars.json","override.tf","override.tf.json","*_override.tf","*_override.tf.json",".terraformrc","terraform.rc",".terraform.lock.hcl.bak"]},
+docker:{name:"Docker",cat:"Tool",patterns:[".dockerignore.local","docker-compose.override.yml","docker-compose.override.yaml","*.log",".env",".env.local","**/.docker/"]},
+jupyter:{name:"Jupyter / Data",cat:"Tool",patterns:[".ipynb_checkpoints","*/.ipynb_checkpoints/*","*.pyc","__pycache__/",".venv/","venv/","data/raw/","*.csv.bak",".env","profile_default/","ipython_config.py"]},
+r:{name:"R",cat:"Language",patterns:[".Rhistory",".Rapp.history",".RData",".RDataTmp","*-Ex.R","/*.tar.gz","/*.Rcheck/",".Rproj.user/","vignettes/*.html","vignettes/*.pdf","*_cache/","/cache/",".Renviron","renv/library/","renv/staging/"]},
+elixir:{name:"Elixir",cat:"Language",patterns:["/_build/","/cover/","/deps/","/doc/","/.fetch","erl_crash.dump","*.ebam","/config/*.secret.exs",".elixir_ls/","*.ez","/priv/static/assets/"]}
+};
+const ORDER = ["node","python","java","go","rust","php","dotnet","ruby","react","nextjs","vue","angular","svelte","django","flask","laravel","rails","android","ios","flutter","unity","macos","windows","linux","vscode","jetbrains","vim","terraform","docker","jupyter","r","elixir"];
+const PRESETS = {
+"web-fullstack":["node","nextjs","react","vscode","docker","macos"],
+"mobile":["android","ios","flutter","vscode","macos"],
+"data-science":["python","jupyter","r","vscode","linux"],
+"java-enterprise":["java","jetbrains","docker","linux","windows"]
+};
+function composeGitignore(selectedIds){
+  const sel = ORDER.filter(id=>selectedIds.includes(id));
+  if(sel.length===0) return "";
+  const seen = new Set(); const lines = [];
+  lines.push("# Generated with IgnoreIvy — https://dev.fixoraa.tech/gitignoregen/");
+  lines.push("# Stacks: " + sel.map(id=>TEMPLATES[id].name).join(", "));
+  lines.push("");
+  sel.forEach(id=>{
+    const t = TEMPLATES[id]; const fresh = [];
+    t.patterns.forEach(p=>{ const k=p.trim(); if(!seen.has(k)){ seen.add(k); fresh.push(p); } });
+    if(fresh.length===0) return;
+    lines.push("# === " + t.name + " ===");
+    fresh.forEach(p=>lines.push(p));
+    lines.push("");
+  });
+  return lines.join("\n").trimEnd() + "\n";
+}
+function mergeGitignore(generatedText, existingText){
+  if(!existingText || !existingText.trim()) return generatedText || "";
+  const genPatterns = new Set();
+  (generatedText||"").split(/\r?\n/).forEach(l=>{ const t=l.trim(); if(t && !t.startsWith("#")) genPatterns.add(t); });
+  const seen = new Set(genPatterns); const custom = [];
+  existingText.split(/\r?\n/).forEach(raw=>{
+    const t = raw.trim(); if(!t) return;
+    if(seen.has(t)) return;
+    seen.add(t); custom.push(raw.trim());
+  });
+  if(custom.length===0) return generatedText || "";
+  const customBlock = "# === Your existing rules (merged) ===\n# Custom lines kept from your previous .gitignore\n" + custom.join("\n") + "\n";
+  if(!generatedText || !generatedText.trim()){
+    return "# Generated with IgnoreIvy — https://dev.fixoraa.tech/gitignoregen/\n\n" + customBlock;
+  }
+  return generatedText.trimEnd() + "\n\n" + customBlock;
+}
+function getPreset(id){ return (PRESETS[id]||[]).slice(); }
+</script>
+
+<script>
+const selected = new Set(); let mergedText = null;
+const grid = document.getElementById('stackGrid');
+ORDER.forEach(id=>{
+  const t = TEMPLATES[id];
+  const b = document.createElement('button');
+  b.className = 'vine-card text-left border-2 border-[#D6E8D0] rounded-2xl px-3 py-2.5 bg-[#FFFBF2]';
+  b.dataset.id = id; b.dataset.name = (t.name+' '+t.cat).toLowerCase();
+  b.innerHTML = '<span class="block font-bold text-sm text-[#1C2A1E]">'+t.name+'</span><span class="block text-[11px] font-semibold text-[#3D5A45]">'+t.cat+' · '+t.patterns.length+' rules</span>';
+  b.addEventListener('click', ()=>{ selected.has(id)?selected.delete(id):selected.add(id); mergedText=null; render(); });
+  grid.appendChild(b);
+});
+function currentOutput(){
+  const gen = composeGitignore(Array.from(selected));
+  if(mergedText!==null) return mergedText;
+  return gen;
+}
+function render(){
+  document.querySelectorAll('#stackGrid .vine-card').forEach(el=>{ el.classList.toggle('selected', selected.has(el.dataset.id)); });
+  document.getElementById('selCount').textContent = selected.size + ' selected';
+  const chips = document.getElementById('chips'); chips.innerHTML='';
+  if(selected.size===0){ chips.innerHTML='<span class="text-sm text-[#3D5A45]">Nothing selected yet — pick a stack on the left, or tap a popular combo.</span>'; }
+  ORDER.filter(id=>selected.has(id)).forEach(id=>{
+    const c=document.createElement('button'); c.className='bg-[#ECFDF5] border border-[#14532D] text-[#14532D] text-xs font-bold px-3 py-1.5 rounded-full';
+    c.textContent = TEMPLATES[id].name + ' ✕'; c.title='Remove '+TEMPLATES[id].name;
+    c.addEventListener('click',()=>{selected.delete(id); mergedText=null; render();}); chips.appendChild(c);
+  });
+  const out = currentOutput();
+  const pre = document.getElementById('output');
+  if(!out){ pre.textContent = '# 🌿 Your .gitignore will grow here…\n#\n# 1. Search or browse the stack library\n# 2. Tap the languages, frameworks & tools you use\n# 3. Copy or download the finished file\n#\n# Try the Web Full-Stack combo above for a quick start.'; document.getElementById('lineCount').textContent='0 lines'; }
+  else { pre.textContent = out; document.getElementById('lineCount').textContent = out.split('\n').filter(l=>l.trim()).length + ' lines'; }
+}
+document.getElementById('searchBox').addEventListener('input', e=>{
+  const q=e.target.value.trim().toLowerCase(); let visible=0;
+  document.querySelectorAll('#stackGrid .vine-card').forEach(el=>{ const show=!q||el.dataset.name.includes(q); el.style.display=show?'':'none'; if(show)visible++; });
+  document.getElementById('noResults').classList.toggle('hidden', visible>0);
+});
+document.querySelectorAll('.presetBtn').forEach(b=>b.addEventListener('click',()=>{ getPreset(b.dataset.preset).forEach(id=>selected.add(id)); mergedText=null; render(); }));
+document.getElementById('clearBtn').addEventListener('click',()=>{selected.clear(); mergedText=null; render();});
+document.getElementById('mergeBtn').addEventListener('click',()=>{ const ex=document.getElementById('existingBox').value; const gen=composeGitignore(Array.from(selected)); mergedText=mergeGitignore(gen, ex); render(); document.getElementById('copyMsg').textContent = mergedText && ex.trim() ? 'Merged — your custom lines are at the bottom of the output.' : 'Nothing to merge yet — paste an existing file first.'; });
+document.getElementById('unmergeBtn').addEventListener('click',()=>{mergedText=null; render();});
+document.getElementById('copyBtn').addEventListener('click', async ()=>{ const out=currentOutput(); const msg=document.getElementById('copyMsg'); if(!out){msg.textContent='Select at least one stack first.';return;} try{ await navigator.clipboard.writeText(out); msg.textContent='Copied! Paste it into a file named .gitignore in your repo root.';}catch(e){ msg.textContent='Copy failed — select the output text and copy manually.'; } });
+document.getElementById('downloadBtn').addEventListener('click',()=>{ const out=currentOutput(); const msg=document.getElementById('copyMsg'); if(!out){msg.textContent='Select at least one stack first.';return;} const blob=new Blob([out],{type:'text/plain'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='.gitignore'; a.click(); URL.revokeObjectURL(a.href); msg.textContent='Downloaded as .gitignore — drop it in your repo root.'; });
+render();
+</script>
+</body>
+</html>

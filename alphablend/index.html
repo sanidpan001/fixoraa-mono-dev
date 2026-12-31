@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Alpha Blending Calculator: RGBA Over Background Result</title>
+<meta name="description" content="Blend a transparent RGBA color over any background and get the exact resulting RGB color and hex code.">
+<link rel="canonical" href="https://dev.fixoraa.tech/alphablend/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Color Alpha Blending Calculator: RGBA Over Background Result">
+<meta property="og:description" content="Blend a transparent RGBA color over any background and get the exact resulting RGB color and hex code.">
+<meta property="og:url" content="https://dev.fixoraa.tech/alphablend/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "AlphaBlend",
+      "url": "https://dev.fixoraa.tech/alphablend/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Blend a transparent RGBA color over any background and get the exact resulting RGB color and hex code.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do you calculate a blended color?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For each RGB channel, result equals foreground times alpha plus background times one minus alpha, rounded to a whole number. Alpha ranges from 0 (transparent) to 1 (opaque)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does red at 50% over white become?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It becomes #FF8080, a soft pink: red stays 255, while green and blue become half of 255, which is 128 each."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is opacity the same as RGBA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Opacity makes an element and its children transparent, including text. RGBA makes only the color transparent, so text inside stays fully opaque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when you stack two 50% black layers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You get 75% black, not 100%. The second layer darkens what remains after the first, so each layer has a diminishing effect."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my brand color look different over photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A transparent brand color blends with each background, so it shifts hue and lightness everywhere it is used. For consistency, use the calculated solid blend instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check contrast for text over a transparent overlay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check contrast against the final blended color, which this calculator reports, not against the overlay or the background alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is 8-digit hex color?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a hex code with an alpha channel appended, like #00000080 for black at 50% opacity. The last two digits range from 00 (transparent) to FF (opaque)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does alpha blending work the same in print?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not exactly. Print flattens transparency when files are prepared, so always check a printed proof if your design will appear in print as well as on screen."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F0FDFA; --surface:#FFFFFF; --accent:#0F766E; --accent-ink:#FFFFFF;
+  --ink:#0F2320; --muted:#3E5C57; --line:#BFE6DE;
+  --display:'Sora',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.2rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.swatches{display:flex;gap:.6rem;margin-top:1rem}
+.sw{flex:1;border:1px solid var(--line);border-radius:12px;padding:.7rem;text-align:center;font-weight:600;font-size:.9rem;min-height:52px;display:flex;align-items:center;justify-content:center}
+@media (max-width:640px){.swatches{flex-direction:column}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Color Alpha Blending Calculator: RGBA Over Background Result">
+<meta name="twitter:description" content="Blend a transparent RGBA color over any background and get the exact resulting RGB color and hex code.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Color Alpha Blending Calculator: RGBA Over Background Result", "item": "https://dev.fixoraa.tech/alphablend/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="AlphaBlend home">
+      <span class="fx-logo-tile" aria-hidden="true">💧</span>
+      <span class="fx-brand">AlphaBlend</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-alpha-drop" aria-label="AlphaBlend tool">
+<div class="tool-card"><h1>Color Alpha Blending Calculator</h1><p class="sub">Enter a foreground color, its opacity, and a background color to see the exact blended result.</p>
+<div class="presets"><button type="button" data-preset="fr:255,fg:0,fb:0,alpha:0.5,br:255,bg2:255,bb:255">Red 50% on white</button><button type="button" data-preset="fr:0,fg:0,fb:0,alpha:0.25,br:255,bg2:255,bb:255">Black 25% on white</button><button type="button" data-preset="fr:15,fg:118,fb:110,alpha:0.8,br:240,bg2:253,bb:250">Teal 80% on mint</button></div>
+<div class="row"><div class="fld"><label for="fr">Foreground red (0-255)</label><input id="fr" type="number" value="255" min="0" max="255"></div>
+<div class="fld"><label for="fg">Foreground green (0-255)</label><input id="fg" type="number" value="0" min="0" max="255"></div></div>
+<div class="row"><div class="fld"><label for="fb">Foreground blue (0-255)</label><input id="fb" type="number" value="0" min="0" max="255"></div>
+<div class="fld"><label for="alpha">Opacity alpha (0-1)</label><input id="alpha" type="number" value="0.5" min="0" max="1" step="0.05"></div></div>
+<div class="row"><div class="fld"><label for="br">Background red</label><input id="br" type="number" value="255" min="0" max="255"></div>
+<div class="fld"><label for="bg2">Background green</label><input id="bg2" type="number" value="255" min="0" max="255"></div></div>
+<div class="row"><div class="fld"><label for="bb">Background blue</label><input id="bb" type="number" value="255" min="0" max="255"></div>
+<div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Blend colors</button></div></div>
+<div class="swatches"><div class="sw" id="swFg">Foreground</div><div class="sw" id="swBg">Background</div><div class="sw" id="swOut">Result</div></div>
+<div class="result" id="res" aria-live="polite">Enter colors and opacity to see the blended result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What happens when a transparent color sits over another color?</h2>
+<p>Transparency is everywhere in modern design: a dark overlay that dims a photograph behind a headline, a tinted panel floating over a patterned background, a hover state that darkens a button by a fraction. In each case the color you actually see is neither the foreground color nor the background color, but a blend of the two, and the blend follows a precise formula called alpha compositing. The alpha value, a number from zero to one, says how opaque the foreground is: zero means fully transparent, so you see only the background, one means fully opaque, so you see only the foreground, and a half means an equal mix of both. Designers who guess at the result often end up with text that is too low contrast, overlays that look muddy, or brand colors that shift unexpectedly when placed over different backgrounds, and calculating the blend removes the guesswork.</p>
+<p>The formula is applied separately to the red, green, and blue channels. For each channel, the result equals the foreground value times alpha, plus the background value times one minus alpha, rounded to the nearest whole number. A red foreground of 255 at fifty percent opacity over a white background of 255, 255, 255 gives red 255, because both layers contribute full red, green 128, because the foreground contributes zero and the background contributes half of 255, and blue 128 for the same reason, producing the soft pink hex code FF8080. The same red at twenty-five percent over white gives a much paler pink, while at ninety percent it is nearly pure red, and the relationship is linear, so each step of opacity moves the result proportionally toward the foreground. This calculator performs that arithmetic for all three channels at once and reports the result as both RGB values and a hex code you can paste directly into CSS.</p>
+<h2>How AlphaBlend works</h2>
+<p>Enter the foreground color as three numbers from zero to 255, enter its opacity as a decimal from zero to one, and enter the background color the same way, and the calculator returns the exact blended color. The three swatches update to show the foreground, the background, and the result side by side, which is often more informative than the numbers alone, because it reveals at a glance whether the blend is too pale, too dark, or shifted in hue. The presets cover the most common cases: a red tint at half opacity over white, a black scrim at quarter opacity over white, which is the classic way to darken a photograph slightly, and a teal overlay at eighty percent over a mint background. Use the presets as starting points, then adjust the opacity in small steps to fine-tune the result.</p>
+<p>The calculator assumes an opaque background, which is the normal case for web design, where a page background or a photograph sits beneath the transparent layer. If both layers were transparent, the result would itself be partly transparent and would need a further blend against whatever lies beneath, but that chain eventually bottoms out at an opaque surface, and the final visible color is what matters for contrast and appearance. Rounding follows the usual rule of rounding halves upward, matching how browsers and design tools quantise blended colors to whole channel values, so the hex code from this calculator should match what you see in a browser when you layer the same colors with CSS opacity or an RGBA value.</p>
+<h2>Why blended colors surprise designers</h2>
+<p>The most common surprise is that a transparent black overlay does not simply darken a color, it also desaturates the relationship between channels in a way that can shift the perceived hue, especially over saturated backgrounds. A fifty percent black overlay over a vivid red does not produce a darker vivid red so much as a muted, brownish red, because every channel is pulled halfway toward zero, and the ratios between channels change. Similarly, a white overlay over a dark blue does not produce a lighter blue of the same character, it produces a paler, greyer blue, because the channels are pulled toward white. These shifts are mathematically correct and visually real, which is why designers who specify a brand color as a transparent layer over varying backgrounds often find the brand looking inconsistent, and why it is usually better to specify the final blended color directly when consistency matters.</p>
+<p>A second surprise is contrast. Text placed over a blended background must meet contrast requirements against the blended result, not against either layer alone, and a white headline that is perfectly legible over a dark photograph can become illegible over the same photograph with a light overlay, or vice versa. Always measure contrast against the final blended color, which this calculator gives you, and check it at the actual text size, because large text needs less contrast than small text. A third surprise is stacking: two layers of fifty percent black do not equal one layer of one hundred percent black, they equal seventy-five percent black, because the second layer darkens what remains after the first, and each additional layer has diminishing effect. If you stack overlays, calculate the cumulative result rather than adding opacities.</p>
+<h2>Overlays, scrims, and readability</h2>
+<p>The classic use of alpha blending is the scrim: a semi-transparent dark layer placed over a photograph so that white text on top of it becomes readable. A black overlay at forty to sixty percent opacity usually achieves this while keeping the photograph recognisable, while below thirty percent the text may still struggle against bright areas of the image, and above seventy percent the photograph becomes so dark that it might as well be a solid background. The right value depends on the photograph's brightness range: a bright, high-key photograph needs a stronger scrim than a dark, moody one, and a gradient scrim, darker at the bottom where the text sits and transparent at the top, often works better than a uniform overlay, because it preserves the image where there is no text. Calculate the blend at the text's location, not at the image's average, because local contrast is what the reader experiences.</p>
+<p>Light scrims work the same way in reverse: a white overlay at fifty to seventy percent over a busy pattern creates a calm surface for dark text, and is a popular technique for cards over photographic backgrounds. Tinted scrims, such as a brand color at low opacity over a photograph, can unify a set of images, but they shift every image toward the brand hue, which suits marketing material and harms documentary photographs where accurate color matters. In all cases, prefer a single overlay with a calculated opacity over multiple stacked overlays, because a single layer is easier to reason about, easier to adjust, and easier to document for the next designer who inherits the file.</p>
+<h2>Alpha in CSS: opacity, RGBA, and hex alpha</h2>
+<p>CSS offers three common ways to express transparency, and they are not interchangeable. The opacity property makes an element and everything inside it transparent, including its text and children, which is rarely what you want for a panel containing text, because the text becomes washed out too. RGBA colors, such as rgba(0, 0, 0, 0.5), make only the color transparent, leaving the text inside fully opaque, which is almost always the correct choice for backgrounds and overlays. Eight-digit hex colors, such as #00000080, encode the same information as RGBA in a compact form, with the last two digits representing alpha on a scale from 00 to FF, and they are convenient when a design system already uses hex codes. Whichever form you use, the blending maths is identical, and the final visible color is the one this calculator reports.</p>
+<p>When you need the blended color as a solid value, for example to match a color in a print file, to set a fallback for an old browser, or to measure contrast with a tool that does not understand transparency, use the calculator's hex output as the solid equivalent. That solid color looks identical over the same background, though it will not adapt if the background changes, which is the trade off of flattening transparency. Keep the original RGBA value in your source as a comment, so a future change of background can be recalculated rather than guessed, and document the intended background alongside any solid equivalent, because a flattened color without its background context is just a mystery number.</p>
+<h2>Common blending mistakes</h2>
+<p>The most common mistake is specifying text contrast against the unblended foreground or background instead of the blend, which produces pages that pass a contrast checker in a design tool and fail in a browser. The second is stacking transparent layers without calculating the cumulative effect, which produces darker or lighter results than intended. The third is using opacity on a container instead of RGBA on its background, which fades the text as well as the panel. The fourth is assuming a transparent brand color looks the same everywhere, when in fact it shifts with every background it sits over. The fifth is forgetting that printed output flattens transparency differently from screens, so always check a printed proof if a design will appear in print as well as on screen.</p>
+<table><tr><th>Foreground</th><th>Alpha</th><th>Background</th><th>Result</th></tr>
+<tr><td>Red (255, 0, 0)</td><td>0.5</td><td>White</td><td>#FF8080</td></tr>
+<tr><td>Black (0, 0, 0)</td><td>0.25</td><td>White</td><td>#BFBFBF</td></tr>
+<tr><td>Blue (0, 0, 255)</td><td>1.0</td><td>White</td><td>#0000FF</td></tr>
+<tr><td>Teal (15, 118, 110)</td><td>0.8</td><td>Mint (240, 253, 250)</td><td>#3C918A</td></tr></table>
+<ul><li>Result = foreground times alpha + background times (1 minus alpha), per channel.</li><li>Measure text contrast against the blended result, never against one layer alone.</li><li>Use RGBA for backgrounds so text inside stays fully opaque.</li><li>Stacked layers multiply: two 50% black layers equal 75%, not 100%.</li><li>Flatten to the solid hex only when you must, and record the original background.</li></ul>
+<p>Transparency is a precise tool, not a guessing game. Blend it, see the exact result, and design against the color your users will actually see.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How do you calculate a blended color?</summary><p>For each RGB channel, result equals foreground times alpha plus background times one minus alpha, rounded to a whole number. Alpha ranges from 0 (transparent) to 1 (opaque).</p></details>
+<details><summary>What does red at 50% over white become?</summary><p>It becomes #FF8080, a soft pink: red stays 255, while green and blue become half of 255, which is 128 each.</p></details>
+<details><summary>Is opacity the same as RGBA?</summary><p>No. Opacity makes an element and its children transparent, including text. RGBA makes only the color transparent, so text inside stays fully opaque.</p></details>
+<details><summary>What happens when you stack two 50% black layers?</summary><p>You get 75% black, not 100%. The second layer darkens what remains after the first, so each layer has a diminishing effect.</p></details>
+<details><summary>Why does my brand color look different over photos?</summary><p>A transparent brand color blends with each background, so it shifts hue and lightness everywhere it is used. For consistency, use the calculated solid blend instead.</p></details>
+<details><summary>How do I check contrast for text over a transparent overlay?</summary><p>Check contrast against the final blended color, which this calculator reports, not against the overlay or the background alone.</p></details>
+<details><summary>What is 8-digit hex color?</summary><p>It is a hex code with an alpha channel appended, like #00000080 for black at 50% opacity. The last two digits range from 00 (transparent) to FF (opaque).</p></details>
+<details><summary>Does alpha blending work the same in print?</summary><p>Not exactly. Print flattens transparency when files are prepared, so always check a printed proof if your design will appear in print as well as on screen.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/bitratecalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BitrateCalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/breakpoint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cablelength/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cable Signal Loss Calculator: Length vs Signal Loss by Cable Type</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/chmodly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Chmodly</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/csvstats/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CSV Statistics Calculator: Column Stats, Rows &amp; Summary</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/datacap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Data Cap Calculator: Days Until Your Data Runs Out</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/digitaldeclutter/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Digital Declutter Calculator: Apps, Photos, and Files to Clear</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/dlcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DlCalc</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">AlphaBlend</div>
+    <p>AlphaBlend computes the exact color you get when a transparent color sits over a background.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function blendAlpha(fr, fg, fb, a, br, bg, bb) {
+  var r = Math.round(fr * a + br * (1 - a));
+  var g = Math.round(fg * a + bg * (1 - a));
+  var b = Math.round(fb * a + bb * (1 - a));
+  function hx(v) { return ('0' + v.toString(16)).slice(-2).toUpperCase(); }
+  return { r: r, g: g, b: b, hex: '#' + hx(r) + hx(g) + hx(b) };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-alphablend') || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-alphablend') || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem('fxhist-alphablend', JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+
+        var fr = parseInt(document.getElementById('fr').value, 10) || 0;
+        var fg = parseInt(document.getElementById('fg').value, 10) || 0;
+        var fb = parseInt(document.getElementById('fb').value, 10) || 0;
+        var a = parseFloat(document.getElementById('alpha').value);
+        if (isNaN(a)) { a = 0; }
+        var br = parseInt(document.getElementById('br').value, 10) || 0;
+        var bg = parseInt(document.getElementById('bg2').value, 10) || 0;
+        var bb = parseInt(document.getElementById('bb').value, 10) || 0;
+        var out = blendAlpha(fr, fg, fb, a, br, bg, bb);
+        var s1 = document.getElementById('swFg'); if (s1) { s1.style.background = 'rgb(' + fr + ',' + fg + ',' + fb + ')'; }
+        var s2 = document.getElementById('swBg'); if (s2) { s2.style.background = 'rgb(' + br + ',' + bg + ',' + bb + ')'; }
+        var s3 = document.getElementById('swOut'); if (s3) { s3.style.background = out.hex; s3.style.color = '#fff'; }
+        document.getElementById('res').innerHTML = '<b>' + out.hex + '</b> &mdash; rgb(' + out.r + ', ' + out.g + ', ' + out.b + ') from rgba(' + fr + ', ' + fg + ', ' + fb + ', ' + a + ') over rgb(' + br + ', ' + bg + ', ' + bb + '). CSS: <code>background: ' + out.hex + ';</code>';
+        saveHist('rgba(' + fr + ',' + fg + ',' + fb + ',' + a + ') = ' + out.hex);
+
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

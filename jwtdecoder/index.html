@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT Decoder Online - Decode &amp; Inspect JWT Tokens Free</title>
+<meta name="description" content="Free JWT decoder online: paste a JSON Web Token to inspect header, payload and expiry instantly. No signup, token never leaves your browser.">
+<link rel="canonical" href="https://dev.fixoraa.tech/jwtdecoder/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JwtLens","url":"https://dev.fixoraa.tech/jwtdecoder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","description":"Free JWT decoder online: decode any JSON Web Token header and payload, check expiry, inspect claims and verify the HMAC signature, fully client-side.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to paste my JWT into this decoder?","acceptedAnswer":{"@type":"Answer","text":"Yes. JwtLens runs entirely in your browser. The token is decoded with JavaScript on your own device and is never uploaded, stored or sent to any server — you can even disconnect from the internet after the page loads and decoding still works. Treat tokens like passwords anyway: never paste a production token into a tool you do not trust, and prefer decoding locally."}},{"@type":"Question","name":"Can this tool verify my token's signature?","acceptedAnswer":{"@type":"Answer","text":"Yes, for HMAC-signed tokens (HS256, HS384, HS512). Paste the secret into the signature panel and JwtLens recomputes the signature in your browser with the WebCrypto API and tells you whether it matches. Without the secret a signature cannot be verified — only decoded — which is why this tool always shows a clear note instead of a false green tick."}},{"@type":"Question","name":"Why does my token say expired?","acceptedAnswer":{"@type":"Answer","text":"The payload contains an exp (expiration time) claim, a Unix timestamp in seconds. When the current time passes that timestamp the token is expired and servers should reject it. JwtLens shows exactly how long ago it expired and a live countdown while a token is still valid, so you can see the remaining lifetime at a glance."}},{"@type":"Question","name":"What is the difference between the header and the payload of a JWT?","acceptedAnswer":{"@type":"Answer","text":"The header is the first part of the token and describes the token itself — usually the signing algorithm (alg) and the token type (typ, normally JWT). The payload is the second part and carries the claims: facts about the user or session such as sub (subject), iss (issuer), exp (expiry) and any custom data. The third part is the signature, which proves the first two parts were not changed."}},{"@type":"Question","name":"Can I decode a JWT without the secret key?","acceptedAnswer":{"@type":"Answer","text":"Yes. A JWT's header and payload are only base64url-encoded, not encrypted, so anyone holding the token can read them without any key. The secret is only needed to verify the signature. That is why sensitive data should never be placed in a JWT payload."}},{"@type":"Question","name":"What is base64url and why does JWT use it?","acceptedAnswer":{"@type":"Answer","text":"Base64url is a URL-safe variant of base64 encoding that replaces + with -, / with _, and drops the = padding, so the encoded data can travel safely inside URLs and HTTP headers. JWT uses it because a token is often passed in an Authorization header or a URL query string, where plain base64 characters would need escaping."}}]}</script>
+<style>
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:#EFF6FF;color:#1E293B}
+  .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+  .tok-key{color:#1D4ED8}.tok-str{color:#047857}.tok-num{color:#B45309}.tok-bool{color:#BE185D}.tok-null{color:#6B7280}
+  .claim-chip{display:inline-flex;align-items:center;gap:.35rem;border-radius:9999px;padding:.1rem .55rem;font-size:.72rem;font-weight:600}
+  .panel-tab{border-bottom:2px solid transparent;padding:.45rem .1rem;font-size:.8rem;font-weight:600;color:#475569;cursor:pointer}
+  .panel-tab.active{color:#1E40AF;border-color:#1E40AF}
+  .verdict-ring{width:74px;height:74px;border-radius:9999px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .btn-primary{background:#1E40AF;color:#fff}
+  .btn-primary:hover{background:#1E3A8A}
+  .btn-ghost{background:#fff;border:1px solid #BFDBFE;color:#1E40AF}
+  .btn-ghost:hover{background:#DBEAFE}
+  ::selection{background:#BFDBFE}
+</style>
+<meta property="og:title" content="JWT Decoder - Free Online JWT Token Inspector">
+<meta property="og:description" content="Decode JWT header and payload free, check expiry and claims at a glance. No signup, no upload: decoding happens locally and safely in your browser.">
+<meta property="og:url" content="https://dev.fixoraa.tech/jwtdecoder/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JWT Decoder - Free Online JWT Token Inspector">
+<meta name="twitter:description" content="Decode JWT header and payload free, check expiry and claims at a glance. No signup, no upload: decoding happens locally and safely in your browser.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "JWT Decoder Online", "item": "https://dev.fixoraa.tech/jwtdecoder/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body class="min-h-screen">
+<!-- ============ STICKY HEADER ============ -->
+<header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-blue-100 shadow-sm">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://fixoraa.tech" class="flex items-center gap-2.5 mr-auto" aria-label="JwtLens home">
+      <span class="w-10 h-10 rounded-xl bg-[#1E40AF] text-white flex items-center justify-center shadow-md shadow-blue-200" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12 21 2"/><path d="M16 7l3 3"/><path d="M13.5 9.5 18 14"/></svg>
+      </span>
+      <span class="leading-none">
+        <span class="block text-xl font-extrabold tracking-tight text-[#1E293B]">Jwt<span class="text-[#1E40AF]">Lens</span></span>
+        <span class="block text-[11px] font-medium text-[#475569] mt-0.5">See inside any JWT, instantly</span>
+      </span>
+    </a>
+    <span class="hidden md:inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#166534] text-xs font-semibold px-3 py-1.5">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      Unlimited Free Usage
+    </span>
+    <a href="https://fixoraa.tech" class="rounded-lg bg-[#1E40AF] text-white text-sm font-semibold px-4 py-2 hover:bg-[#1E3A8A] transition">Home</a>
+    <a href="https://fixoraa.tech" class="rounded-lg bg-white border border-blue-200 text-[#1E40AF] text-sm font-semibold px-4 py-2 hover:bg-blue-50 transition">More Tools</a>
+  </div>
+</header>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6">
+  <!-- ============ HERO ============ -->
+  <section class="pt-8 pb-2 text-center">
+    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1E293B]">JWT Decoder Online — Decode &amp; Inspect JWT Tokens Free</h1>
+    <p class="mt-3 text-base sm:text-lg text-[#475569] max-w-2xl mx-auto">Paste any JSON Web Token and instantly read its header, payload, claims and expiry — with a live countdown and an HMAC signature check. <strong class="text-[#1E293B] font-semibold">100% client-side:</strong> your token never leaves your browser.</p>
+    <p class="mt-3 flex flex-wrap justify-center gap-2 text-xs font-semibold">
+      <span class="rounded-full bg-white border border-blue-200 text-[#1E40AF] px-3 py-1">No signup</span>
+      <span class="rounded-full bg-white border border-blue-200 text-[#1E40AF] px-3 py-1">No token upload</span>
+      <span class="rounded-full bg-white border border-blue-200 text-[#1E40AF] px-3 py-1">HS256 / HS384 / HS512 verify</span>
+      <span class="rounded-full bg-white border border-blue-200 text-[#1E40AF] px-3 py-1">Shareable link</span>
+    </p>
+  </section>
+
+  <!-- ============ TOP AD (Adsterra 728x90) ============ -->
+  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+    <div class="mx-auto text-center" style="max-width:728px">
+      <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+      <div class="flex justify-center overflow-hidden">
+        <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+          <script>
+            atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+          </script>
+          <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOOL ============ -->
+  <section class="mt-6" aria-label="JWT decoder tool">
+    <!-- Token input card -->
+    <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 sm:px-6 pt-5 pb-3 flex-wrap">
+        <h2 class="text-lg font-bold text-[#1E293B] flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-blue-100 text-[#1E40AF] flex items-center justify-center text-sm font-extrabold mono">1</span>
+          Paste your JWT
+        </h2>
+        <span id="partBadge" class="mono text-xs font-semibold rounded-full bg-slate-100 text-[#475569] px-3 py-1">0 / 3 parts</span>
+      </div>
+      <div class="px-5 sm:px-6">
+        <label for="tokenInput" class="sr-only">JSON Web Token</label>
+        <textarea id="tokenInput" rows="3" spellcheck="false" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c" class="mono w-full rounded-xl border-2 border-blue-200 bg-[#EFF6FF] text-[13px] leading-relaxed text-[#1E293B] placeholder:text-slate-400 p-4 focus:outline-none focus:border-[#1E40AF] focus:ring-4 focus:ring-blue-100 resize-y break-all"></textarea>
+        <p id="tokenError" class="hidden mt-2 text-sm font-semibold text-[#991B1B] bg-red-50 border border-red-200 rounded-lg px-3 py-2" role="alert"></p>
+        <p id="tokenOk" class="hidden mt-2 text-sm font-semibold text-[#166534] bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">Token decoded successfully. Nothing was sent anywhere — decoding happened in your browser.</p>
+      </div>
+      <div class="px-5 sm:px-6 py-4 flex flex-wrap gap-2.5">
+        <button id="decodeBtn" type="button" class="btn-primary rounded-xl font-bold text-sm px-5 py-2.5 shadow-md shadow-blue-200 transition">Decode token</button>
+        <button id="sampleBtn" type="button" class="btn-ghost rounded-xl font-semibold text-sm px-4 py-2.5 transition">Use sample token</button>
+        <button id="pasteBtn" type="button" class="btn-ghost rounded-xl font-semibold text-sm px-4 py-2.5 transition">Paste from clipboard</button>
+        <button id="copyTokenBtn" type="button" class="btn-ghost rounded-xl font-semibold text-sm px-4 py-2.5 transition">Copy token</button>
+        <button id="shareBtn" type="button" class="btn-ghost rounded-xl font-semibold text-sm px-4 py-2.5 transition">Copy share link</button>
+        <button id="clearBtn" type="button" class="rounded-xl font-semibold text-sm px-4 py-2.5 bg-white border border-slate-300 text-[#475569] hover:bg-slate-50 transition">Clear</button>
+      </div>
+      <!-- token anatomy strip -->
+      <div class="px-5 sm:px-6 pb-5">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-blue-50 border border-blue-100 py-2.5 px-1"><span class="block text-[11px] font-bold uppercase tracking-wider text-[#1E40AF]">Part 1 · Header</span><span class="block mono text-[11px] text-[#475569] mt-0.5 truncate" id="part1Preview">—</span></div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-100 py-2.5 px-1"><span class="block text-[11px] font-bold uppercase tracking-wider text-[#166534]">Part 2 · Payload</span><span class="block mono text-[11px] text-[#475569] mt-0.5 truncate" id="part2Preview">—</span></div>
+          <div class="rounded-xl bg-amber-50 border border-amber-100 py-2.5 px-1"><span class="block text-[11px] font-bold uppercase tracking-wider text-[#92400E]">Part 3 · Signature</span><span class="block mono text-[11px] text-[#475569] mt-0.5 truncate" id="part3Preview">—</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="mt-5 bg-white/70 rounded-2xl border-2 border-dashed border-blue-200 px-6 py-10 text-center">
+      <p class="text-4xl" aria-hidden="true">🔍</p>
+      <p class="mt-3 text-base font-semibold text-[#1E293B]">Your decoded token will appear here</p>
+      <p class="mt-1 text-sm text-[#475569] max-w-md mx-auto">Paste a token above — or try the sample token — to see its header, payload, expiry verdict and signature details. Decoding is instant and private.</p>
+    </div>
+
+    <!-- Results: three panels -->
+    <div id="resultsWrap" class="hidden mt-5 grid gap-5 lg:grid-cols-3">
+      <!-- Header JSON -->
+      <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-5 pt-4">
+          <h3 class="font-bold text-[#1E293B] flex items-center gap-2"><span class="w-6 h-6 rounded-md bg-blue-100 text-[#1E40AF] flex items-center justify-center text-xs font-extrabold mono">H</span>Header</h3>
+          <button type="button" class="copyJsonBtn text-xs font-semibold text-[#1E40AF] hover:underline" data-target="header">Copy JSON</button>
+        </div>
+        <div class="flex gap-4 px-5 pt-1 border-b border-blue-50">
+          <button type="button" class="panel-tab active" data-panel="header" data-view="pretty">Pretty</button>
+          <button type="button" class="panel-tab" data-panel="header" data-view="raw">Raw decoded</button>
+        </div>
+        <pre id="headerPretty" class="mono text-[12.5px] leading-relaxed p-5 overflow-x-auto whitespace-pre-wrap break-words flex-1"></pre>
+        <pre id="headerRaw" class="mono hidden text-[12.5px] leading-relaxed p-5 overflow-x-auto whitespace-pre-wrap break-words flex-1 text-[#475569]"></pre>
+        <p class="px-5 pb-4 text-xs leading-relaxed text-[#475569]">The header says <em>how</em> the token was signed: <code class="mono bg-blue-50 px-1 rounded">alg</code> is the algorithm, <code class="mono bg-blue-50 px-1 rounded">typ</code> is usually <code class="mono bg-blue-50 px-1 rounded">JWT</code>.</p>
+      </div>
+      <!-- Payload JSON -->
+      <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 overflow-hidden flex flex-col">
+        <div class="flex items-center justify-between px-5 pt-4">
+          <h3 class="font-bold text-[#1E293B] flex items-center gap-2"><span class="w-6 h-6 rounded-md bg-emerald-100 text-[#166534] flex items-center justify-center text-xs font-extrabold mono">P</span>Payload · Claims</h3>
+          <button type="button" class="copyJsonBtn text-xs font-semibold text-[#1E40AF] hover:underline" data-target="payload">Copy JSON</button>
+        </div>
+        <div class="flex gap-4 px-5 pt-1 border-b border-blue-50">
+          <button type="button" class="panel-tab active" data-panel="payload" data-view="pretty">Pretty</button>
+          <button type="button" class="panel-tab" data-panel="payload" data-view="raw">Raw decoded</button>
+        </div>
+        <pre id="payloadPretty" class="mono text-[12.5px] leading-relaxed p-5 overflow-x-auto whitespace-pre-wrap break-words flex-1"></pre>
+        <pre id="payloadRaw" class="mono hidden text-[12.5px] leading-relaxed p-5 overflow-x-auto whitespace-pre-wrap break-words flex-1 text-[#475569]"></pre>
+        <p class="px-5 pb-4 text-xs leading-relaxed text-[#475569]">The payload carries the <em>claims</em> — facts about the user and session. Standard claims are explained in the panel below.</p>
+      </div>
+      <!-- Verdict / expiry -->
+      <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 overflow-hidden flex flex-col">
+        <div class="px-5 pt-4">
+          <h3 class="font-bold text-[#1E293B] flex items-center gap-2"><span class="w-6 h-6 rounded-md bg-amber-100 text-[#92400E] flex items-center justify-center text-xs font-extrabold">✓</span>Expiry verdict</h3>
+        </div>
+        <div class="px-5 pt-4 pb-2 flex items-center gap-4">
+          <span id="verdictRing" class="verdict-ring bg-slate-100 text-2xl" aria-hidden="true">–</span>
+          <div class="min-w-0">
+            <p id="verdictTitle" class="font-extrabold text-lg leading-tight text-[#1E293B]">No token yet</p>
+            <p id="verdictSub" class="text-sm text-[#475569] mt-0.5">Paste a token to check its lifetime.</p>
+          </div>
+        </div>
+        <div class="px-5 pb-5 pt-2">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-[#475569]">Live countdown</p>
+          <p id="countdown" class="mono text-2xl font-bold text-[#1E40AF] mt-1">—</p>
+          <dl class="mt-4 space-y-2 text-sm">
+            <div class="flex justify-between gap-3 border-b border-blue-50 pb-2"><dt class="font-semibold text-[#475569]">Issued at (iat)</dt><dd id="claimIat" class="mono text-[#1E293B] text-right">—</dd></div>
+            <div class="flex justify-between gap-3 border-b border-blue-50 pb-2"><dt class="font-semibold text-[#475569]">Expires (exp)</dt><dd id="claimExp" class="mono text-[#1E293B] text-right">—</dd></div>
+            <div class="flex justify-between gap-3 border-b border-blue-50 pb-2"><dt class="font-semibold text-[#475569]">Not before (nbf)</dt><dd id="claimNbf" class="mono text-[#1E293B] text-right">—</dd></div>
+            <div class="flex justify-between gap-3"><dt class="font-semibold text-[#475569]">Age of token</dt><dd id="claimAge" class="mono text-[#1E293B] text-right">—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature + claims row -->
+    <div id="detailWrap" class="hidden mt-5 grid gap-5 lg:grid-cols-2">
+      <!-- Signature explainer + verify -->
+      <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 p-5 sm:p-6">
+        <h3 class="font-bold text-[#1E293B] flex items-center gap-2"><span class="w-7 h-7 rounded-lg bg-amber-100 text-[#92400E] flex items-center justify-center text-sm font-extrabold">✦</span>Signature — decode is not verify</h3>
+        <p class="mt-3 text-sm leading-relaxed text-[#475569]">The third part is the signature: <code class="mono bg-blue-50 px-1 rounded text-[#1E293B]">HMAC-SHA( header . payload, secret )</code> for HMAC tokens. Decoding only reads the token — it proves nothing. <strong class="text-[#1E293B]">Only a signature check proves the token was not tampered with.</strong> This tool can never verify a signature without the secret, and it never sends your token anywhere to try.</p>
+        <dl class="mt-4 space-y-2 text-sm">
+          <div class="flex justify-between gap-3 border-b border-blue-50 pb-2"><dt class="font-semibold text-[#475569]">Algorithm (alg)</dt><dd id="sigAlg" class="mono font-bold text-[#1E293B]">—</dd></div>
+          <div class="flex justify-between gap-3 border-b border-blue-50 pb-2"><dt class="font-semibold text-[#475569]">Signature (truncated)</dt><dd id="sigShort" class="mono text-[#1E293B] break-all text-right">—</dd></div>
+          <div class="flex justify-between gap-3"><dt class="font-semibold text-[#475569]">Status</dt><dd id="sigStatus" class="font-bold text-[#475569]">Not checked yet</dd></div>
+        </dl>
+        <div class="mt-4">
+          <label for="secretInput" class="block text-sm font-semibold text-[#1E293B]">Verify with secret <span class="font-normal text-[#475569]">(HMAC only — HS256 / HS384 / HS512)</span></label>
+          <div class="mt-1.5 flex flex-col sm:flex-row gap-2">
+            <input id="secretInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the signing secret here" class="mono flex-1 rounded-xl border-2 border-blue-200 bg-[#EFF6FF] text-[13px] text-[#1E293B] placeholder:text-slate-400 px-3.5 py-2.5 focus:outline-none focus:border-[#1E40AF] focus:ring-4 focus:ring-blue-100">
+            <button id="verifyBtn" type="button" class="btn-primary rounded-xl font-bold text-sm px-5 py-2.5 shadow-md shadow-blue-200 transition whitespace-nowrap">Verify signature</button>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-[#475569]">The secret is used only inside your browser via the WebCrypto API and is never stored or transmitted. For RS256/ES256 tokens, verification needs the public key — paste support for that is coming, and decoding still works today.</p>
+          <p id="verifyResult" class="hidden mt-3 text-sm font-bold rounded-lg px-3 py-2.5" role="status"></p>
+        </div>
+      </div>
+      <!-- Standard claims -->
+      <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 p-5 sm:p-6">
+        <h3 class="font-bold text-[#1E293B] flex items-center gap-2"><span class="w-7 h-7 rounded-lg bg-emerald-100 text-[#166534] flex items-center justify-center text-sm font-extrabold">≡</span>Standard claims, in plain English</h3>
+        <p class="mt-3 text-sm leading-relaxed text-[#475569]">Registered claims are the standardised fields a JWT can carry. The ones present in your token are highlighted below.</p>
+        <ul id="claimsList" class="mt-4 space-y-2.5 text-sm"></ul>
+        <div class="mt-5 rounded-xl bg-blue-50 border border-blue-100 p-4">
+          <p class="text-sm font-bold text-[#1E40AF]">Remember: the payload is readable by anyone.</p>
+          <p class="text-sm leading-relaxed text-[#475569] mt-1">Base64url is encoding, not encryption. Never put passwords, secrets, card details or anything sensitive in a JWT payload — put it behind the signature's protection on the server instead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- ============ SEO ARTICLE ============ -->
+  <article id="seo-article" class="mx-auto max-w-6xl px-4 sm:px-6 pb-10">
+    <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 px-5 sm:px-8 py-8">
+      <h2 class="text-2xl font-extrabold tracking-tight text-[#1E293B]">JWT Decoder Online: Decode, Inspect and Understand Any JSON Web Token</h2>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">A JSON Web Token — JWT for short — is one of the most common sights in modern web development. If you have ever logged in to a web app and stayed logged in while you clicked around, there is a good chance a JWT was quietly doing that work in the background. It travels in an HTTP header, it looks like three short blocks of gibberish separated by dots, and it carries everything a server needs to recognise you without looking you up in a database on every single request. A JWT decoder online is the fastest way to look inside one of these tokens, check what it actually contains, and find out whether it is still valid. JwtLens does exactly that, in your browser, without the token ever leaving your device.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">This guide explains what a JWT is, how its three parts fit together, what each standard claim means, how expiry works, why decoding a token is not the same as verifying it, and the security habits that keep tokens safe. Whether you are debugging a login that keeps failing, checking why an API returns a 401 error, or simply learning how authentication works, you will leave knowing how to read any token with confidence.</p>
+
+      <h3 class="mt-8 text-xl font-bold text-[#1E293B]">What is a JWT?</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#334155]">A JWT is a compact, URL-safe way of representing a set of claims between two parties. That is the formal definition from the standard that created it, RFC 7519, and it is worth unpacking slowly. "Compact" means the token is small enough to travel in an HTTP header or a URL without fuss. "URL-safe" means it contains only characters that survive in web addresses. And "claims" are simply statements — pieces of information such as "this token belongs to user 1234567890", "it was issued by my login service" or "it expires at 3 o&rsquo;clock". A token is, in effect, a small signed note that a server hands to a client after login, and that the client shows back on every request as proof of who it is.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">The reason JWTs became so popular is that they are self-contained. In the older session-cookie model, the server kept a table of sessions and looked up your session id on every request. With a JWT, the information travels with the token itself: the server signs the token once, and afterwards any service that knows the signing key can trust the contents just by checking the signature — no database lookup, no shared session store. That makes JWTs a natural fit for microservices, single-page applications and mobile apps, where many independent services need to agree on who a user is without constantly asking a central authority.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">There is a catch that every developer must understand from day one: a JWT is signed, not encrypted. The signature proves the contents have not been changed, but it does not hide them. Anyone who holds a token can decode its header and payload with a free JWT decoder online and read every claim inside. That is why the golden rule of JWTs is simple — never put secrets, passwords, payment details or anything sensitive in a token&rsquo;s payload. If information must stay private, it belongs in a database on the server, referenced by the token, not inside the token itself.</p>
+
+      <h3 class="mt-8 text-xl font-bold text-[#1E293B]">The anatomy of a JWT: header, payload, signature</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#334155]">Every JWT has exactly three parts, separated by dots: <code class="mono bg-blue-50 px-1 rounded text-[13px]">header.payload.signature</code>. Each part is base64url-encoded JSON (except the signature, which is raw bytes encoded the same way). Paste any token into the decoder above and you will see the anatomy laid out for you: the header panel, the payload panel, and the signature panel each explain their own part.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">The header, the first part, describes the token itself. It almost always contains two fields: <code class="mono bg-blue-50 px-1 rounded text-[13px]">alg</code>, the signing algorithm, and <code class="mono bg-blue-50 px-1 rounded text-[13px]">typ</code>, the token type, which is normally the string "JWT". The most common algorithm you will meet is HS256, which stands for HMAC with SHA-256 — a symmetric algorithm where the same secret both signs and verifies. You will also meet RS256, which uses an RSA private key to sign and a public key to verify, and ES256, which uses elliptic-curve keys. If the header says <code class="mono bg-blue-50 px-1 rounded text-[13px]">alg: none</code>, the token is unsigned, and no server should ever trust it — a "none" algorithm token is a classic security hole, and a good decoder will flag it loudly.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">The payload, the second part, is the heart of the token. It contains the claims: the facts the token asserts. Some claims are standardised and have reserved names, which the next section explains one by one. Others are custom — any application can add its own, such as a user&rsquo;s role ("admin"), a plan name ("pro") or a tenant id. Because the payload is only encoded, not encrypted, everything in it is readable, so custom claims should be treated as public information even when they feel private.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">The signature, the third part, is what makes the whole thing trustworthy. It is created by taking the encoded header and the encoded payload, joining them with a dot, and running them through the signing algorithm with the server&rsquo;s secret key (or private key). If even one character of the header or payload changes afterwards, the signature will no longer match, and any honest verifier will reject the token. That is the entire security model of JWT in one sentence: the signature binds the contents to the issuer.</p>
+
+      <h3 class="mt-8 text-xl font-bold text-[#1E293B]">Standard claims, explained in plain English</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#334155]">The JWT standard reserves seven claim names, and you will meet them in almost every real token. The issuer claim, <code class="mono bg-blue-50 px-1 rounded text-[13px]">iss</code>, names whoever created and signed the token — usually a URL like https://accounts.example.com. A server that receives a token checks that the issuer is one it trusts. The subject claim, <code class="mono bg-blue-50 px-1 rounded text-[13px]">sub</code>, says who the token is about, typically a user id. The audience claim, <code class="mono bg-blue-50 px-1 rounded text-[13px]">aud</code>, names the intended recipients of the token, so a token minted for one API cannot be replayed against a different one. The expiration claim, <code class="mono bg-blue-50 px-1 rounded text-[13px]">exp</code>, is a Unix timestamp in seconds after which the token must no longer be accepted. The not-before claim, <code class="mono bg-blue-50 px-1 rounded text-[13px]">nbf</code>, is the mirror image: a timestamp before which the token must not be accepted. The issued-at claim, <code class="mono bg-blue-50 px-1 rounded text-[13px]">iat</code>, records when the token was created, which is useful for measuring a token&rsquo;s age and for rejecting tokens issued before a password change. Finally, the JWT ID claim, <code class="mono bg-blue-50 px-1 rounded text-[13px]">jti</code>, is a unique identifier for the token itself, which lets a system track or revoke individual tokens.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">A note on timestamps: every time claim in a JWT is a Unix timestamp — the number of seconds since 1 January 1970 — not a human-readable date. That is why raw tokens look so cryptic, and why a decoder that converts those numbers into dates and countdowns is so useful. JwtLens does this conversion automatically, showing you the exact date and time each claim refers to, plus a live countdown to expiry.</p>
+
+      <h3 class="mt-8 text-xl font-bold text-[#1E293B]">Expiry, countdowns and the "expired token" error</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#334155]">The single most common JWT debugging problem is expiry. Access tokens are deliberately short-lived — fifteen minutes is a typical lifetime, an hour is common, and a day is already generous. When a user reports that an app suddenly logged them out, or an API starts answering 401 Unauthorized after working fine all morning, an expired <code class="mono bg-blue-50 px-1 rounded text-[13px]">exp</code> claim is the first suspect. Paste the token into a JWT decoder online and the verdict is immediate: valid with a countdown, expired with the exact age of expiry, or not yet valid if the <code class="mono bg-blue-50 px-1 rounded text-[13px]">nbf</code> time is still in the future.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">There is a subtlety worth knowing: servers usually allow a small clock-skew leeway, often around a minute, when checking expiry, because the clocks on different machines are never perfectly synchronised. A token that expired three seconds ago may still be accepted, while one that expired an hour ago certainly will not be. Good token design pairs a short-lived access token with a separate refresh token: the access token does the everyday work and dies quickly, limiting the damage if it leaks, while the refresh token — stored far more carefully — is used to mint a fresh access token. If you are designing an authentication system, that pairing is the single most valuable pattern to copy.</p>
+
+      <h3 class="mt-8 text-xl font-bold text-[#1E293B]">Decoding is not verifying — and the difference matters</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#334155]">A JWT debugger online that only decodes can mislead beginners in one specific way: it makes a forged token look perfectly normal. Because the header and payload are only encoded, anyone can take a real token, decode it, change the payload — for example, changing a role claim from "user" to "admin" — re-encode it, and paste it back into a decoder that will happily display the tampered claims. What stops this attack is the signature: the attacker does not know the server&rsquo;s secret, so the recomputed signature will not match, and the server will reject the token. That is why JwtLens has a separate signature panel and a verify-with-secret check, and why it refuses to show a green "verified" badge unless the signature actually matches.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">For HMAC tokens, verification is straightforward: take the secret, recompute the signature over the header and payload, and compare it with the third part of the token. JwtLens does this with the WebCrypto API inside your browser, so the secret never leaves your machine either. For RS256 and ES256 tokens, verification needs the issuer&rsquo;s public key rather than a shared secret; decoding still works for those tokens, but full verification belongs in the server or in a tool that can fetch the issuer&rsquo;s public keys. The important mental model is this: decoding answers "what does this token say?", and only verification answers "can I trust what it says?"</p>
+
+      <h3 class="mt-8 text-xl font-bold text-[#1E293B]">Common uses of JWTs</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#334155]">Authentication is the headline use: after you log in, the server issues a token and your browser or app attaches it to every request as a Bearer token in the Authorization header. But JWTs appear in several other places too. Single sign-on systems use them as identity tokens, carrying the user&rsquo;s name, email and profile details from the login provider to the application. APIs use them to pass authorisation scopes — which parts of the API this caller may use — without a lookup on each call. Password-reset and email-verification links often embed a short-lived JWT in the URL, which is exactly why those links expire: the token inside them has a short <code class="mono bg-blue-50 px-1 rounded text-[13px]">exp</code>. And information exchange in general — any situation where one party needs to assert facts to another in a tamper-evident way — is a natural home for a signed token.</p>
+
+      <h3 class="mt-8 text-xl font-bold text-[#1E293B]">JWT security best practices</h3>
+      <p class="mt-3 text-[15px] leading-relaxed text-[#334155]">A JWT system is only as safe as the habits around it. Keep access tokens short-lived and use refresh tokens for long sessions. Always verify the signature, the issuer and the audience on the server — never trust a token because it decoded cleanly. Reject tokens with <code class="mono bg-blue-50 px-1 rounded text-[13px]">alg: none</code> and never let a client choose the algorithm. Store tokens carefully: in a web app, an HttpOnly cookie protects a token from JavaScript-based theft, while localStorage is convenient but exposed to cross-site scripting. Rotate signing secrets, and keep them in a secrets manager rather than in source code. And treat every token like a password: it grants access to whoever holds it, so it must never be pasted into a public chat, a bug report, a screenshot or an untrusted website. A client-side decoder like JwtLens is safe precisely because the token never leaves the browser — but that safety depends on the tool itself being honest about it, so always check that a decoder works offline and sends nothing to a server.</p>
+      <p class="mt-4 text-[15px] leading-relaxed text-[#334155]">If you follow those rules, JWTs are a superb tool: simple, scalable and battle-tested across millions of applications. And when something goes wrong — a mysterious 401, a token that "should" be valid, a claim that looks different from what you expected — the fastest diagnosis is almost always the same: paste the token into a JWT decoder online, read the verdict, check the expiry countdown, and verify the signature. JwtLens gives you all four answers on one page, in seconds, for free, without an account.</p>
+    </div>
+  </article>
+
+  <!-- ============ FAQs ============ -->
+  <section class="mx-auto max-w-6xl px-4 sm:px-6 pb-12" aria-label="Frequently asked questions">
+    <div class="bg-white rounded-2xl border border-blue-100 shadow-lg shadow-blue-100/60 px-5 sm:px-8 py-8">
+      <h2 class="text-2xl font-extrabold tracking-tight text-[#1E293B]">Frequently Asked Questions</h2>
+      <div class="mt-6 space-y-6">
+        <div><h3 class="font-bold text-[#1E293B]">Is it safe to paste my JWT into this decoder?</h3><p class="mt-1 text-[15px] leading-relaxed text-[#334155]">Yes. JwtLens runs entirely in your browser. The token is decoded with JavaScript on your own device and is never uploaded, stored or sent to any server — you can even disconnect from the internet after the page loads and decoding still works. Treat tokens like passwords anyway: never paste a production token into a tool you do not trust, and prefer decoding locally.</p></div>
+        <div><h3 class="font-bold text-[#1E293B]">Can this tool verify my token&rsquo;s signature?</h3><p class="mt-1 text-[15px] leading-relaxed text-[#334155]">Yes, for HMAC-signed tokens (HS256, HS384, HS512). Paste the secret into the signature panel and JwtLens recomputes the signature in your browser with the WebCrypto API and tells you whether it matches. Without the secret a signature cannot be verified — only decoded — which is why this tool always shows a clear note instead of a false green tick.</p></div>
+        <div><h3 class="font-bold text-[#1E293B]">Why does my token say expired?</h3><p class="mt-1 text-[15px] leading-relaxed text-[#334155]">The payload contains an exp (expiration time) claim, a Unix timestamp in seconds. When the current time passes that timestamp the token is expired and servers should reject it. JwtLens shows exactly how long ago it expired and a live countdown while a token is still valid, so you can see the remaining lifetime at a glance.</p></div>
+        <div><h3 class="font-bold text-[#1E293B]">What is the difference between the header and the payload of a JWT?</h3><p class="mt-1 text-[15px] leading-relaxed text-[#334155]">The header is the first part of the token and describes the token itself — usually the signing algorithm (alg) and the token type (typ, normally JWT). The payload is the second part and carries the claims: facts about the user or session such as sub (subject), iss (issuer), exp (expiry) and any custom data. The third part is the signature, which proves the first two parts were not changed.</p></div>
+        <div><h3 class="font-bold text-[#1E293B]">Can I decode a JWT without the secret key?</h3><p class="mt-1 text-[15px] leading-relaxed text-[#334155]">Yes. A JWT&rsquo;s header and payload are only base64url-encoded, not encrypted, so anyone holding the token can read them without any key. The secret is only needed to verify the signature. That is why sensitive data should never be placed in a JWT payload.</p></div>
+        <div><h3 class="font-bold text-[#1E293B]">What is base64url and why does JWT use it?</h3><p class="mt-1 text-[15px] leading-relaxed text-[#334155]">Base64url is a URL-safe variant of base64 encoding that replaces + with -, / with _, and drops the = padding, so the encoded data can travel safely inside URLs and HTTP headers. JWT uses it because a token is often passed in an Authorization header or a URL query string, where plain base64 characters would need escaping.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<section data-seo-expand="1" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem;line-height:1.7"><h2>JWT Decoder: Read the Token Behind the Login</h2>
+<p>JwtLens decodes a JSON Web Token in your browser and lays out its three parts: the header describing the signing algorithm, the payload carrying the claims, and the signature that binds them together. Paste a token and you can inspect standard claims such as issuer, subject, audience and token ID alongside any custom claims like role or plan. Time claims are converted from Unix timestamps into readable dates, with a live countdown to expiry, so a mysterious logout or a sudden 401 error usually explains itself in seconds.</p>
+<h3>Decoding is not verifying</h3>
+<p>A JWT is signed, not encrypted. Anyone holding one can read its header and payload, which is why secrets, passwords and payment details never belong inside it. Decoding tells you what a token says; only signature verification tells you whether to trust it. For HMAC tokens signed with HS256, HS384 or HS512, JwtLens can recompute the signature from a secret you paste, using the Web Crypto API locally, and it refuses to show a verified badge unless the signature truly matches. Tokens using RSA or elliptic-curve keys still decode here, while their verification belongs with the issuer's public key.</p>
+<h3>What to check when auth breaks</h3>
+<ul>
+<li>Has the expiry claim passed, or is the not-before time still in the future?</li>
+<li>Do the issuer and audience match the API you are calling?</li>
+<li>Does the header claim an unexpected algorithm, especially none, which no server should trust?</li>
+<li>Are the role, scope or tenant claims the ones your code actually checks?</li>
+</ul>
+<h3>Handle tokens like passwords</h3>
+<p>Everything runs client-side, so your token and secret never leave the device, and decoding still works offline once the page has loaded. Even so, never paste a production token into chats, bug reports or screenshots, and prefer short-lived access tokens paired with carefully stored refresh tokens. On the server, always verify the signature, issuer and audience rather than trusting a token because it decoded cleanly.</p>
+<p>Paste it, read the verdict, check the countdown, and verify before you trust.</p>
+<h3>Reading a token during an incident</h3><p>When users report being logged out, decode one affected token before changing any code. The issued-at and expiry claims show whether the lifetime is simply too short, the audience reveals whether the token was minted for a different service, and the subject confirms whose session you are actually looking at.</p></section>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/tokenpeek/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TokenPeek</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/base64decode/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Base64 Decode</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/hashforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HashForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsonpath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSONPath</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/headerparse/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HeaderParse</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cookielens/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CookieLens</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/epochly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Epochly</a></li></ul></section>
+<footer class="border-t border-blue-100 bg-white">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-start gap-6 justify-between">
+      <div class="max-w-md">
+        <p class="flex items-center gap-2 font-extrabold text-lg text-[#1E293B]"><span class="w-8 h-8 rounded-lg bg-[#1E40AF] text-white flex items-center justify-center" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12 21 2"/><path d="M16 7l3 3"/></svg></span>JwtLens</p>
+        <p class="mt-2 text-sm leading-relaxed text-[#475569]">JwtLens is a free online JWT decoder and inspector. Decode any JSON Web Token, check its expiry, read its claims and verify its HMAC signature — all in your browser, with nothing ever uploaded.</p>
+      </div>
+      <nav class="flex gap-8 text-sm" aria-label="Footer">
+        <div><p class="font-bold text-[#1E293B] mb-2">Navigate</p><ul class="space-y-1.5"><li><a class="text-[#1E40AF] hover:underline" href="https://fixoraa.tech">Home</a></li><li><a class="text-[#1E40AF] hover:underline" href="https://fixoraa.tech">More Tools</a></li></ul></div>
+        <div><p class="font-bold text-[#1E293B] mb-2">JwtLens</p><ul class="space-y-1.5"><li><a class="text-[#1E40AF] hover:underline" href="https://dev.fixoraa.tech/jwtdecoder/">JWT Decoder</a></li><li><a class="text-[#1E40AF] hover:underline" href="#seo-article">About JWTs</a></li></ul></div>
+      </nav>
+    </div>
+    <p class="mt-8 pt-5 border-t border-blue-50 text-center text-sm text-[#475569]">Made by <a class="font-semibold text-[#1E40AF] hover:underline" href="https://fixoraa.tech">Fixoraa</a> · Free forever, no signup, no watermark.</p>
+  </div>
+</footer>
+
+<script>
+/*==PURE-START==*/
+function b64urlDecode(str, partName) {
+  if (typeof str !== 'string' || str.length === 0) throw new Error('The ' + partName + ' part is empty.');
+  if (!/^[A-Za-z0-9_-]+$/.test(str)) throw new Error('The ' + partName + ' part contains characters that are not valid base64url.');
+  var b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  var bin;
+  try { bin = atob(b64); } catch (e) { throw new Error('The ' + partName + ' part is not valid base64url.'); }
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  var text;
+  try { text = new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch (e) { throw new Error('The ' + partName + ' part is not valid UTF-8 text.'); }
+  return text;
+}
+function b64urlEncode(bytes) {
+  var bin = '';
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+function parseJwt(token) {
+  if (typeof token !== 'string') throw new Error('Token must be text.');
+  var t = token.trim();
+  if (!t) throw new Error('Paste a token first.');
+  var parts = t.split('.');
+  if (parts.length !== 3) throw new Error('A JWT has exactly 3 parts separated by dots — this one has ' + parts.length + '.');
+  if (!parts[0] || !parts[1] || !parts[2]) throw new Error('A JWT has exactly 3 non-empty parts — one of them is empty.');
+  var headerText = b64urlDecode(parts[0], 'header');
+  var payloadText = b64urlDecode(parts[1], 'payload');
+  var header, payload;
+  try { header = JSON.parse(headerText); } catch (e) { throw new Error('The header is not valid JSON.'); }
+  try { payload = JSON.parse(payloadText); } catch (e) { throw new Error('The payload is not valid JSON.'); }
+  if (header === null || typeof header !== 'object' || Array.isArray(header)) throw new Error('The header must be a JSON object.');
+  if (payload === null || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('The payload must be a JSON object.');
+  return { header: header, payload: payload, signature: parts[2], headerText: headerText, payloadText: payloadText, headerPart: parts[0], payloadPart: parts[1] };
+}
+function humanDuration(totalSeconds) {
+  var s = Math.max(0, Math.floor(totalSeconds));
+  var d = Math.floor(s / 86400); s -= d * 86400;
+  var h = Math.floor(s / 3600); s -= h * 3600;
+  var m = Math.floor(s / 60); s -= m * 60;
+  var out = [];
+  if (d) out.push(d + 'd');
+  if (h || d) out.push(h + 'h');
+  if (m || h || d) out.push(m + 'm');
+  out.push(s + 's');
+  return out.join(' ');
+}
+function expiryVerdict(payload, nowSec) {
+  var now = (typeof nowSec === 'number') ? nowSec : Math.floor(Date.now() / 1000);
+  var exp = (typeof payload.exp === 'number') ? payload.exp : null;
+  var nbf = (typeof payload.nbf === 'number') ? payload.nbf : null;
+  var iat = (typeof payload.iat === 'number') ? payload.iat : null;
+  if (nbf !== null && now < nbf) return { status: 'not-yet-valid', title: 'Not yet valid', sub: 'This token becomes valid in ' + humanDuration(nbf - now) + '.', countdown: 'Valid in ' + humanDuration(nbf - now), exp: exp, nbf: nbf, iat: iat };
+  if (exp !== null && now > exp) return { status: 'expired', title: 'Expired', sub: 'This token expired ' + humanDuration(now - exp) + ' ago and servers should reject it.', countdown: 'Expired ' + humanDuration(now - exp) + ' ago', exp: exp, nbf: nbf, iat: iat };
+  if (exp !== null) return { status: 'valid', title: 'Valid token', sub: 'This token is in date and expires in ' + humanDuration(exp - now) + '.', countdown: humanDuration(exp - now) + ' left', exp: exp, nbf: nbf, iat: iat };
+  return { status: 'no-expiry', title: 'No expiry claim', sub: 'This token has no exp claim, so it never expires on its own. Check the issuer policy before trusting it.', countdown: 'No expiry set', exp: exp, nbf: nbf, iat: iat };
+}
+var HMAC_HASH = { HS256: 'SHA-256', HS384: 'SHA-384', HS512: 'SHA-512' };
+async function verifyHmac(token, secret) {
+  var parsed = parseJwt(token);
+  var alg = parsed.header.alg;
+  if (!alg || alg === 'none') return { ok: false, reason: 'This token is unsigned (alg: none) — there is no signature to verify.' };
+  var hash = HMAC_HASH[alg];
+  if (!hash) return { ok: false, reason: 'Verification for ' + alg + ' needs a public key, not a shared secret, so it cannot be checked here.' };
+  if (!secret) return { ok: false, reason: 'Paste the signing secret to verify this ' + alg + ' signature.' };
+  var key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: hash }, false, ['sign']);
+  var data = new TextEncoder().encode(parsed.headerPart + '.' + parsed.payloadPart);
+  var sig = await crypto.subtle.sign('HMAC', key, data);
+  var computed = b64urlEncode(new Uint8Array(sig));
+  if (computed === parsed.signature) return { ok: true, reason: 'Signature matches. This token was signed with this secret and has not been tampered with.' };
+  return { ok: false, reason: 'Signature does not match this secret. The token was signed with a different secret or has been changed.' };
+}
+/*==PURE-END==*/
+
+/* ---------- DOM wiring ---------- */
+var CLAIM_INFO = [
+  ['iss', 'Issuer', 'Who created and signed this token.'],
+  ['sub', 'Subject', 'Who the token is about — usually a user id.'],
+  ['aud', 'Audience', 'Who the token is meant for. A token for one API should not work on another.'],
+  ['exp', 'Expiration time', 'Unix time after which the token must no longer be accepted.'],
+  ['nbf', 'Not before', 'Unix time before which the token must not be accepted.'],
+  ['iat', 'Issued at', 'Unix time when the token was created.'],
+  ['jti', 'JWT ID', 'A unique id for this token, used to track or revoke it.']
+];
+var SAMPLE_TOKEN = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
+var $ = function (id) { return document.getElementById(id); };
+var currentParsed = null, currentToken = '', countdownTimer = null;
+
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function highlightJson(obj) {
+  var json = JSON.stringify(obj, null, 2);
+  return esc(json).replace(/(&quot;|")([^"&]*?)(&quot;|")(\s*:)?/g, function (m, q1, key, q2, colon) {
+    return colon ? '<span class="tok-key">"' + key + '"</span>:' : '<span class="tok-str">"' + key + '"</span>';
+  }).replace(/\b(true|false)\b/g, '<span class="tok-bool">$1</span>').replace(/\bnull\b/g, '<span class="tok-null">null</span>').replace(/(:\s)(-?\d+\.?\d*)/g, '$1<span class="tok-num">$2</span>');
+}
+function fmtTime(ts) {
+  if (typeof ts !== 'number') return '—';
+  var d = new Date(ts * 1000);
+  return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'medium' }) + '  ·  ' + ts;
+}
+function renderClaims(payload) {
+  var html = '';
+  CLAIM_INFO.forEach(function (c) {
+    var present = Object.prototype.hasOwnProperty.call(payload, c[0]);
+    var val = present ? payload[c[0]] : null;
+    var valText = '';
+    if (present) {
+      if (c[0] === 'exp' || c[0] === 'nbf' || c[0] === 'iat') valText = ' = ' + fmtTime(val);
+      else if (typeof val === 'string') valText = ' = "' + esc(val.length > 40 ? val.slice(0, 40) + '…' : val) + '"';
+      else valText = ' = ' + esc(JSON.stringify(val));
+    }
+    html += '<li class="flex items-start gap-2.5 rounded-xl border px-3.5 py-2.5 ' + (present ? 'border-emerald-200 bg-emerald-50/60' : 'border-blue-100 bg-white') + '">' +
+      '<span class="claim-chip ' + (present ? 'bg-emerald-100 text-[#166534]' : 'bg-slate-100 text-[#475569]') + '">' + (present ? '✓ present' : 'absent') + '</span>' +
+      '<span><code class="mono font-bold text-[#1E293B]">' + c[0] + '</code> — <strong class="text-[#1E293B]">' + c[1] + '.</strong> <span class="text-[#475569]">' + c[2] + '</span>' +
+      (present ? '<span class="mono text-[12px] text-[#1E40AF] break-all">' + valText + '</span>' : '') + '</span></li>';
+  });
+  $('claimsList').innerHTML = html;
+}
+function showError(msg) {
+  var e = $('tokenError'); e.textContent = '⚠ ' + msg; e.classList.remove('hidden');
+  $('tokenOk').classList.add('hidden');
+  $('resultsWrap').classList.add('hidden'); $('detailWrap').classList.add('hidden'); $('emptyState').classList.remove('hidden');
+  currentParsed = null;
+  if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+}
+function updateCountdown() {
+  if (!currentParsed) return;
+  var v = expiryVerdict(currentParsed.payload);
+  $('countdown').textContent = v.countdown;
+  $('verdictTitle').textContent = v.title;
+  $('verdictSub').textContent = v.sub;
+}
+function decode(showOk) {
+  var raw = $('tokenInput').value;
+  var parts = raw.trim() ? raw.trim().split('.') : [];
+  $('partBadge').textContent = parts.length + ' / 3 parts';
+  $('part1Preview').textContent = parts[0] ? parts[0].slice(0, 18) + (parts[0].length > 18 ? '…' : '') : '—';
+  $('part2Preview').textContent = parts[1] ? parts[1].slice(0, 18) + (parts[1].length > 18 ? '…' : '') : '—';
+  $('part3Preview').textContent = parts[2] ? parts[2].slice(0, 18) + (parts[2].length > 18 ? '…' : '') : '—';
+  if (!raw.trim()) {
+    $('tokenError').classList.add('hidden'); $('tokenOk').classList.add('hidden');
+    $('resultsWrap').classList.add('hidden'); $('detailWrap').classList.add('hidden'); $('emptyState').classList.remove('hidden');
+    currentParsed = null; if (countdownTimer) { clearInterval(countdownTimer); countdownTimer = null; }
+    return;
+  }
+  var parsed;
+  try { parsed = parseJwt(raw); } catch (err) { showError(err.message); return; }
+  currentParsed = parsed; currentToken = raw.trim();
+  $('tokenError').classList.add('hidden');
+  if (showOk) { $('tokenOk').classList.remove('hidden'); }
+  $('emptyState').classList.add('hidden');
+  $('resultsWrap').classList.remove('hidden'); $('detailWrap').classList.remove('hidden');
+  $('headerPretty').innerHTML = highlightJson(parsed.header);
+  $('payloadPretty').innerHTML = highlightJson(parsed.payload);
+  $('headerRaw').textContent = parsed.headerText;
+  $('payloadRaw').textContent = parsed.payloadText;
+  var v = expiryVerdict(parsed.payload);
+  var ring = $('verdictRing');
+  if (v.status === 'valid') { ring.className = 'verdict-ring bg-emerald-100 text-[#166534]'; ring.textContent = '✓'; }
+  else if (v.status === 'expired') { ring.className = 'verdict-ring bg-red-100 text-[#991B1B]'; ring.textContent = '✕'; }
+  else if (v.status === 'not-yet-valid') { ring.className = 'verdict-ring bg-amber-100 text-[#92400E]'; ring.textContent = '◷'; }
+  else { ring.className = 'verdict-ring bg-blue-100 text-[#1E40AF]'; ring.textContent = '!'; }
+  $('verdictTitle').textContent = v.title;
+  $('verdictSub').textContent = v.sub;
+  $('countdown').textContent = v.countdown;
+  $('claimIat').textContent = fmtTime(parsed.payload.iat);
+  $('claimExp').textContent = fmtTime(parsed.payload.exp);
+  $('claimNbf').textContent = fmtTime(parsed.payload.nbf);
+  $('claimAge').textContent = (typeof parsed.payload.iat === 'number') ? humanDuration(Math.floor(Date.now() / 1000) - parsed.payload.iat) + ' old' : '—';
+  $('sigAlg').textContent = parsed.header.alg || '—';
+  $('sigShort').textContent = parsed.signature.length > 28 ? parsed.signature.slice(0, 28) + '…' : parsed.signature;
+  $('sigStatus').textContent = (parsed.header.alg === 'none') ? 'Unsigned — never trust this token' : 'Not checked yet';
+  $('sigStatus').className = (parsed.header.alg === 'none') ? 'font-bold text-[#991B1B]' : 'font-bold text-[#475569]';
+  $('verifyResult').classList.add('hidden');
+  renderClaims(parsed.payload);
+  if (countdownTimer) clearInterval(countdownTimer);
+  countdownTimer = setInterval(updateCountdown, 1000);
+}
+var debounce = null;
+$('tokenInput').addEventListener('input', function () { clearTimeout(debounce); debounce = setTimeout(function () { decode(false); }, 350); });
+$('decodeBtn').addEventListener('click', function () { decode(true); });
+$('sampleBtn').addEventListener('click', function () { $('tokenInput').value = SAMPLE_TOKEN; decode(true); $('tokenInput').focus(); });
+$('clearBtn').addEventListener('click', function () { $('tokenInput').value = ''; $('secretInput').value = ''; decode(false); });
+$('pasteBtn').addEventListener('click', async function () {
+  try { var t = await navigator.clipboard.readText(); if (t) { $('tokenInput').value = t.trim(); decode(true); } }
+  catch (e) { $('tokenInput').focus(); document.execCommand('paste'); }
+});
+$('copyTokenBtn').addEventListener('click', function () { copyText($('tokenInput').value.trim(), 'Token copied to clipboard.'); });
+$('shareBtn').addEventListener('click', function () {
+  var t = $('tokenInput').value.trim();
+  if (!t) { showError('Paste a token first, then copy a share link.'); return; }
+  var url = location.origin + location.pathname + '#token=' + encodeURIComponent(t);
+  copyText(url, 'Share link copied — it carries the token in the URL hash.');
+});
+function copyText(text, okMsg) {
+  if (!text) return;
+  var done = function () { var e = $('tokenOk'); e.textContent = '✓ ' + okMsg; e.classList.remove('hidden'); setTimeout(function () { if (currentParsed) { e.textContent = 'Token decoded successfully. Nothing was sent anywhere — decoding happened in your browser.'; } else { e.classList.add('hidden'); } }, 2500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+  else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
+}
+document.querySelectorAll('.copyJsonBtn').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (!currentParsed) return;
+    var obj = btn.getAttribute('data-target') === 'header' ? currentParsed.header : currentParsed.payload;
+    copyText(JSON.stringify(obj, null, 2), (btn.getAttribute('data-target') === 'header' ? 'Header' : 'Payload') + ' JSON copied to clipboard.');
+  });
+});
+document.querySelectorAll('.panel-tab').forEach(function (tab) {
+  tab.addEventListener('click', function () {
+    var panel = tab.getAttribute('data-panel'), view = tab.getAttribute('data-view');
+    document.querySelectorAll('.panel-tab[data-panel="' + panel + '"]').forEach(function (t) { t.classList.toggle('active', t === tab); });
+    $(panel + 'Pretty').classList.toggle('hidden', view !== 'pretty');
+    $(panel + 'Raw').classList.toggle('hidden', view !== 'raw');
+  });
+});
+$('verifyBtn').addEventListener('click', async function () {
+  if (!currentParsed) { showError('Decode a token first, then verify its signature.'); return; }
+  var r = $('verifyResult');
+  r.textContent = 'Checking signature…'; r.className = 'mt-3 text-sm font-bold rounded-lg px-3 py-2.5 bg-blue-50 text-[#1E40AF] border border-blue-200'; r.classList.remove('hidden');
+  var res = await verifyHmac(currentToken, $('secretInput').value);
+  if (res.ok) { r.textContent = '✓ Verified — ' + res.reason; r.className = 'mt-3 text-sm font-bold rounded-lg px-3 py-2.5 bg-emerald-50 text-[#166534] border border-emerald-200'; $('sigStatus').textContent = 'Verified ✓'; $('sigStatus').className = 'font-bold text-[#166534]'; }
+  else { r.textContent = '✕ Not verified — ' + res.reason; r.className = 'mt-3 text-sm font-bold rounded-lg px-3 py-2.5 bg-red-50 text-[#991B1B] border border-red-200'; $('sigStatus').textContent = 'Not verified'; $('sigStatus').className = 'font-bold text-[#991B1B]'; }
+});
+/* Load token from URL hash on arrival */
+(function () {
+  var m = location.hash.match(/token=([^&]+)/);
+  if (m) { try { $('tokenInput').value = decodeURIComponent(m[1]); decode(false); } catch (e) {} }
+})();
+</script>
+</body>
+</html>

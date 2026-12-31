@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Border Radius Generator – CSS Blob Tool | CornerCraft</title>
+<meta name="description" content="Free CSS border radius generator with 4-corner sliders, 8-value blob mode, presets and copy-paste CSS. No signup, unlimited free usage.">
+<link rel="canonical" href="https://dev.fixoraa.tech/borderradiusgenerator/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Border Radius Generator – CSS Blob Tool | CornerCraft">
+<meta property="og:description" content="Design rounded corners and organic blobs visually, then copy clean border-radius CSS with one click.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dev.fixoraa.tech/borderradiusgenerator/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<style>
+:root{--lav:#F3F0FF;--lav2:#E9E2FF;--ink:#2E1065;--ink2:#4C2A85;--violet:#6D28D9;--violet2:#7C3AED;--line:#D9CCF7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lav);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+.grotesk{font-family:"Space Grotesk",Inter,sans-serif}
+header.site{position:sticky;top:0;z-index:50;background:rgba(243,240,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.logo-tile{width:44px;height:44px;background:linear-gradient(135deg,#7C3AED,#A855F7);border-radius:6px 20px 6px 20px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(109,40,217,.35);flex:none}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1rem;border-radius:999px;font-weight:600;font-size:.9rem;text-decoration:none;border:1.5px solid var(--violet);color:var(--violet);background:#fff;transition:.15s;cursor:pointer}
+.btn:hover{background:var(--violet);color:#fff}
+.btn-solid{background:var(--violet);color:#fff}
+.btn-solid:hover{background:#5B21B6;color:#fff}
+.badge{display:inline-block;background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD;padding:.25rem .8rem;border-radius:999px;font-size:.8rem;font-weight:700}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 32px rgba(76,42,133,.09)}
+.chip{padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:.88rem;color:var(--ink2);cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--violet);color:var(--violet)}
+.chip.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.ctl label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;color:var(--ink2);margin-bottom:.25rem}
+.ctl label output{font-family:"JetBrains Mono",monospace;color:var(--violet);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--violet);height:28px;cursor:pointer;margin:0}
+.stage{background:radial-gradient(circle at 1px 1px,#C4B5FD 1.2px,transparent 0);background-size:22px 22px;background-color:#FBFAFF;border:1.5px dashed #C4B5FD;border-radius:20px;display:flex;align-items:center;justify-content:center;padding:2rem 1rem;min-height:320px;overflow:hidden}
+#preview{max-width:100%;transition:border-radius .08s linear;box-shadow:0 18px 40px rgba(109,40,217,.35);display:flex;align-items:center;justify-content:center;color:#fff;font-family:"Space Grotesk",sans-serif;font-weight:700;text-align:center;padding:1rem}
+code.css-out{display:block;background:#2E1065;color:#EDE9FE;font-family:"JetBrains Mono",monospace;font-size:.95rem;padding:1rem 1.2rem;border-radius:14px;word-break:break-all;line-height:1.6}
+.swatch{width:38px;height:38px;border-radius:12px;border:2px solid #fff;box-shadow:0 2px 8px rgba(46,16,101,.25);cursor:pointer;padding:0}
+.swatch.active{outline:3px solid var(--violet);outline-offset:2px}
+article h2{font-family:"Space Grotesk",sans-serif;font-size:1.7rem;line-height:1.25;margin:2.2rem 0 .6rem}
+article h3{font-size:1.05rem;margin:1.4rem 0 .4rem}
+article p{margin:.7rem 0;color:#3D2470}
+article code{font-family:"JetBrains Mono",monospace;background:#EDE9FE;padding:.08rem .35rem;border-radius:6px;font-size:.9em}
+.faq-item{border:1px solid var(--line);border-radius:16px;background:#fff;padding:1rem 1.2rem;margin:.7rem 0}
+.faq-item h3{margin:0 0 .4rem;font-size:1rem}
+.faq-item p{margin:0;color:#3D2470}
+footer.site{background:#2E1065;color:#DDD6FE;margin-top:3rem}
+footer.site a{color:#C4B5FD}
+.toggle{display:inline-flex;background:var(--lav2);border-radius:999px;padding:4px;gap:4px}
+.toggle button{border:0;background:transparent;padding:.45rem 1.1rem;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--ink2);cursor:pointer}
+.toggle button.active{background:var(--violet);color:#fff}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CornerCraft Border Radius Generator","url":"https://dev.fixoraa.tech/borderradiusgenerator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Visual CSS border-radius generator with four-corner sliders, eight-value blob mode, presets and copy-paste CSS output."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I make a pill-shaped button with border-radius?","acceptedAnswer":{"@type":"Answer","text":"Set all four corners to a value at least half the element height, for example border-radius: 999px, or use 50px on a 40px-tall button. The Pill preset above does this for you; copy the CSS and paste it into your button class."}},
+{"@type":"Question","name":"What does the slash in border-radius CSS mean?","acceptedAnswer":{"@type":"Answer","text":"The slash separates horizontal radii from vertical radii. In border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%, the four values before the slash are the horizontal radius of each corner and the four after it are the vertical radius, which makes elliptical corners and organic blob shapes possible."}},
+{"@type":"Question","name":"Should I use px or % for border-radius?","acceptedAnswer":{"@type":"Answer","text":"Use px when you want a fixed corner size that stays the same as the element grows, such as cards and buttons. Use % when the shape should scale with the element, such as circles (50%) and blobs. Percentage horizontal radii resolve against the width and vertical radii against the height."}},
+{"@type":"Question","name":"How do I make a perfect circle with border-radius?","acceptedAnswer":{"@type":"Answer","text":"Give the element equal width and height and set border-radius: 50%. If the width and height differ, 50% produces an ellipse instead. The Circle preset above sets a square preview with 50% corners."}},
+{"@type":"Question","name":"Why does my border-radius look different on a rectangle?","acceptedAnswer":{"@type":"Answer","text":"With percentage values, horizontal radii are calculated from the width and vertical radii from the height, so the same percentage makes wider, flatter corners on a wide element. Switch to px values if you want identical corners regardless of the element size."}},
+{"@type":"Question","name":"Is border-radius supported in all browsers?","acceptedAnswer":{"@type":"Answer","text":"Yes. The border-radius property, including the slash syntax for elliptical corners, is supported in every modern browser without vendor prefixes, and has been for well over a decade."}}
+]}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Border Radius Generator – CSS Blob Tool | CornerCraft">
+<meta name="twitter:description" content="Free CSS border radius generator with 4-corner sliders, 8-value blob mode, presets and copy-paste CSS. No signup, unlimited free usage.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Border Radius Generator", "item": "https://dev.fixoraa.tech/borderradiusgenerator/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="site">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <div class="logo-tile" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 20 V10 a6 6 0 0 1 6-6 h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="17" r="3" fill="#fff"/></svg>
+    </div>
+    <div class="mr-auto">
+      <div class="grotesk" style="font-size:1.5rem;font-weight:700;line-height:1">CornerCraft</div>
+      <div style="font-size:.75rem;color:#4C2A85;letter-spacing:.08em;text-transform:uppercase">CSS shape playground</div>
+    </div>
+    <nav class="flex gap-2" aria-label="Site">
+      <a class="btn" href="https://fixoraa.tech">Home</a>
+      <a class="btn btn-solid" href="https://fixoraa.tech">More Tools</a>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="mx-auto max-w-6xl px-4 sm:px-6 pb-4">
+  <section class="text-center pt-8 pb-2">
+    <span class="badge">✦ Unlimited Free Usage · No signup</span>
+    <h1 class="grotesk" style="font-size:clamp(2rem,6vw,3.3rem);font-weight:700;line-height:1.1;margin:.8rem 0 .5rem">Border Radius Generator for CSS Corners &amp; Blobs</h1>
+    <p class="mx-auto" style="max-width:700px;color:#4C2A85">Drag the sliders, watch the shape morph live, then copy production-ready <code style="font-family:'JetBrains Mono',monospace">border-radius</code> CSS. Switch to blob mode for the full eight-value elliptical syntax behind organic blob shapes.</p>
+  </section>
+
+  <section class="card p-5 sm:p-8 mt-6" aria-label="Border radius generator tool">
+    <div class="flex flex-wrap items-center gap-3 justify-between mb-5">
+      <div class="toggle" role="group" aria-label="Mode">
+        <button id="modeSimple" class="active" type="button">4 corners</button>
+        <button id="modeBlob" type="button">Blob · 8 values</button>
+      </div>
+      <div class="flex flex-wrap gap-2" id="presets" aria-label="Presets"></div>
+    </div>
+
+    <div class="stage">
+      <div id="preview" style="width:320px;height:240px">CornerCraft</div>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-[1fr_320px] mt-6 items-start">
+      <div>
+        <div id="cornerControls" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3"></div>
+        <div id="blobControls" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3" style="display:none"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 mt-5 pt-5" style="border-top:1px solid var(--line)">
+          <div class="ctl"><label for="wRange">Preview width <output id="wOut">320px</output></label><input id="wRange" type="range" min="140" max="520" value="320"></div>
+          <div class="ctl"><label for="hRange">Preview height <output id="hOut">240px</output></label><input id="hRange" type="range" min="120" max="420" value="240"></div>
+        </div>
+        <div class="flex items-center gap-3 mt-4 flex-wrap">
+          <span style="font-size:.85rem;font-weight:600;color:#4C2A85">Gradient</span>
+          <div id="swatches" class="flex gap-2"></div>
+          <button id="randomBtn" class="chip" type="button" style="margin-left:auto">🎲 Random blob</button>
+        </div>
+      </div>
+      <div>
+        <label style="font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4C2A85">Your CSS</label>
+        <code class="css-out" id="cssOut" style="margin:.4rem 0 .8rem">border-radius: 24px;</code>
+        <button id="copyBtn" class="btn btn-solid" type="button" style="width:100%;justify-content:center;padding:.75rem">Copy CSS</button>
+        <p id="copyMsg" style="font-size:.85rem;color:#6D28D9;min-height:1.2em;margin:.5rem 0 0;text-align:center" role="status"></p>
+        <p style="font-size:.86rem;color:#4C2A85;margin:.6rem 0 0">Simple mode outputs the shortest valid shorthand. Blob mode outputs percentages with the slash syntax, so the shape scales to any element size.</p>
+      </div>
+    </div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article id="article" class="mx-auto" style="max-width:780px;padding-top:1rem">
+    <h2>What border-radius actually does</h2>
+    <p>The CSS <code>border-radius</code> property rounds the corners of an element's border box. Behind the simple name sits a neat piece of geometry: each corner is replaced by a quarter of an ellipse, and the radius values you supply are the horizontal and vertical radii of that ellipse. Give a corner equal horizontal and vertical radii and you get a circular arc, the familiar rounded corner on cards and buttons. Give them different values and the corner becomes elliptical — stretched wider than it is tall, or taller than it is wide — which is the secret behind arches, leaves, eggs and the organic blob shapes that dominate modern landing-page design.</p>
+    <p>A border radius generator exists because this geometry is hard to reason about in raw numbers. A value like <code>border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%</code> is almost impossible to picture, yet it describes a lovely soft blob. Dragging sliders while watching a live preview, as in the playground above, turns an abstract eight-number puzzle into direct manipulation: you sculpt the shape first and read the CSS afterwards.</p>
+
+    <h2>The shorthand: one to four values</h2>
+    <p>In its everyday form, <code>border-radius</code> takes one to four values, assigned to the corners in clockwise order starting at the top-left: top-left, top-right, bottom-right, bottom-left. One value, such as <code>border-radius: 16px</code>, rounds all four corners equally — the standard card look. Two values set opposite pairs: the first applies to top-left and bottom-right, the second to top-right and bottom-left, which produces the diagonal “leaf” or “eye” shapes used for badges and image masks. Three values set top-left, then the top-right/bottom-left pair, then bottom-right. Four values give every corner its own radius.</p>
+    <p>Good CSS is short CSS, so this generator collapses your slider values into the shortest valid shorthand automatically. If all four corners match, you get one value; if opposite corners match in pairs, you get two; and so on. That is not just tidiness — shorter declarations are easier to read in a code review, easier to override later, and they communicate intent: a single value says “uniformly rounded” in a way four repeated numbers never will.</p>
+
+    <h2>The slash syntax and elliptical corners</h2>
+    <p>The full syntax adds a slash: <code>border-radius: &lt;horizontal radii&gt; / &lt;vertical radii&gt;</code>. Each side of the slash takes the same one-to-four value pattern. So <code>border-radius: 100px 20px / 40px 60px</code> gives the top-left corner a horizontal radius of 100px and a vertical radius of 40px — a wide, shallow ellipse — while the top-right corner gets 20px by 60px, a narrow, tall one. You can also set a single corner directly with longhand properties such as <code>border-top-left-radius: 100px 40px</code>, where the two values are that corner's horizontal and vertical radii.</p>
+    <p>Elliptical corners are what separate a blob border radius generator from a simple corner rounder. When the horizontal radii of adjacent corners add up to roughly 100% of the width, and the vertical radii add up to roughly 100% of the height, the four elliptical arcs meet smoothly with no straight edge left between them, and the rectangle melts into a closed organic curve. The blob preset above — <code>30% 70% 70% 30% / 30% 30% 70% 70%</code> — is the canonical example: every adjacent pair sums to 100%, so the shape is all curve and no corners at all.</p>
+
+    <h2>Pixels or percentages?</h2>
+    <p>The unit you choose decides how the shape behaves when the element changes size. Pixel radii are absolute: a card with <code>border-radius: 20px</code> keeps exactly 20px corners whether it is 200px or 800px wide, which is what you want for UI components like buttons, inputs, cards and modals. Percentage radii are relative, and they resolve against two different dimensions — horizontal percentages against the element's width, vertical percentages against its height. That dual reference is precisely what makes blobs scale gracefully: the same percentage declaration produces the same proportional shape on a phone avatar and a desktop hero graphic.</p>
+    <p>Percentages also explain the two most famous radius tricks. A perfect circle is a square element with <code>border-radius: 50%</code>; make the element rectangular and the same declaration gives an ellipse, because 50% of the width and 50% of the height are different lengths. A pill or capsule button uses a radius at least half the height — commonly written as <code>border-radius: 999px</code> so it stays fully rounded at any size, or as a large percentage. This generator uses pixels in four-corner mode for predictable UI work and percentages in blob mode for scalable shapes, matching how the two styles are used in production.</p>
+
+    <h2>Designing with blobs, arches and leaves</h2>
+    <p>Each preset in the playground is a small design lesson. The <strong>pill</strong> is the friendly, tappable shape of modern buttons and tags; fully rounded ends signal “press me” and work at any label length. The <strong>circle</strong> is for avatars, icon buttons and status dots. The <strong>blob</strong> breaks the grid on purpose — behind a product photo or portrait it adds warmth and motion that a rectangle cannot, and because it is pure CSS it costs no image download and never pixelates. The <strong>leaf</strong>, with two opposite corners rounded and two sharp, points diagonally and works beautifully for image frames and quote cards. The <strong>arch</strong> — a semicircular top on straight sides — borrows from architecture and is a favourite for fashion, beauty and editorial layouts.</p>
+    <p>A few craft tips apply to all of them. Keep radii consistent across a design system: pick a small scale such as 8px, 16px and 24px for components and reuse it, rather than inventing a new radius per element. Match inner and outer radii when nesting — a padded card with 24px corners and 12px padding looks right with roughly 12px corners on the inner image, because concentric curves need radii that differ by the padding. And remember that border-radius clips the background and border, but not overflowing children unless you also set <code>overflow: hidden</code> on the parent, the classic fix for square image corners poking out of a rounded card.</p>
+
+    <h2>Copy, paste, ship: using the generated CSS</h2>
+    <p>The workflow is deliberately boring, in the best way. Shape the preview with the sliders or a preset, resize the preview to roughly your real element's proportions — especially important in blob mode, where percentages respond to aspect ratio — then click Copy CSS and paste the declaration into your stylesheet, a utility class, or a component's style block. Because the output is a single standard declaration with no vendor prefixes and no dependencies, it drops into plain CSS, Sass, Tailwind arbitrary values such as <code>rounded-[30%_70%_70%_30%/30%_30%_70%_70%]</code>, styled-components, or inline styles without modification.</p>
+    <p>Browser support is a non-issue: border-radius, including the slash syntax, has worked unprefixed in every modern browser for well over a decade. Performance is equally friendly — rounded corners are painted by the compositor as part of normal rendering, and even animated radius changes, such as a blob slowly morphing behind a hero section, are cheap enough for a subtle keyframe animation. If you animate, transition the <code>border-radius</code> property between two blob declarations over eight to twelve seconds with an ease-in-out timing function for a gentle, living shape.</p>
+
+    <h2>Common border-radius mistakes</h2>
+    <p>Most radius bugs come from three misunderstandings. First, expecting percentage corners to stay circular on a rectangle — they will not, because horizontal and vertical percentages reference different dimensions; use pixels for identical corners on wide elements. Second, forgetting that a radius larger than half the element is silently scaled down by the browser: if adjacent radii would overlap, the specification shrinks all of them proportionally until they fit, which is why <code>border-radius: 999px</code> works as a pill instead of breaking. Third, rounding a container but not clipping its children, leaving square-cornered images or backgrounds sticking out — solved with <code>overflow: hidden</code>, or by applying the same radius to the child.</p>
+    <p>There is also an accessibility footnote worth knowing: border-radius is purely visual and does not change the clickable or focusable area of an element, which remains rectangular. That is normally fine, but for circular icon buttons, make sure the focus outline still reads clearly — a visible <code>outline</code> or box-shadow ring on <code>:focus-visible</code> keeps keyboard users oriented even when the shape is round. Shape is decoration; focus indication is communication, and the two should never fight.</p>
+    <p>Whether you need a dependable 16px card corner, a pill button, an arch-topped image or a full eight-value blob, the fastest route is the same: drag, look, copy, paste. The playground above gives you all of it — four-corner sliders, blob mode, presets, a random blob button for inspiration, and clean shorthand CSS — free, unlimited, and with no signup between you and the shape in your head.</p>
+  </article>
+
+  <section class="mx-auto" style="max-width:780px" aria-label="Frequently asked questions">
+    <h2 class="grotesk" style="font-size:1.9rem;font-weight:700;margin:2.5rem 0 .8rem">Frequently asked questions</h2>
+    <div class="faq-item"><h3>How do I make a pill-shaped button with border-radius?</h3><p>Set all four corners to a value at least half the element height, for example border-radius: 999px, or use 50px on a 40px-tall button. The Pill preset above does this for you; copy the CSS and paste it into your button class.</p></div>
+    <div class="faq-item"><h3>What does the slash in border-radius CSS mean?</h3><p>The slash separates horizontal radii from vertical radii. In border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%, the four values before the slash are the horizontal radius of each corner and the four after it are the vertical radius, which makes elliptical corners and organic blob shapes possible.</p></div>
+    <div class="faq-item"><h3>Should I use px or % for border-radius?</h3><p>Use px when you want a fixed corner size that stays the same as the element grows, such as cards and buttons. Use % when the shape should scale with the element, such as circles (50%) and blobs. Percentage horizontal radii resolve against the width and vertical radii against the height.</p></div>
+    <div class="faq-item"><h3>How do I make a perfect circle with border-radius?</h3><p>Give the element equal width and height and set border-radius: 50%. If the width and height differ, 50% produces an ellipse instead. The Circle preset above sets a square preview with 50% corners.</p></div>
+    <div class="faq-item"><h3>Why does my border-radius look different on a rectangle?</h3><p>With percentage values, horizontal radii are calculated from the width and vertical radii from the height, so the same percentage makes wider, flatter corners on a wide element. Switch to px values if you want identical corners regardless of the element size.</p></div>
+    <div class="faq-item"><h3>Is border-radius supported in all browsers?</h3><p>Yes. The border-radius property, including the slash syntax for elliptical corners, is supported in every modern browser without vendor prefixes, and has been for well over a decade.</p></div>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/radiusgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RadiusGen</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/bezierlab/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cubic Bezier Visualizer: CSS Easing Curve Generator &amp; Preview</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/blendwave/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BlendWave</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/buttongen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ButtonForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/commitcraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CommitCraft</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cssclamp/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CssClamp</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/flexforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FlexForge</a></li></ul></section>
+<footer class="site">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 text-center">
+    <div class="grotesk" style="font-size:1.6rem;font-weight:700;color:#fff">CornerCraft</div>
+    <p style="margin:.4rem auto;max-width:520px">A free CSS border-radius generator and blob playground — sculpt the shape, copy the CSS, ship it.</p>
+    <p style="margin:.8rem 0"><a href="https://fixoraa.tech">Home</a> &nbsp;·&nbsp; <a href="https://fixoraa.tech">More Tools</a></p>
+    <p style="margin:0;font-size:.9rem">Made by <a href="https://fixoraa.tech">Fixoraa</a></p>
+  </div>
+</footer>
+<script id="core-logic">
+function collapseValues(v){
+  // v = [tl,tr,br,bl]; return shortest shorthand array
+  if(v[0]===v[1]&&v[1]===v[2]&&v[2]===v[3]) return [v[0]];
+  if(v[0]===v[2]&&v[1]===v[3]) return [v[0],v[1]];
+  if(v[1]===v[3]) return [v[0],v[1],v[2]];
+  return v.slice();
+}
+function buildCSS(mode, corners, h, v){
+  if(mode==="blob"){
+    var hs=collapseValues(h).map(function(x){return x+"%";}).join(" ");
+    var vs=collapseValues(v).map(function(x){return x+"%";}).join(" ");
+    if(hs===vs) return "border-radius: "+hs+";";
+    return "border-radius: "+hs+" / "+vs+";";
+  }
+  return "border-radius: "+collapseValues(corners).map(function(x){return x+"px";}).join(" ")+";";
+}
+var PRESETS={
+  pill:{mode:"simple",corners:[999,999,999,999],w:360,height:120,label:"Pill"},
+  circle:{mode:"blob",horiz:[50,50,50,50],vert:[50,50,50,50],w:260,height:260,label:"Circle"},
+  blob:{mode:"blob",horiz:[30,70,70,30],vert:[30,30,70,70],w:320,height:280,label:"Blob"},
+  leaf:{mode:"simple",corners:[4,90,4,90],w:320,height:240,label:"Leaf"},
+  arch:{mode:"blob",horiz:[50,50,0,0],vert:[38,38,0,0],w:260,height:340,label:"Arch"}
+};
+function randomBlob(rand){
+  rand=rand||Math.random;
+  var a=20+Math.round(rand()*60), b=20+Math.round(rand()*60);
+  var c=20+Math.round(rand()*60), d=20+Math.round(rand()*60);
+  return {h:[a,100-a,b,100-b], v:[c,d,100-d,100-c]};
+}
+</script>
+<script>
+(function(){
+  var state={mode:"simple",corners:[24,24,24,24],h:[30,70,70,30],v:[30,30,70,70],w:320,hgt:240};
+  var gradients=[
+    "linear-gradient(135deg,#7C3AED,#EC4899)",
+    "linear-gradient(135deg,#6D28D9,#38BDF8)",
+    "linear-gradient(135deg,#F59E0B,#EF4444)",
+    "linear-gradient(135deg,#059669,#84CC16)",
+    "linear-gradient(135deg,#2E1065,#7C3AED)"
+  ];
+  var preview=document.getElementById('preview');
+  preview.style.background=gradients[0];
+  var cornerNames=["Top-left","Top-right","Bottom-right","Bottom-left"];
+  var cornerInputs=[], blobInputs={h:[],v:[]};
+  function makeCtl(container,label,max,val,oninput){
+    var wrap=document.createElement('div');wrap.className='ctl';
+    var lab=document.createElement('label');
+    var span=document.createElement('span');span.textContent=label;
+    var out=document.createElement('output');out.textContent=val;
+    lab.appendChild(span);lab.appendChild(out);
+    var input=document.createElement('input');
+    input.type='range';input.min=0;input.max=max;input.value=Math.min(val,max);
+    input.setAttribute('aria-label',label);
+    input.addEventListener('input',function(){ oninput(parseInt(input.value,10)); });
+    wrap.appendChild(lab);wrap.appendChild(input);
+    container.appendChild(wrap);
+    return {input:input,out:out};
+  }
+  var cc=document.getElementById('cornerControls');
+  cornerNames.forEach(function(name,i){
+    cornerInputs.push(makeCtl(cc,name+" corner",200,state.corners[i]+"px",function(val){
+      state.corners[i]=val; render();
+    }));
+  });
+  var bc=document.getElementById('blobControls');
+  cornerNames.forEach(function(name,i){
+    blobInputs.h.push(makeCtl(bc,name+" horizontal",100,state.h[i]+"%",function(val){
+      state.h[i]=val; render();
+    }));
+  });
+  cornerNames.forEach(function(name,i){
+    blobInputs.v.push(makeCtl(bc,name+" vertical",100,state.v[i]+"%",function(val){
+      state.v[i]=val; render();
+    }));
+  });
+  function syncControls(){
+    cornerInputs.forEach(function(c,i){
+      c.input.value=Math.min(state.corners[i],200);
+      c.out.textContent=state.corners[i]+"px";
+    });
+    blobInputs.h.forEach(function(c,i){ c.input.value=state.h[i]; c.out.textContent=state.h[i]+"%"; });
+    blobInputs.v.forEach(function(c,i){ c.input.value=state.v[i]; c.out.textContent=state.v[i]+"%"; });
+    document.getElementById('wRange').value=state.w;
+    document.getElementById('hRange').value=state.hgt;
+    document.getElementById('wOut').textContent=state.w+"px";
+    document.getElementById('hOut').textContent=state.hgt+"px";
+    document.getElementById('modeSimple').classList.toggle('active',state.mode==="simple");
+    document.getElementById('modeBlob').classList.toggle('active',state.mode==="blob");
+    cc.style.display=state.mode==="simple"?"":"none";
+    bc.style.display=state.mode==="blob"?"":"none";
+  }
+  function render(){
+    syncControls();
+    var css=buildCSS(state.mode,state.corners,state.h,state.v);
+    preview.style.width=state.w+"px";
+    preview.style.height=state.hgt+"px";
+    preview.style.borderRadius=css.replace("border-radius: ","").replace(";","");
+    document.getElementById('cssOut').textContent=css;
+  }
+  function setMode(m){ state.mode=m; render(); }
+  document.getElementById('modeSimple').addEventListener('click',function(){setMode("simple");});
+  document.getElementById('modeBlob').addEventListener('click',function(){setMode("blob");});
+  var presetsEl=document.getElementById('presets');
+  Object.keys(PRESETS).forEach(function(key){
+    var p=PRESETS[key];
+    var b=document.createElement('button');
+    b.type='button';b.className='chip';b.textContent=p.label;
+    b.addEventListener('click',function(){
+      state.mode=p.mode;
+      if(p.corners) state.corners=p.corners.slice();
+      if(p.horiz) state.h=p.horiz.slice();
+      if(p.vert) state.v=p.vert.slice();
+      state.w=p.w; state.hgt=p.height;
+      render();
+    });
+    presetsEl.appendChild(b);
+  });
+  document.getElementById('wRange').addEventListener('input',function(e){state.w=parseInt(e.target.value,10);render();});
+  document.getElementById('hRange').addEventListener('input',function(e){state.hgt=parseInt(e.target.value,10);render();});
+  var sw=document.getElementById('swatches');
+  gradients.forEach(function(g,i){
+    var b=document.createElement('button');
+    b.type='button';b.className='swatch'+(i===0?' active':'');
+    b.style.background=g;b.setAttribute('aria-label','Gradient '+(i+1));
+    b.addEventListener('click',function(){
+      preview.style.background=g;
+      sw.querySelectorAll('.swatch').forEach(function(s){s.classList.remove('active');});
+      b.classList.add('active');
+    });
+    sw.appendChild(b);
+  });
+  document.getElementById('randomBtn').addEventListener('click',function(){
+    var r=randomBlob();
+    state.mode="blob";state.h=r.h;state.v=r.v;render();
+  });
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var css=document.getElementById('cssOut').textContent;
+    var msg=document.getElementById('copyMsg');
+    function done(){ msg.textContent="Copied to clipboard ✓"; }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(css).then(done,function(){ msg.textContent=css; });
+    }else{ msg.textContent=css; }
+  });
+  render();
+})();
+</script>
+</body>
+</html>

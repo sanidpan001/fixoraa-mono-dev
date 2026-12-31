@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command Builder &amp; Cheat Sheet with Examples | Git Commands</title>
+<meta name="description" content="Find the exact git command in seconds. GitCompass is a free git command builder and cheat sheet: pick your task, build commit and branch commands live, search…">
+<link rel="canonical" href="https://dev.fixoraa.tech/gitcommands/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Git Commands — Command Builder & Cheat Sheet with Examples | GitCompass">
+<meta property="og:description" content="Pick what you want to do, get the exact git command. Task picker, live command builder, undo-anything panel and a searchable library of 50+ git commands with examples.">
+<meta property="og:url" content="https://dev.fixoraa.tech/gitcommands/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { paper:'#FFFBF3', cream:'#FFF7ED', peach:'#FFEDD5', ink:'#1C1917', body2:'#44403C', muted:'#57534E', ember:'#C2410C', emberdark:'#9A3412', emberdeep:'#7C2D12', codeink:'#431407', line:'#F3D9BE' },
+    fontFamily: { disp:['Fraunces','serif'], body:['Inter','sans-serif'], mono:['"JetBrains Mono"','monospace'] }
+  } }
+}
+</script>
+<style>
+  html{scroll-behavior:smooth}
+  body{background:#FFFBF3;color:#1C1917;font-family:Inter,sans-serif}
+  .term{background:#FFF7ED;border:1.5px solid #F3D9BE;border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(124,45,18,.07)}
+  .term-bar{background:#FFEDD5;border-bottom:1.5px solid #F3D9BE;padding:.5rem .9rem;display:flex;align-items:center;gap:.45rem}
+  .dot{width:11px;height:11px;border-radius:9999px}
+  .term-code{background:#FFF7ED;padding:.95rem 1.1rem;font-family:"JetBrains Mono",monospace;color:#431407;font-size:.92rem;line-height:1.55;word-break:break-word;white-space:pre-wrap}
+  .term-code .dollar{color:#C2410C;font-weight:700}
+  .rail-btn{transition:all .15s ease;text-align:left;width:100%}
+  .rail-btn.active{background:#C2410C;color:#fff;border-color:#C2410C;box-shadow:0 8px 20px rgba(194,65,12,.28)}
+  .rail-btn.active .rail-sub{color:#FFE4D1}
+  .chip-btn.active{background:#9A3412;color:#fff;border-color:#9A3412}
+  details.faq{border:1.5px solid #F3D9BE;border-radius:14px;background:#fff}
+  details.faq summary{cursor:pointer;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  .article-body p{margin-bottom:1.05rem;line-height:1.85;color:#292524}
+  .article-body h2{font-family:Fraunces,serif;font-weight:700;font-size:1.55rem;margin:2.1rem 0 .8rem;color:#1C1917}
+  .article-body h3{font-weight:700;font-size:1.08rem;margin:1.4rem 0 .5rem;color:#7C2D12}
+  .article-body ul{list-style:disc;padding-left:1.4rem;margin-bottom:1.05rem;line-height:1.8;color:#292524}
+  .article-body code{font-family:"JetBrains Mono",monospace;background:#FFEDD5;color:#7C2D12;padding:.08rem .38rem;border-radius:6px;font-size:.86em}
+  .wiz-input:focus,.search-input:focus{outline:2px solid #C2410C;outline-offset:1px}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"GitCompass — Git Command Builder & Cheat Sheet","url":"https://dev.fixoraa.tech/gitcommands/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free git command builder and cheat sheet. Pick a task to get the exact git command with a plain-English explanation, build commit and branch commands live, search 50+ git commands with examples, and undo mistakes safely."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I undo my last Git commit without losing my changes?","acceptedAnswer":{"@type":"Answer","text":"Run git reset --soft HEAD~1. This moves your branch pointer back one commit but keeps every change staged, exactly as it was before you committed, so you can edit files and commit again. If you want the changes kept but unstaged, use git reset HEAD~1 (mixed mode) instead. Avoid git reset --hard unless you truly want to throw the changes away."}},
+{"@type":"Question","name":"What is the difference between git fetch and git pull?","acceptedAnswer":{"@type":"Answer","text":"git fetch downloads new commits, branches and tags from the remote but does not touch your working files or current branch, so it is always safe to run. git pull is fetch plus an immediate merge (or rebase, if configured) into your current branch, which can create merge conflicts. When you want to inspect what changed before integrating it, fetch first, review with git log, then merge."}},
+{"@type":"Question","name":"How do I create a new branch and switch to it in one command?","acceptedAnswer":{"@type":"Answer","text":"Use git checkout -b branch-name, or the newer dedicated command git switch -c branch-name. Both create the branch from your current commit and move you onto it immediately. To create a branch without switching, run git branch branch-name, then switch later with git switch branch-name."}},
+{"@type":"Question","name":"How do I unstage a file I added by mistake?","acceptedAnswer":{"@type":"Answer","text":"Run git restore --staged file-name. This removes the file from the staging area (the index) but keeps your edits in the working directory untouched. On older Git versions the equivalent command is git reset HEAD file-name. Your changes are never deleted by unstaging."}},
+{"@type":"Question","name":"What does git stash do, and when should I use it?","acceptedAnswer":{"@type":"Answer","text":"git stash shelves your uncommitted changes and returns your working directory to the last commit, so you can switch branches or pull updates on a clean tree. Later, git stash pop reapplies the most recent stash and removes it from the stash list, while git stash apply reapplies it but keeps the copy. Use it for quick context switches; for work lasting days, a work-in-progress commit on a branch is safer."}},
+{"@type":"Question","name":"Is GitCompass free, and does it run commands on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes, GitCompass is completely free with unlimited usage and no sign-up. It runs entirely in your browser: it only builds and displays commands for you to copy. Nothing is executed on your machine and nothing is uploaded, so you always stay in control of your repository."}}
+]}
+</script>
+<meta name="twitter:title" content="Command Builder &amp; Cheat Sheet with Examples | Git Commands">
+<meta name="twitter:description" content="Find the exact git command in seconds. GitCompass is a free git command builder and cheat sheet: pick your task, build commit and branch commands live, search…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Git Commands", "item": "https://dev.fixoraa.tech/gitcommands/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body class="font-body antialiased">
+
+<!-- HEADER -->
+<header class="sticky top-0 z-40 bg-[#FFFBF3]/95 backdrop-blur border-b-2 border-line">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://dev.fixoraa.tech/gitcommands/" class="flex items-center gap-2.5 mr-auto">
+      <span class="w-10 h-10 rounded-xl bg-ember text-white grid place-items-center shadow-md shadow-orange-200" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4.5-6.5 2.4-9.5 4.6"/></svg>
+      </span>
+      <span class="font-disp font-bold text-[1.35rem] leading-none text-ink">Git<span class="text-ember">Compass</span></span>
+    </a>
+    <span class="hidden md:inline-flex items-center gap-1.5 bg-cream border border-line text-emberdeep text-xs font-semibold px-3 py-1.5 rounded-full">✦ Unlimited Free Usage</span>
+    <nav class="flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="bg-ink text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-emberdeep transition">Home</a>
+      <a href="https://fixoraa.tech" class="bg-ember text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-emberdark transition">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- TOP AD -->
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-4 sm:px-6">
+
+  <!-- HERO -->
+  <section class="pt-10 pb-8 text-center">
+    <p class="inline-block bg-cream border border-line text-emberdeep text-xs font-bold tracking-wide uppercase px-3.5 py-1.5 rounded-full mb-4">For developers who know the job, not the flags</p>
+    <h1 class="font-disp font-bold text-4xl sm:text-5xl leading-tight text-ink max-w-3xl mx-auto">Git Commands, Found by the Job You Want to Do</h1>
+    <p class="mt-4 text-lg text-body2 max-w-2xl mx-auto leading-relaxed">You know <em>what</em> you want to do — undo that commit, park these changes, grab that branch. GitCompass turns the job into the exact command, with a plain-English explanation and one-click copy.</p>
+    <div class="mt-7 max-w-xl mx-auto relative">
+      <label for="heroSearch" class="sr-only">Search git commands</label>
+      <input id="heroSearch" type="text" placeholder="Try “undo”, “stash”, “branch”, “push”…" class="search-input w-full bg-white border-2 border-line rounded-2xl px-5 py-3.5 text-base shadow-sm placeholder:text-muted" autocomplete="off">
+      <span class="absolute right-4 top-1/2 -translate-y-1/2 text-ember" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      </span>
+    </div>
+    <p class="mt-3 text-sm text-muted">Searching jumps you straight to the full library below · 50+ commands · every one explained</p>
+  </section>
+
+  <!-- COMMAND DECK : TASK PICKER -->
+  <section aria-label="Pick your task" class="pb-4">
+    <div class="flex items-end justify-between flex-wrap gap-2 mb-4">
+      <h2 class="font-disp font-bold text-2xl text-ink">① Pick your job</h2>
+      <p class="text-sm text-muted">Eight jobs cover almost everything you will ever type into Git.</p>
+    </div>
+    <div class="grid lg:grid-cols-[280px_1fr] gap-5 items-start">
+      <div id="catRail" class="flex lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0" role="tablist" aria-label="Git job categories"></div>
+      <div>
+        <div class="term mb-4">
+          <div class="term-bar"><span class="dot bg-[#F97316]"></span><span class="dot bg-[#FBBF24]"></span><span class="dot bg-[#84CC16]"></span><span id="deckTitle" class="ml-2 font-mono text-xs font-bold text-emberdeep">terminal — your commands</span></div>
+          <div class="px-4 py-3 bg-white text-sm text-body2" id="deckIntro">Choose a job on the left. The exact commands appear here as copy-ready terminal cards.</div>
+        </div>
+        <div id="taskResults" class="grid sm:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNDO ANYTHING -->
+  <section aria-label="Undo anything" class="py-10">
+    <div class="bg-emberdeep rounded-3xl px-6 py-7 sm:px-9 sm:py-8 shadow-lg shadow-orange-200">
+      <div class="flex items-end justify-between flex-wrap gap-2 mb-1">
+        <h2 class="font-disp font-bold text-2xl text-white">② Undo anything — the panic panel</h2>
+        <span class="text-[#FFD9C2] text-sm font-medium">The four rescues every developer searches for</span>
+      </div>
+      <p class="text-[#FFE4D1] text-sm leading-relaxed mb-6 max-w-2xl">Committed too soon? Staged the wrong file? Edited something you should not have? Start here. Each rescue explains exactly what it keeps and what it throws away — read the note before you run the red ones.</p>
+      <div id="undoGrid" class="grid sm:grid-cols-2 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- BUILD MY COMMAND WIZARD -->
+  <section aria-label="Build my command" class="pb-10">
+    <div class="flex items-end justify-between flex-wrap gap-2 mb-4">
+      <h2 class="font-disp font-bold text-2xl text-ink">③ Build my command</h2>
+      <p class="text-sm text-muted">Answer two or three prompts — the command assembles itself, live.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+
+      <!-- Commit wizard -->
+      <div class="bg-white border-2 border-line rounded-3xl p-6 shadow-sm">
+        <h3 class="font-disp font-bold text-lg text-ink mb-1">Commit builder</h3>
+        <p class="text-sm text-body2 mb-4">Type a message, choose how staging should work, and optionally fix the previous commit instead.</p>
+        <label class="block text-sm font-semibold text-ink mb-1.5" for="wizMsg">Commit message</label>
+        <input id="wizMsg" type="text" value="Fix login redirect loop" class="wiz-input w-full bg-cream border border-line rounded-xl px-3.5 py-2.5 font-mono text-sm mb-4" autocomplete="off">
+        <label class="block text-sm font-semibold text-ink mb-1.5" for="wizMode">Staging</label>
+        <select id="wizMode" class="wiz-input w-full bg-cream border border-line rounded-xl px-3.5 py-2.5 text-sm mb-4">
+          <option value="staged">I already staged my files (git add done)</option>
+          <option value="all">Stage everything first (git add .)</option>
+          <option value="tracked">Commit all tracked changes (-a)</option>
+        </select>
+        <label class="flex items-center gap-2.5 text-sm font-medium text-body2 cursor-pointer mb-5">
+          <input id="wizAmend" type="checkbox" class="accent-[#C2410C] w-4 h-4"> Amend my last commit instead of creating a new one
+        </label>
+        <div class="term">
+          <div class="term-bar"><span class="dot bg-[#F97316]"></span><span class="dot bg-[#FBBF24]"></span><span class="dot bg-[#84CC16]"></span><span class="ml-2 font-mono text-xs font-bold text-emberdeep">your commit command</span></div>
+          <div class="term-code"><span class="dollar">$</span> <span id="wizCommitOut">git commit -m "Fix login redirect loop"</span></div>
+        </div>
+        <button type="button" data-copy-target="wizCommitOut" class="copy-btn mt-4 bg-ember text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-emberdark transition">Copy command</button>
+      </div>
+
+      <!-- Branch wizard -->
+      <div class="bg-white border-2 border-line rounded-3xl p-6 shadow-sm">
+        <h3 class="font-disp font-bold text-lg text-ink mb-1">Branch builder</h3>
+        <p class="text-sm text-body2 mb-4">Name the branch, decide whether to jump onto it, and optionally branch off something other than your current spot.</p>
+        <label class="block text-sm font-semibold text-ink mb-1.5" for="wizBranch">New branch name</label>
+        <input id="wizBranch" type="text" value="feature/export-csv" class="wiz-input w-full bg-cream border border-line rounded-xl px-3.5 py-2.5 font-mono text-sm mb-4" autocomplete="off">
+        <label class="block text-sm font-semibold text-ink mb-1.5" for="wizBase">Branch off (optional — leave empty for current branch)</label>
+        <input id="wizBase" type="text" placeholder="e.g. main or develop" class="wiz-input w-full bg-cream border border-line rounded-xl px-3.5 py-2.5 font-mono text-sm mb-4" autocomplete="off">
+        <label class="flex items-center gap-2.5 text-sm font-medium text-body2 cursor-pointer mb-5">
+          <input id="wizSwitch" type="checkbox" checked class="accent-[#C2410C] w-4 h-4"> Switch to the new branch straight away
+        </label>
+        <div class="term">
+          <div class="term-bar"><span class="dot bg-[#F97316]"></span><span class="dot bg-[#FBBF24]"></span><span class="dot bg-[#84CC16]"></span><span class="ml-2 font-mono text-xs font-bold text-emberdeep">your branch command</span></div>
+          <div class="term-code"><span class="dollar">$</span> <span id="wizBranchOut">git checkout -b feature/export-csv</span>
+            <div id="wizBranchAlt" class="text-emberdeep text-[0.8rem] mt-1.5">Modern spelling: git switch -c feature/export-csv</div>
+          </div>
+        </div>
+        <button type="button" data-copy-target="wizBranchOut" class="copy-btn mt-4 bg-ember text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-emberdark transition">Copy command</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL LIBRARY -->
+  <section aria-label="Full command library" class="pb-6" id="library">
+    <div class="flex items-end justify-between flex-wrap gap-3 mb-4">
+      <h2 class="font-disp font-bold text-2xl text-ink">④ The full cheat sheet</h2>
+      <div class="flex items-center gap-3">
+        <span id="libCount" class="text-sm font-semibold text-emberdeep"></span>
+        <label for="libSearch" class="sr-only">Search the command library</label>
+        <input id="libSearch" type="text" placeholder="Search 50+ commands…" class="search-input bg-white border-2 border-line rounded-full px-4 py-2.5 text-sm w-56 placeholder:text-muted" autocomplete="off">
+      </div>
+    </div>
+    <div id="libChips" class="flex gap-2 flex-wrap mb-5"></div>
+    <div id="libGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    <p id="libEmpty" class="hidden text-center text-body2 bg-white border-2 border-dashed border-line rounded-2xl py-10 px-6">No command matches that search yet. Try a shorter word — “undo”, “remote”, “log”, “tag” — or clear the search to browse the whole sheet.</p>
+  </section>
+
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-4xl px-4 sm:px-6">
+  <!-- ARTICLE -->
+  <article id="article" class="article-body bg-white border-2 border-line rounded-3xl px-6 py-9 sm:px-10 mt-4 shadow-sm">
+    <h2 style="margin-top:0">Git Commands Explained: A Cheat Sheet Organised by the Job, Not the Alphabet</h2>
+    <p>Almost every developer has had the same moment. You know exactly what needs to happen — the last commit went out too early, a teammate's branch needs to reach your machine, half-finished work has to disappear for ten minutes while you fix something urgent — but the exact command will not come to mind. Was it <code>checkout</code> or <code>switch</code>? Does <code>reset</code> need <code>--soft</code> or <code>--hard</code>, and which one deletes your work? Git has well over a hundred commands and thousands of flag combinations, yet daily development uses a small, learnable core. This guide organises that core the way you actually think about it: by job. Find the job, read one plain-English sentence, copy the command, and get back to building.</p>
+    <p>The mental model underneath everything is simple. Your files live in three places: the <strong>working directory</strong> where you edit, the <strong>staging area</strong> (also called the index) where you assemble the next snapshot, and the <strong>repository</strong> where committed snapshots live forever. Most git commands either move changes between those three places or move snapshots between your repository and a remote one such as GitHub. Once a command is framed as "this moves work from here to there", its flags stop being trivia and start being predictable.</p>
+
+    <h2>How to Use This Page in Ten Seconds</h2>
+    <p>Start with the task picker at the top. The eight jobs — starting a repo, staging and committing, branching and merging, syncing with a remote, undoing mistakes, stashing, tagging, and inspecting history — cover the overwhelming majority of real Git usage. Pick a job and every relevant command appears as a terminal card with an explanation and a copy button. If your situation is a small emergency, skip straight to the <strong>Undo Anything</strong> panel: undoing a commit, unstaging a file, and discarding changes are the most searched Git questions in the world, and each rescue there states plainly what it preserves and what it destroys. When you need a command with your own values filled in — a specific branch name or commit message — the builders assemble it live as you type, so you never copy a placeholder and forget to replace it. Finally, the full cheat sheet at the bottom is searchable: type any fragment of a command, a keyword like "remote", or the outcome you want, and the library filters instantly.</p>
+
+    <h2>Starting a Repository and Checking Where You Stand</h2>
+    <p>Every project begins in one of two ways. <code>git init</code> turns the current folder into a brand-new repository, creating the hidden <code>.git</code> directory that holds the entire history. <code>git clone</code> copies an existing repository from a remote server, history included, and automatically wires up the connection back to its source. Before your first commit on a new machine, set your identity with <code>git config --global user.name</code> and <code>git config --global user.email</code>; Git stamps every commit with these values, and hosting platforms use the email to connect commits to your account. The companion habit is <code>git status</code>, the single most useful diagnostic in Git. It tells you which branch you are on, what is staged, what is modified but unstaged, and what Git suggests doing next. Run it constantly — before committing, after merging, whenever anything feels off. Half of all Git confusion dissolves the moment you read the status output carefully, because Git is unusually honest about the state of your work.</p>
+
+    <h2>Staging and Committing: Building Snapshots Deliberately</h2>
+    <p>A commit is not "save everything"; it is a curated snapshot, and the staging area is where the curation happens. <code>git add file</code> stages one file, <code>git add .</code> stages everything in the current directory, and <code>git commit -m "message"</code> records whatever is staged with your explanation attached. The shortcut <code>git commit -am "message"</code> stages all already-tracked files and commits in one step, which is convenient but skips the review that staging exists to provide. Two inspection commands keep you honest: <code>git diff</code> shows unstaged changes line by line, while <code>git diff --staged</code> previews exactly what is about to be committed. Reading the staged diff before committing is a thirty-second habit that prevents most "oops" commits — stray debug output, half-edited files, and secrets all get caught at this gate. When a commit does go out with a typo in its message or a forgotten file, <code>git commit --amend</code> rewrites it, as long as you have not pushed it yet. Amending a shared, pushed commit rewrites history your teammates may already have, so treat amend as a pre-push tool only.</p>
+
+    <h2>Branching and Merging Without Fear</h2>
+    <p>Branches in Git are astonishingly cheap — a branch is just a movable label pointing at one commit — so the healthy workflow is to branch for everything: every feature, every fix, every experiment. <code>git branch</code> lists your branches, <code>git branch name</code> creates one, and <code>git checkout -b name</code> creates it and switches to it in a single motion. Newer Git versions split the overloaded <code>checkout</code> command into clearer pieces: <code>git switch -c name</code> does the same create-and-switch job with a name that says what it means. Switching branches updates your working files to match the target snapshot, which is why Git asks you to commit or stash unfinished work first. When the work is done, switch back to the receiving branch and run <code>git merge name</code>. If both branches edited the same lines, Git stops with a conflict — not an error, just a request for a human decision. Edit the marked sections, stage the resolved files, and commit to finish the merge; <code>git merge --abort</code> cancels the whole attempt and restores the pre-merge state if you would rather start over. Delete finished branches with <code>git branch -d name</code>; Git refuses if the branch holds unmerged work, and the capital <code>-D</code> variant forces deletion when you are genuinely sure.</p>
+
+    <h2>Syncing With a Remote: Fetch, Pull, Push</h2>
+    <p>Remotes are named bookmarks for other copies of the repository, conventionally <code>origin</code> for your main server copy. <code>git remote -v</code> lists them, and <code>git remote add origin url</code> registers one for a locally-created project. The three sync verbs are frequently confused, so separate them cleanly. <code>git fetch</code> downloads new history and updates your view of the remote, but changes nothing you are working on — it is always safe. <code>git pull</code> is fetch followed immediately by merging the downloaded branch into yours, which is fast but can surprise you with conflicts. <code>git push</code> uploads your commits; the first push of a new branch uses <code>git push -u origin branch</code> so Git remembers the pairing and later pushes need no arguments. If a push is rejected because the remote moved ahead, do not reach for force flags — fetch, look at what arrived with <code>git log</code>, merge or rebase it into your branch, and push again. Force-pushing shared branches rewrites history other people depend on and is the one sync habit that reliably causes team-wide damage.</p>
+
+    <h2>Undoing Mistakes: The Section Everyone Actually Came For</h2>
+    <p>Git's reputation for being unforgiving is mostly undeserved — committed work is remarkably hard to lose — but the undo commands differ sharply in what they destroy, so choose by intent. To <strong>undo the last commit but keep the changes</strong>, run <code>git reset --soft HEAD~1</code>: the branch pointer steps back one commit and everything from that commit returns to the staging area, untouched. The mixed default, <code>git reset HEAD~1</code>, keeps the changes too but unstages them. The dangerous sibling is <code>git reset --hard HEAD~1</code>, which deletes the commit <em>and</em> discards its changes from your files; use it only when the work itself is worthless. To <strong>unstage a file</strong> without touching its contents, <code>git restore --staged file</code> moves it out of the index. To <strong>discard uncommitted edits</strong> in a file, <code>git restore file</code> returns it to the last committed version — those edits are gone, so read the diff first. For commits that have already been pushed and shared, do not rewrite them at all: <code>git revert commit</code> creates a new commit that applies the inverse changes, cancelling the old one in a way that is safe for everyone. And when something seems truly lost, <code>git reflog</code> lists every position your HEAD has occupied, letting you recover commits that no branch points to anymore. The golden rule: work that was committed can almost always be recovered; work that was never committed and gets discarded usually cannot.</p>
+
+    <h2>Stashing Half-Finished Work and Tagging Releases</h2>
+    <p>The stash is Git's junk drawer, in the best sense. <code>git stash</code> sweeps uncommitted changes off your working directory and restores a clean tree, so you can switch branches, pull updates, or test something quickly. <code>git stash push -m "note"</code> labels the entry so a growing list stays readable, <code>git stash list</code> shows what you have parked, and <code>git stash pop</code> reapplies the newest entry and removes it. Prefer <code>git stash apply</code> when you want the safety of keeping the parked copy until you have confirmed the reapplied version works. Stashes are for interruptions measured in minutes or hours; anything longer deserves a real work-in-progress commit on a named branch, where it is visible, backed up by pushes, and impossible to forget. Tags serve the opposite purpose — permanence. A tag like <code>v1.0.0</code> marks one commit as a release milestone forever. Lightweight tags are just labels, while annotated tags made with <code>git tag -a v1.0.0 -m "message"</code> store their own message and author, and are the right choice for anything you ship. Tags are not pushed automatically; send them deliberately with <code>git push origin v1.0.0</code> or <code>git push origin --tags</code>.</p>
+
+    <h2>A Complete Daily Workflow, Start to Finish</h2>
+    <p>Watch how the pieces combine on an ordinary day. You arrive and run <code>git status</code> to confirm a clean tree, then <code>git pull</code> on <code>main</code> to collect your team's overnight work. You create a workspace with <code>git checkout -b fix/login-redirect</code> and start editing. Midway, an urgent bug report lands: <code>git stash push -m "login wip"</code>, switch to <code>main</code>, branch a hotfix, fix, commit, merge, push — then return to your branch and <code>git stash pop</code> to resume exactly where you left off. You stage deliberately with <code>git add</code>, review <code>git diff --staged</code>, and commit with a message that explains the <em>why</em>, not just the what. A quick <code>git log --oneline --graph</code> shows a tidy, readable history. You push with <code>git push -u origin fix/login-redirect</code>, open the pull request, and after it merges you delete the branch locally. Twelve commands, give or take — that is the entire daily repertoire for most developers, and every one of them is on this page.</p>
+
+    <h2>Habits That Make Every Command Safer</h2>
+    <ul>
+      <li><strong>Ask Git first.</strong> <code>git help command</code> and any command's <code>--help</code> flag open the built-in manual; <code>git status</code> itself suggests the correct next command surprisingly often.</li>
+      <li><strong>Prefer the reversible option.</strong> Fetch before pulling, apply before popping a stash, revert before resetting shared history. The extra ten seconds is cheap insurance.</li>
+      <li><strong>Commit small and often.</strong> Small commits make every undo command surgical instead of catastrophic, and they make reviews, bisects, and cherry-picks painless.</li>
+      <li><strong>Write messages for your future self.</strong> "Fix redirect loop after OAuth callback" will mean something in six months; "fix bug" will not.</li>
+      <li><strong>Create aliases for your top five.</strong> A personal alias like <code>git st</code> for status or <code>git lg</code> for a graph log saves thousands of keystrokes a year — but learn the full command first, so other machines never slow you down.</li>
+    </ul>
+    <p>Git rewards understanding a small core deeply far more than memorising a large surface shallowly. Keep this page bookmarked for the flags, use the builders instead of typing placeholders from memory, and let the undo panel lower your heart rate the next time a commit goes out wrong. The commands will quietly become muscle memory — and on the day they do not, you will know exactly where to look.</p>
+  </article>
+
+  <!-- FAQ -->
+  <section aria-label="Frequently asked questions" class="py-10">
+    <h2 class="font-disp font-bold text-2xl text-ink mb-5">Frequently asked questions</h2>
+    <div class="space-y-3">
+      <details class="faq p-5"><summary class="font-semibold text-ink">How do I undo my last Git commit without losing my changes?</summary><p class="mt-2.5 text-body2 leading-relaxed">Run <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git reset --soft HEAD~1</code>. This moves your branch pointer back one commit but keeps every change staged, exactly as it was before you committed, so you can edit files and commit again. If you want the changes kept but unstaged, use <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git reset HEAD~1</code> instead. Avoid <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">--hard</code> unless you truly want to throw the changes away.</p></details>
+      <details class="faq p-5"><summary class="font-semibold text-ink">What is the difference between git fetch and git pull?</summary><p class="mt-2.5 text-body2 leading-relaxed"><code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git fetch</code> downloads new commits, branches and tags from the remote but does not touch your working files or current branch, so it is always safe to run. <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git pull</code> is fetch plus an immediate merge (or rebase, if configured) into your current branch, which can create merge conflicts. When you want to inspect what changed before integrating it, fetch first, review with <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git log</code>, then merge.</p></details>
+      <details class="faq p-5"><summary class="font-semibold text-ink">How do I create a new branch and switch to it in one command?</summary><p class="mt-2.5 text-body2 leading-relaxed">Use <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git checkout -b branch-name</code>, or the newer dedicated command <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git switch -c branch-name</code>. Both create the branch from your current commit and move you onto it immediately. To create a branch without switching, run <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git branch branch-name</code>, then switch later with <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git switch branch-name</code>. The branch builder above assembles either form for you.</p></details>
+      <details class="faq p-5"><summary class="font-semibold text-ink">How do I unstage a file I added by mistake?</summary><p class="mt-2.5 text-body2 leading-relaxed">Run <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git restore --staged file-name</code>. This removes the file from the staging area (the index) but keeps your edits in the working directory untouched. On older Git versions the equivalent is <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git reset HEAD file-name</code>. Your changes are never deleted by unstaging.</p></details>
+      <details class="faq p-5"><summary class="font-semibold text-ink">What does git stash do, and when should I use it?</summary><p class="mt-2.5 text-body2 leading-relaxed"><code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git stash</code> shelves your uncommitted changes and returns your working directory to the last commit, so you can switch branches or pull updates on a clean tree. Later, <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git stash pop</code> reapplies the most recent stash and removes it from the list, while <code class="font-mono bg-cream px-1.5 py-0.5 rounded text-emberdeep text-sm">git stash apply</code> reapplies it but keeps the copy. Use it for quick context switches; for work lasting days, a work-in-progress commit on a branch is safer.</p></details>
+      <details class="faq p-5"><summary class="font-semibold text-ink">Is GitCompass free, and does it run commands on my computer?</summary><p class="mt-2.5 text-body2 leading-relaxed">Yes — GitCompass is completely free with unlimited usage and no sign-up. It runs entirely in your browser: it only builds and displays commands for you to copy. Nothing is executed on your machine and nothing is uploaded, so you always stay in control of your repository.</p></details>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/vimcheat/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Vim Cheat Sheet: Searchable Commands by Mode</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/curlsmith/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CurlSmith</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gridgencss/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GridGenCSS</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/barforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BarForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/buttongen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ButtonForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/colorpalettepro/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PalettePro</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cronhuman/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CronHuman</a></li></ul></section>
+<footer class="bg-cream border-t-2 border-line mt-2">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-9">
+    <div class="flex items-center gap-2.5 mb-3">
+      <span class="w-8 h-8 rounded-lg bg-ember text-white grid place-items-center" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 8.6v6.8M18 10.6c0 4.5-6.5 2.4-9.5 4.6"/></svg>
+      </span>
+      <span class="font-disp font-bold text-lg text-ink">Git<span class="text-ember">Compass</span></span>
+    </div>
+    <p class="text-body2 text-sm leading-relaxed max-w-xl mb-4">GitCompass is a free git command builder and cheat sheet that starts from the job you want to do — not the flag you forgot — and hands you the exact command, explained in plain English and ready to copy.</p>
+    <nav class="flex gap-5 text-sm font-semibold mb-5">
+      <a href="https://fixoraa.tech" class="text-emberdark hover:text-ember">Home</a>
+      <a href="https://fixoraa.tech" class="text-emberdark hover:text-ember">More Tools</a>
+      <a href="https://dev.fixoraa.tech/gitcommands/" class="text-emberdark hover:text-ember">Git Commands</a>
+    </nav>
+    <p class="text-sm text-body2 border-t border-line pt-4">Made by <a href="https://fixoraa.tech" class="font-semibold text-emberdark underline underline-offset-2">Fixoraa</a> · Free forever · No sign-up, no watermark</p>
+  </div>
+</footer>
+
+<script>
+var CATEGORIES = [
+  {id:'setup', label:'Start a repo', sub:'Init, clone & identity', intro:'Every project starts one of two ways: create a repository here, or copy one from a server. Set your identity once per machine, then let git status become your best friend.'},
+  {id:'stage', label:'Stage & commit', sub:'Add, diff & commit', intro:'A commit is a curated snapshot, and the staging area is where you curate it. Stage deliberately, read the staged diff, then commit with a message that explains the why.'},
+  {id:'branch', label:'Branch & merge', sub:'Create, switch & combine', intro:'Branches are just movable labels on commits, so they cost almost nothing. Branch for every feature and fix, merge when done, delete when merged.'},
+  {id:'sync', label:'Sync with remote', sub:'Fetch, pull & push', intro:'Fetch only downloads and never touches your files. Pull downloads and merges. Push uploads. Keeping those three verbs separate prevents almost every remote surprise.'},
+  {id:'undo', label:'Undo & fix mistakes', sub:'Reset, restore & revert', intro:'Choose your rescue by what it keeps and what it destroys. Soft resets keep everything, hard resets discard, and revert is the only undo that is safe for commits you have already shared.'},
+  {id:'stash', label:'Stash', sub:'Park work, resume later', intro:'Park half-finished work in seconds when something urgent interrupts you, then bring it back exactly as you left it. For interruptions of minutes or hours — not days.'},
+  {id:'tags', label:'Tags & releases', sub:'Mark the versions', intro:'Tags pin a permanent name to one commit, usually a release. Annotated tags carry their own message and are the right choice for anything you ship.'},
+  {id:'history', label:'Inspect history', sub:'Log, blame & reflog', intro:'Your history is a searchable record of every decision. Read it with the log, trace a line with blame, and recover supposedly lost commits with the reflog.'}
+];
+
+var COMMANDS = [
+  // Start a repo
+  {c:'setup', t:'Initialise a new repository', cmd:'git init', d:'Turns the current folder into a Git repository by creating the hidden .git directory that stores the whole history.', ex:'git init my-app — creates the folder and initialises inside it'},
+  {c:'setup', t:'Clone an existing repository', cmd:'git clone <repository-url>', d:'Downloads a full copy of a remote repository, including its entire history, and connects it back to the source as origin.', ex:'git clone https://github.com/octocat/hello-world.git'},
+  {c:'setup', t:'Set your author name', cmd:'git config --global user.name "Your Name"', d:'Sets the name stamped on every commit you make on this machine. Do this once, right after installing Git.', ex:'git config --global user.name "Ada Lovelace"'},
+  {c:'setup', t:'Set your author email', cmd:'git config --global user.email "you@example.com"', d:'Sets the email stamped on your commits. Hosting platforms use it to connect commits to your account, so match your account email.', ex:'git config --global user.email "ada@example.com"'},
+  {c:'setup', t:'Check the state of your work', cmd:'git status', d:'Shows your current branch, what is staged, what is modified, and what Git suggests next. The most useful diagnostic in all of Git — run it constantly.', ex:'Also try: git status -sb for a compact one-line-per-file view'},
+  // Stage & commit
+  {c:'stage', t:'Stage one file', cmd:'git add <file>', d:'Moves one file\u2019s changes into the staging area, ready to be included in the next commit.', ex:'git add src/login.js'},
+  {c:'stage', t:'Stage everything', cmd:'git add .', d:'Stages every new and modified file under the current directory. Convenient, but check git status first so nothing sneaks in.', ex:'Run git status before and after to see exactly what changed state'},
+  {c:'stage', t:'Stage changes interactively, hunk by hunk', cmd:'git add -p', d:'Walks you through each chunk of change and asks whether to stage it. Perfect when one file contains two separate fixes.', ex:'Answer y to stage a hunk, n to skip it, s to split it smaller'},
+  {c:'stage', t:'Commit staged changes with a message', cmd:'git commit -m "your message"', d:'Records everything in the staging area as a permanent snapshot with your explanation attached.', ex:'git commit -m "Fix login redirect loop after OAuth callback"'},
+  {c:'stage', t:'Stage tracked files and commit in one step', cmd:'git commit -am "your message"', d:'Stages every already-tracked, modified file and commits immediately. Fast, but brand-new untracked files are not included.', ex:'git commit -am "Bump footer year and fix typo"'},
+  {c:'stage', t:'See unstaged changes', cmd:'git diff', d:'Shows line-by-line changes you have made but not yet staged. Your pre-flight check before adding anything.', ex:'Removed lines start with -, added lines with +'},
+  {c:'stage', t:'See exactly what will be committed', cmd:'git diff --staged', d:'Previews the staged snapshot line by line. Read this before every commit and you will catch stray debug output and half-edits early.', ex:'Nothing shows? Nothing is staged yet — that is the answer too'},
+  {c:'stage', t:'Fix the last commit\u2019s message', cmd:'git commit --amend -m "new message"', d:'Rewrites your most recent commit with a corrected message. Only amend commits you have not pushed yet.', ex:'git commit --amend -m "Fix login redirect (the actual cause)"'},
+  {c:'stage', t:'Add a forgotten file to the last commit', cmd:'git commit --amend --no-edit', d:'Folds currently staged changes into the previous commit while keeping its message. Stage the forgotten file first, then run this.', ex:'git add forgotten.js && git commit --amend --no-edit'},
+  // Branch & merge
+  {c:'branch', t:'List branches', cmd:'git branch', d:'Lists your local branches and marks the one you are on with an asterisk.', ex:'Add -a to also see remote-tracking branches'},
+  {c:'branch', t:'Create a branch (stay where you are)', cmd:'git branch <branch-name>', d:'Creates a new branch pointing at your current commit, without switching to it.', ex:'git branch experiment/dark-mode'},
+  {c:'branch', t:'Switch to an existing branch', cmd:'git switch <branch-name>', d:'Moves you onto an existing branch and updates your working files to match it. The modern, focused replacement for checkout.', ex:'git switch main'},
+  {c:'branch', t:'Create a branch and switch to it', cmd:'git checkout -b <branch-name>', d:'The classic one-step move: creates the branch from your current commit and switches to it immediately. The modern spelling is git switch -c <branch-name>.', ex:'git checkout -b fix/login — try it in the branch builder above'},
+  {c:'branch', t:'Merge a branch into your current one', cmd:'git merge <branch-name>', d:'Combines the named branch\u2019s history into the branch you are standing on. Switch to the receiving branch first.', ex:'git switch main && git merge fix/login'},
+  {c:'branch', t:'Abort a merge with conflicts', cmd:'git merge --abort', d:'Cancels an in-progress merge and restores your files to exactly how they were before it started. The safe ejector seat.', ex:'Use it when a conflict looks bigger than expected and you want a fresh plan'},
+  {c:'branch', t:'Delete a merged branch', cmd:'git branch -d <branch-name>', d:'Deletes a local branch. Git protects you here: it refuses if the branch contains work that has not been merged anywhere.', ex:'git branch -d fix/login'},
+  {c:'branch', t:'Force-delete a branch, merged or not', cmd:'git branch -D <branch-name>', d:'Deletes a branch even if it holds unmerged commits. Those commits become hard to find, so be certain before using the capital D.', ex:'git branch -D experiment/failed-idea'},
+  // Sync with remote
+  {c:'sync', t:'List your remotes', cmd:'git remote -v', d:'Shows the names and URLs Git uses to fetch from and push to. A cloned repo always has at least origin.', ex:'Two lines per remote: one (fetch), one (push)'},
+  {c:'sync', t:'Connect a local repo to a remote', cmd:'git remote add origin <repository-url>', d:'Registers a server repository under the name origin, so you can push a locally-created project for the first time.', ex:'git remote add origin https://github.com/you/project.git'},
+  {c:'sync', t:'Download remote changes (touch nothing)', cmd:'git fetch', d:'Downloads new commits, branches and tags and updates your view of the remote — without changing your files or current branch. Always safe.', ex:'Follow with git log origin/main to inspect what arrived'},
+  {c:'sync', t:'Download and merge remote changes', cmd:'git pull', d:'Fetches, then immediately merges the remote version of your current branch into it. Fast, but be ready for possible conflicts.', ex:'Equivalent to git fetch && git merge on your tracked branch'},
+  {c:'sync', t:'Pull with a tidy, linear history', cmd:'git pull --rebase', d:'Fetches, then replays your local commits on top of the remote ones instead of merging. Keeps history straight; avoid on shared branches.', ex:'Many teams set this as default: git config --global pull.rebase true'},
+  {c:'sync', t:'Upload your commits', cmd:'git push', d:'Sends your committed work on the current branch to its tracked remote branch. Untracked new branches need the -u form below first.', ex:'Only commits travel — uncommitted edits stay home'},
+  {c:'sync', t:'Push a new branch and link it', cmd:'git push -u origin <branch-name>', d:'Pushes a branch for the first time and remembers the pairing, so future pushes and pulls on it need no arguments.', ex:'git push -u origin fix/login'},
+  {c:'sync', t:'Delete a branch on the remote', cmd:'git push origin --delete <branch-name>', d:'Removes a branch from the server once its work is merged, keeping the remote list clean for your team.', ex:'git push origin --delete fix/login'},
+  // Undo & fix mistakes
+  {c:'undo', t:'Undo last commit (keep changes)', cmd:'git reset --soft HEAD~1', d:'Steps the branch back one commit and leaves all of its changes staged, ready to edit and re-commit. The most searched rescue in Git — and a gentle one.', ex:'HEAD~1 means "one commit before the current one"'},
+  {c:'undo', t:'Undo last commit (keep changes, unstaged)', cmd:'git reset HEAD~1', d:'The default mixed reset: steps back one commit and keeps the changes in your files, but removes them from the staging area.', ex:'Use when you want to re-pick what goes into the commit'},
+  {c:'undo', t:'Undo last commit and discard its changes', cmd:'git reset --hard HEAD~1', d:'Steps back one commit AND deletes its changes from your files. Gone means gone — only run this when the work itself is worthless.', ex:'Uncommitted edits in other files are wiped too. Pause before pressing enter'},
+  {c:'undo', t:'Unstage a file', cmd:'git restore --staged <file>', d:'Removes a file from the staging area while leaving its contents completely untouched. Unstaging never deletes work.', ex:'git restore --staged .env — the classic "oops, not that one"'},
+  {c:'undo', t:'Discard uncommitted changes in a file', cmd:'git restore <file>', d:'Returns a file to its last committed version, throwing away your uncommitted edits. Those edits cannot be recovered — read git diff first.', ex:'git restore src/login.js'},
+  {c:'undo', t:'Undo a pushed commit safely', cmd:'git revert <commit>', d:'Creates a brand-new commit that applies the exact inverse of an earlier one. History is preserved, teammates are unaffected — the only undo for shared branches.', ex:'git revert HEAD undoes the latest commit'},
+  {c:'undo', t:'Delete untracked files and folders', cmd:'git clean -fd', d:'Removes files Git is not tracking — build output, scratch files, stray folders. Preview first with git clean -nd, because deleted untracked files are unrecoverable.', ex:'git clean -nd lists what WOULD be deleted, deleting nothing'},
+  // Stash
+  {c:'stash', t:'Stash your uncommitted changes', cmd:'git stash', d:'Shelves all uncommitted changes and returns your working directory to the last commit, so you can switch context on a clean tree.', ex:'Untracked files stay behind unless you add -u'},
+  {c:'stash', t:'Stash with a label you will recognise later', cmd:'git stash push -m "wip: login form"', d:'Parks your changes with a note attached. When the list grows, labels are the difference between confidence and archaeology.', ex:'git stash push -m "half-done export, resumes Friday"'},
+  {c:'stash', t:'List everything you have stashed', cmd:'git stash list', d:'Shows your parked work, newest first, each with an index like stash@{0}. Check here before assuming work is lost.', ex:'Pair with git stash show -p stash@{0} to preview one entry'},
+  {c:'stash', t:'Restore the latest stash and remove it', cmd:'git stash pop', d:'Reapplies your most recent parked changes to the current branch and drops the entry from the list. The everyday way back to interrupted work.', ex:'Conflicts are possible if the branch moved meanwhile — resolve like a merge'},
+  {c:'stash', t:'Restore a stash but keep a copy', cmd:'git stash apply', d:'Reapplies a stash entry without removing it from the list. The cautious option: confirm the result works, then drop the entry yourself.', ex:'git stash apply stash@{1} targets a specific entry'},
+  {c:'stash', t:'Delete one stash entry', cmd:'git stash drop', d:'Removes an entry from the list without applying it. With no index it removes the newest; name one to remove a specific entry.', ex:'git stash drop stash@{0} — or git stash clear to empty the whole list'},
+  // Tags
+  {c:'tags', t:'List tags', cmd:'git tag', d:'Lists every tag in the repository — the permanent markers, usually release versions.', ex:'git tag -l "v1.*" filters to the v1 release line'},
+  {c:'tags', t:'Tag the current commit (lightweight)', cmd:'git tag v1.0.0', d:'Pins a simple name onto the commit you are standing on. Fine for private markers and local milestones.', ex:'git tag v0.9.0-beta'},
+  {c:'tags', t:'Create an annotated release tag', cmd:'git tag -a v1.0.0 -m "Release 1.0"', d:'Creates a tag with its own message, author and date — a real object in history. The right choice for anything you ship publicly.', ex:'git tag -a v2.1.0 -m "Release 2.1: faster exports"'},
+  {c:'tags', t:'Push one tag to the remote', cmd:'git push origin v1.0.0', d:'Tags are never pushed automatically with branches. Send a release tag deliberately so it appears for your whole team.', ex:'Release tools often watch for pushed tags to start a build'},
+  {c:'tags', t:'Push all tags at once', cmd:'git push origin --tags', d:'Uploads every local tag that the remote does not have yet. Handy after a tagging session; deliberate, not automatic.', ex:'Check git tag first so no scratch tags ride along'},
+  {c:'tags', t:'Delete a local tag', cmd:'git tag -d v1.0.0', d:'Removes a tag from your machine. To remove it from the server too, follow with git push origin --delete v1.0.0.', ex:'Deleting a tag never deletes the commit it pointed at'},
+  // Inspect history
+  {c:'history', t:'View commit history', cmd:'git log', d:'Shows the commits on your current branch, newest first, with author, date and full message. Press q to exit the pager.', ex:'git log -5 shows only the latest five'},
+  {c:'history', t:'See the whole project as a graph', cmd:'git log --oneline --graph --decorate --all', d:'Draws a compact map of every branch and merge, one line per commit. The single best command for understanding a repository\u2019s shape.', ex:'Many developers alias this to git lg'},
+  {c:'history', t:'Inspect one commit in full', cmd:'git show <commit>', d:'Displays a commit\u2019s message and its complete diff. Also works for tags, and with a file path shows that file at that commit.', ex:'git show HEAD~2 — the commit two steps back'},
+  {c:'history', t:'See who last touched each line', cmd:'git blame <file>', d:'Annotates every line of a file with the commit, author and date that last changed it. For understanding context, not for pointing fingers.', ex:'git blame src/login.js, then git show the hash you find'},
+  {c:'history', t:'Recover "lost" commits', cmd:'git reflog', d:'Lists every position HEAD has occupied — commits, resets, checkouts — including commits no branch points to. Your recovery net when work seems to vanish.', ex:'Find the hash, then git branch rescue <hash> pins it safely'}
+];
+
+var UNDO_TASKS = [
+  {id:'undo-commit-keep', t:'Undo last commit — keep the changes', cmd:'git reset --soft HEAD~1', d:'Steps back one commit and leaves everything staged, ready to re-commit. Nothing is lost.', danger:false},
+  {id:'unstage-file', t:'Unstage a file', cmd:'git restore --staged <file>', d:'Removes the file from the staging area. Your edits stay exactly as they are.', danger:false},
+  {id:'discard-file-changes', t:'Discard changes in a file', cmd:'git restore <file>', d:'Throws away uncommitted edits and returns the file to its last committed state. Those edits cannot be recovered — check git diff first.', danger:true},
+  {id:'undo-pushed-commit', t:'Undo a commit you already pushed', cmd:'git revert HEAD', d:'Creates a new commit that cancels the last one. Safe for shared branches, because no history is rewritten.', danger:false}
+];
+
+function catLabel(id){ for (var i=0;i<CATEGORIES.length;i++){ if (CATEGORIES[i].id===id) return CATEGORIES[i].label; } return id; }
+function commandForTask(id){ for (var i=0;i<UNDO_TASKS.length;i++){ if (UNDO_TASKS[i].id===id) return UNDO_TASKS[i].cmd; } for (var j=0;j<COMMANDS.length;j++){ if (COMMANDS[j].t.toLowerCase().indexOf('undo last commit (keep changes)')>-1) return COMMANDS[j].cmd; } return ''; }
+function filterCommands(q){ q=(q||'').trim().toLowerCase(); if(!q) return COMMANDS.slice(); var words=q.split(/\s+/); return COMMANDS.filter(function(x){ var hay=(x.t+' '+x.cmd+' '+x.d+' '+(x.ex||'')+' '+catLabel(x.c)).toLowerCase(); return words.every(function(w){ return hay.indexOf(w)>-1; }); }); }
+function cleanMsg(m){ return (m||'').trim().replace(/"/g,'') || 'describe your change'; }
+function buildCommitCommand(msg, mode, amend){ var raw=(msg||'').trim(); var m=cleanMsg(msg); if (amend){ return raw ? 'git commit --amend -m "'+m+'"' : 'git commit --amend --no-edit'; } if (mode==='all') return 'git add . && git commit -m "'+m+'"'; if (mode==='tracked') return 'git commit -am "'+m+'"'; return 'git commit -m "'+m+'"'; }
+function cleanBranch(n){ return (n||'').trim().replace(/\s+/g,'-') || 'my-new-branch'; }
+function buildBranchCommand(name, switchNow, base){ var n=cleanBranch(name); var b=(base||'').trim().replace(/\s+/g,'-'); if (switchNow) return 'git checkout -b '+n+(b?' '+b:''); return 'git branch '+n+(b?' '+b:''); }
+function buildBranchAlt(name, switchNow, base){ var n=cleanBranch(name); var b=(base||'').trim().replace(/\s+/g,'-'); if (switchNow) return 'git switch -c '+n+(b?' '+b:''); return 'git switch '+n; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function cardHTML(x, gi){
+  return '<div class="term flex flex-col">'
+    + '<div class="term-bar"><span class="dot bg-[#F97316]"></span><span class="dot bg-[#FBBF24]"></span><span class="dot bg-[#84CC16]"></span><span class="ml-2 font-mono text-[11px] font-bold text-emberdeep uppercase tracking-wide">'+esc(catLabel(x.c))+'</span></div>'
+    + '<div class="term-code"><span class="dollar">$</span> '+esc(x.cmd)+'</div>'
+    + '<div class="bg-white px-4 py-3.5 flex-1 flex flex-col">'
+    + '<h3 class="font-semibold text-ink text-[0.95rem] leading-snug">'+esc(x.t)+'</h3>'
+    + '<p class="text-sm text-body2 leading-relaxed mt-1.5 flex-1">'+esc(x.d)+'</p>'
+    + (x.ex ? '<p class="font-mono text-[0.72rem] text-emberdeep bg-cream rounded-lg px-2.5 py-1.5 mt-3 leading-relaxed">'+esc(x.ex)+'</p>' : '')
+    + '<button type="button" data-gi="'+gi+'" class="copy-cmd mt-3.5 self-start bg-ember text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-emberdark transition">Copy command</button>'
+    + '</div></div>';
+}
+
+function copyText(text, btn){
+  function done(){ if(btn){ var old=btn.textContent; btn.textContent='Copied ✓'; setTimeout(function(){ btn.textContent=old; },1600); } }
+  if (typeof navigator!=='undefined' && navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done, done); }
+  else if (typeof document!=='undefined'){ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); done(); }
+}
+
+if (typeof document !== 'undefined'){
+  var activeCat = 'setup', libCat = 'all';
+
+  function renderRail(){
+    var rail = document.getElementById('catRail'); if(!rail) return;
+    rail.innerHTML = CATEGORIES.map(function(cat){
+      var n = COMMANDS.filter(function(x){ return x.c===cat.id; }).length;
+      return '<button type="button" role="tab" data-cat="'+cat.id+'" class="rail-btn shrink-0 lg:shrink bg-white border-2 border-line rounded-2xl px-4 py-3 '+(cat.id===activeCat?'active':'')+'">'
+        + '<span class="block font-disp font-bold text-[0.98rem] leading-tight">'+esc(cat.label)+'</span>'
+        + '<span class="rail-sub block text-xs text-muted mt-0.5">'+esc(cat.sub)+' · '+n+' commands</span></button>';
+    }).join('');
+  }
+  function selectCat(id){
+    activeCat = id; renderRail();
+    var cat = CATEGORIES.filter(function(c){ return c.id===id; })[0];
+    document.getElementById('deckTitle').textContent = 'terminal — ' + cat.label.toLowerCase();
+    document.getElementById('deckIntro').textContent = cat.intro;
+    document.getElementById('taskResults').innerHTML = COMMANDS.map(function(x, gi){ return x.c===id ? cardHTML(x, gi) : ''; }).join('');
+  }
+  function renderUndo(){
+    var grid = document.getElementById('undoGrid'); if(!grid) return;
+    grid.innerHTML = UNDO_TASKS.map(function(u, i){
+      return '<div class="bg-white rounded-2xl p-4 flex flex-col">'
+        + '<div class="flex items-center gap-2 mb-2"><h3 class="font-semibold text-ink text-[0.95rem] flex-1">'+esc(u.t)+'</h3>' + (u.danger ? '<span class="text-[10px] font-bold uppercase tracking-wide bg-red-100 text-red-800 px-2 py-1 rounded-full">Deletes edits</span>' : '<span class="text-[10px] font-bold uppercase tracking-wide bg-lime-100 text-lime-800 px-2 py-1 rounded-full">Safe</span>') + '</div>'
+        + '<div class="font-mono text-sm bg-cream text-codeink rounded-xl px-3 py-2.5 mb-2"><span class="text-ember font-bold">$</span> '+esc(u.cmd)+'</div>'
+        + '<p class="text-sm text-body2 leading-relaxed flex-1">'+esc(u.d)+'</p>'
+        + '<button type="button" data-ui="'+i+'" class="copy-undo mt-3 self-start bg-ink text-white text-xs font-bold px-4 py-2 rounded-full hover:bg-emberdeep transition">Copy rescue command</button></div>';
+    }).join('');
+  }
+  function renderChips(){
+    var box = document.getElementById('libChips'); if(!box) return;
+    var all = [{id:'all', label:'All jobs'}].concat(CATEGORIES);
+    box.innerHTML = all.map(function(c){ return '<button type="button" data-chip="'+c.id+'" class="chip-btn bg-white border-2 border-line text-sm font-semibold text-body2 px-3.5 py-1.5 rounded-full hover:border-ember transition '+(libCat===c.id?'active':'')+'">'+esc(c.label)+'</button>'; }).join('');
+  }
+  function renderLibrary(){
+    var q = (document.getElementById('libSearch').value || '');
+    var list = filterCommands(q).filter(function(x){ return libCat==='all' || x.c===libCat; });
+    document.getElementById('libCount').textContent = 'Showing ' + list.length + ' of ' + COMMANDS.length + ' commands';
+    document.getElementById('libGrid').innerHTML = list.map(function(x){ return cardHTML(x, COMMANDS.indexOf(x)); }).join('');
+    document.getElementById('libEmpty').classList.toggle('hidden', list.length>0);
+    renderChips();
+  }
+  function updateWizards(){
+    var msg = document.getElementById('wizMsg').value;
+    var mode = document.getElementById('wizMode').value;
+    var amend = document.getElementById('wizAmend').checked;
+    document.getElementById('wizCommitOut').textContent = buildCommitCommand(msg, mode, amend);
+    var bn = document.getElementById('wizBranch').value;
+    var sw = document.getElementById('wizSwitch').checked;
+    var base = document.getElementById('wizBase').value;
+    document.getElementById('wizBranchOut').textContent = buildBranchCommand(bn, sw, base);
+    var alt = document.getElementById('wizBranchAlt');
+    if (sw){ alt.style.display='block'; alt.textContent = 'Modern spelling: ' + buildBranchAlt(bn, sw, base); } else { alt.style.display='none'; }
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    selectCat('setup'); renderUndo(); renderLibrary(); updateWizards();
+    document.getElementById('catRail').addEventListener('click', function(e){ var b=e.target.closest('[data-cat]'); if(b) selectCat(b.getAttribute('data-cat')); });
+    document.getElementById('libChips').addEventListener('click', function(e){ var b=e.target.closest('[data-chip]'); if(b){ libCat=b.getAttribute('data-chip'); renderLibrary(); } });
+    document.getElementById('libSearch').addEventListener('input', renderLibrary);
+    var hero = document.getElementById('heroSearch');
+    hero.addEventListener('input', function(){ document.getElementById('libSearch').value = hero.value; renderLibrary(); });
+    hero.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('library').scrollIntoView({behavior:'smooth'}); } });
+    ['wizMsg','wizMode','wizAmend','wizBranch','wizBase','wizSwitch'].forEach(function(id){ var el=document.getElementById(id); el.addEventListener('input', updateWizards); el.addEventListener('change', updateWizards); });
+    document.addEventListener('click', function(e){
+      var c = e.target.closest('.copy-cmd'); if (c){ copyText(COMMANDS[parseInt(c.getAttribute('data-gi'),10)].cmd, c); return; }
+      var u = e.target.closest('.copy-undo'); if (u){ copyText(UNDO_TASKS[parseInt(u.getAttribute('data-ui'),10)].cmd, u); return; }
+      var t = e.target.closest('.copy-btn'); if (t){ var el=document.getElementById(t.getAttribute('data-copy-target')); if(el) copyText(el.textContent, t); }
+    });
+  });
+}
+</script>
+</body>
+</html>

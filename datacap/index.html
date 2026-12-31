@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Cap Calculator: Days Until Your Data Runs Out</title>
+<meta name="description" content="Find how long your data lasts: enter your monthly cap and daily use to get days until the cap and leftover data.">
+<link rel="canonical" href="https://dev.fixoraa.tech/datacap/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Data Cap Calculator: Days Until Your Data Runs Out">
+<meta property="og:description" content="Find how long your data lasts: enter your monthly cap and daily use to get days until the cap and leftover data.">
+<meta property="og:url" content="https://dev.fixoraa.tech/datacap/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:wght@400;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "DataCap",
+      "url": "https://dev.fixoraa.tech/datacap/",
+      "applicationCategory": "Digital",
+      "operatingSystem": "Web",
+      "description": "Find how long your data lasts: enter your monthly cap and daily use to get days until the cap and leftover data.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What counts toward my data cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Streaming, downloads, video calls, updates, and browsing all count. WiFi use at home usually does not count against a mobile cap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why round days down instead of up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A partial day still needs data, so whole days are the honest measure. The leftover figure shows what remains after those full days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My usage varies a lot day to day. What should I enter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a weekly average: add seven real days of use and divide by seven. That smooths heavy and quiet days into a realistic forecast."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when I hit the cap?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the provider: speeds may drop, extra data may be charged, or data may stop until the next cycle. Check your plan terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I stretch data to the end of the month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, by lowering video quality, deferring downloads to WiFi, and turning off automatic updates on mobile data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the planner track my billing cycle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, it forecasts days from today at your average use. Compare that number with the days left in your billing cycle."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FDF2F8; --surface:#FFFFFF; --accent:#9D174D; --accent-ink:#FFFFFF;
+  --ink:#500724; --muted:#3F3F46; --line:#FBCFE8;
+  --display:'DM Serif Display',serif; --body:'Work Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+.tool-stack{border-radius:8px;border-width:2px;background:var(--surface);border:1px solid var(--line);padding:1.6rem;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.tool-stack h1{font-family:var(--display);font-size:1.8rem;line-height:1.15;margin-bottom:.5rem}
+.tool-stack .sub{color:var(--muted);margin-bottom:1.1rem}
+.fld{margin-bottom:.9rem}
+.fld label{display:block;font-weight:700;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:46px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{border-radius:6px;padding:.5rem 1rem;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;min-height:40px}
+.btn{border-radius:6px;background:var(--accent);color:var(--accent-ink);border:none;padding:.9rem 1.8rem;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px}
+.btn2{border-radius:6px;background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:.6rem 1.2rem;font-weight:700;cursor:pointer;min-height:44px}
+.result{border-radius:8px;border-top:4px solid var(--accent);margin-top:1.1rem;background:var(--bg);padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+.note{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.tool-stack{border-radius:8px;border-width:2px;padding:1rem}.tool-stack h1{font-size:1.45rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Data Cap Calculator: Days Until Your Data Runs Out">
+<meta name="twitter:description" content="Find how long your data lasts: enter your monthly cap and daily use to get days until the cap and leftover data.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Data Cap Calculator: Days Until Your Data Runs Out", "item": "https://dev.fixoraa.tech/datacap/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="DataCap home">
+      <span class="fx-logo-tile" aria-hidden="true">📊</span>
+      <span class="fx-brand">DataCap</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-datacap-meter" aria-label="DataCap tool">
+<div class="tool-stack"><h1>Data Cap Calculator</h1><p class="sub">DataCap turns a monthly cap and daily use into the number of days the allowance lasts, plus what is left over.</p>
+<div class="presets"><button type="button" data-preset="cap:100,daily:3">100 GB cap, 3 GB a day</button><button type="button" data-preset="cap:50,daily:2">50 GB cap, 2 GB a day</button><button type="button" data-preset="cap:200,daily:7">200 GB cap, 7 GB a day</button></div>
+<div class="fld"><label for="cap">Monthly data cap (GB)</label><input id="cap" type="number" value="100" min="0"></div>
+<div class="fld"><label for="daily">Daily data use (GB)</label><input id="daily" type="number" value="3" min="0"></div>
+<div><button class="btn" id="calcBtn" type="button">Calculate</button></div>
+<div class="result" id="res" aria-live="polite">Enter your numbers to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p><p class="note">Tip: try a preset first, then adjust one number at a time to see how the result moves.</p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why DataCap matters in everyday life</h2>
+<p>A data cap only hurts when it runs out early, and it runs out early precisely because daily use feels small in isolation. Three gigabytes a day sounds modest until it is multiplied across a month, and by the time the warning message arrives, the month still has a week to run and every video suddenly buffers. Knowing how many days the cap actually lasts turns an abstract allowance into a calendar date, and a calendar date is something you can plan around.</p>
+<p>Daily use is rarely flat, which is why the planner uses an average and reports the leftover separately. A day with a big download or a long video call eats several days of headroom, while a quiet day gives some back, and the average smooths both into a realistic forecast. If your usage swings wildly, using a recent weekly total divided by seven gives a far better daily average than guessing from a single day.</p>
+<h2>How DataCap works</h2>
+<p>DataCap divides the monthly cap by daily use and rounds down to whole days, because a partial day at the end still counts as a day you need data for. The leftover is the cap minus the data used across those full days, rounded to two decimals, showing what remains when the last full day ends.</p>
+<table><tr><th>Input 1</th><th>Input 2</th><th>Days</th><th>Leftover</th></tr><tr><td>100</td><td>3</td><td>33</td><td>1</td></tr><tr><td>50</td><td>2</td><td>25</td><td>0</td></tr><tr><td>200</td><td>7</td><td>28</td><td>4</td></tr></table>
+<h2>Worked example</h2>
+<p>Worked example: a 100 GB cap at 3 GB a day lasts 33 full days, with 1 GB left over. On a thirty-day billing cycle that is comfortable, but at 4 GB a day the same cap would last only 25 days, leaving five days to stretch, buy a top-up, or switch to WiFi.</p>
+<h2>Practical tips for better results</h2>
+<ul><li>Base daily use on a real week, not a single quiet day.</li><li>Set a phone warning at seventy five percent, not at ninety five.</li><li>Download large files on WiFi before leaving home.</li><li>Lower video quality when on mobile data.</li><li>Top up early if the forecast shows a shortfall, rather than on the last day.</li></ul>
+<h2>Common mistakes to avoid</h2>
+<p>The most common mistake with DataCap is entering a guessed input and treating the result as exact, when the result can only be as good as the numbers behind it. A single mistyped digit, a wrong unit, or a leftover preset from a previous calculation explains most surprising results, and re-entering the numbers carefully, one at a time, usually resolves the problem immediately. Checking the result against a rough mental estimate is a powerful habit: if the planner says something wildly different from what you expected, either your expectation or your input deserves a second look, and finding out which one is how judgement improves over time.</p>
+<p>A second common mistake is using the result once and never revisiting it, even though the inputs behind it change constantly. Households gain devices, books get longer, deadlines move, and fitness improves, so a plan frozen at its first estimate slowly stops matching reality. Re-running DataCap whenever the situation changes, and comparing the new result with the old one, keeps the plan honest and useful, and the copy and history features exist precisely to make that comparison easy, without retyping everything from scratch each time.</p>
+<h2>Getting the most from DataCap</h2>
+<p>DataCap is most useful when it becomes part of a regular rhythm rather than a one-off check that is forgotten by next week. Put the result somewhere visible, whether that means a calendar entry, a note on the fridge, or a shared message, and copy it with the copy button so everyone involved sees the same numbers. When the inputs change, run the calculation again and note what moved and why, because tracking those changes over weeks and months reveals patterns that a single result never shows, such as a steadily growing queue, a pace that is quietly improving, or a budget that creeps upward.</p>
+<p>If the first result feels too ambitious or too easy, adjust one input at a time and watch how the answer moves, since that sensitivity test shows whether the plan is fragile, balanced, or comfortably within range. A plan with a little slack in it survives real life far better than a plan that only works when every number is exactly right, so choose targets that leave room for bad days, busy weeks, and unexpected changes. Small, consistent wins build the confidence to tackle bigger targets later, and that steady progress matters far more than a single perfect calculation.</p>
+<h2>Making the routine stick</h2>
+<p>Making this routine stick matters more than getting one calculation perfect, because DataCap is most useful when it becomes part of a weekly rhythm rather than a one-off check that is forgotten by next month. Put the result on the calendar, on the fridge, or in a shared note, copy it with the copy button so everyone in the household sees the same numbers, and review it whenever the situation changes, whether that means more people, a new routine, a different deadline, or a season that changes how often the job needs doing. Keep the supplies or habits the plan assumes close at hand, so the plan never fails for want of a missing item, and teach the routine to everyone who shares the task, because a plan that only one person understands will collapse the first time that person is busy, ill, or away. If the first plan feels too ambitious, scale it back and build up gradually, since a smaller plan kept consistently beats a perfect plan abandoned after a week, and small wins create the confidence to tackle the fuller routine. Revisit the numbers after a month of real use, compare them with what actually happened, and adjust the inputs to match reality, because a planner tuned to your life is far more valuable than a generic recommendation, and that tuning is exactly what the presets, the history feature, and the copy result are designed to support, day after day, without extra effort.</p>
+<h2>Understanding the numbers behind DataCap</h2>
+<p>Numbers from a planner deserve a moment of interpretation, not just a glance, because the same result can mean different things in different situations. A total that looks large may be perfectly normal for a bigger household, a longer book, or a longer distance, while a total that looks small may still be too much if time, money, or energy are tight that week. Context turns a bare figure into a decision: compare the result with last week, with a friend's typical figure, or with a target you set yourself, and ask whether the gap between the result and the target is a problem to solve, a goal to celebrate, or simply information to file away for later.</p>
+<p>It also helps to remember what the planner does not know. It cannot see your schedule, your budget, your energy levels, or the interruptions that real life brings, so its answer is a starting point for judgement, not a replacement for it. Use the result to frame the decision, check it against what you know about your own situation, and adjust the plan where experience says the arithmetic is optimistic. Over time, comparing planner results with real outcomes sharpens both the inputs you choose and the instincts you bring to the next decision, and that combination of a good tool and good judgement is worth far more than either one alone.</p>
+<h3>Checklist</h3>
+<ul><li>Find your real cap in the provider app.</li><li>Measure a typical week's use and divide by seven.</li><li>Check the forecast against your billing cycle.</li><li>Set an early warning, not a last-minute one.</li><li>Have a WiFi fallback plan for the final days.</li></ul>
+<p>At the end of the day, a plan built with DataCap stays useful only if it is revisited, and revisiting it takes less than a minute. Run the numbers again, compare them with what actually happened, adjust one input if reality disagreed with the estimate, and carry the corrected plan forward. That loop, repeated quietly over weeks, is what turns a simple calculator into a genuinely helpful habit.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What counts toward my data cap?</summary><p>Streaming, downloads, video calls, updates, and browsing all count. WiFi use at home usually does not count against a mobile cap.</p></details>
+<details><summary>Why round days down instead of up?</summary><p>A partial day still needs data, so whole days are the honest measure. The leftover figure shows what remains after those full days.</p></details>
+<details><summary>My usage varies a lot day to day. What should I enter?</summary><p>Use a weekly average: add seven real days of use and divide by seven. That smooths heavy and quiet days into a realistic forecast.</p></details>
+<details><summary>What happens when I hit the cap?</summary><p>It depends on the provider: speeds may drop, extra data may be charged, or data may stop until the next cycle. Check your plan terms.</p></details>
+<details><summary>Can I stretch data to the end of the month?</summary><p>Yes, by lowering video quality, deferring downloads to WiFi, and turning off automatic updates on mobile data.</p></details>
+<details><summary>Does the planner track my billing cycle?</summary><p>No, it forecasts days from today at your average use. Compare that number with the days left in your billing cycle.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/inboxzero/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">InboxZero: Days to Inbox Zero Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/wifiplan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">WiFi Data Plan Calculator: Devices, Data, and Monthly Usage</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/alphablend/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Color Alpha Blending Calculator: RGBA Over Background Result</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/base64img/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Base64Img</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/bitratecalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BitrateCalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/breakpoint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cablelength/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cable Signal Loss Calculator: Length vs Signal Loss by Cable Type</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">DataCap</div>
+    <p>DataCap turns a monthly cap and daily use into the number of days the allowance lasts, plus what is left over.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+
+function calcDataCap(cap, daily) { if (daily <= 0) { return { days: 0, leftover: cap }; } var days = Math.floor(cap / daily); var leftover = Math.round((cap - days * daily) * 100) / 100; return { days: days, leftover: leftover }; }
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+    var vals = [];
+    var bad = false;
+    var IDS = ["cap", "daily"];
+    for (var k = 0; k < IDS.length; k++) { var v = parseFloat(document.getElementById(IDS[k]).value); if (isNaN(v) || v < 0) { bad = true; } vals.push(v || 0); }
+    if (bad) { document.getElementById('res').textContent = 'Please enter valid numbers (zero is allowed only where it makes sense), then try again.'; return; }
+    var r = calcDataCap.apply(null, vals);
+    document.getElementById('res').innerHTML = '<b>' + r.days + ' days until the cap</b> — with ' + r.leftover + ' GB left over on the last day.';
+    saveHist(document.getElementById('res').textContent.slice(0, 80));
+    showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts2 = v.split(','); for (var j = 0; j < parts2.length; j++) { var kv = parts2[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

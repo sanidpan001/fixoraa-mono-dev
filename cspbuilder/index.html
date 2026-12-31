@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content Security Policy Builder &amp; Header | CSP Generator</title>
+<meta name="description" content="Free CSP generator: build a correct Content Security Policy header without memorising directives. Tick sources, add hosts, use presets, import an existing…">
+<link rel="canonical" href="https://dev.fixoraa.tech/cspbuilder/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="CSP Generator — Content Security Policy Builder &amp; Header Generator | ShieldHeader">
+<meta property="og:description" content="Assemble a correct Content Security Policy header in minutes: directive checklist, live header output, presets, plain-English summary and danger warnings.">
+<meta property="og:url" content="https://dev.fixoraa.tech/cspbuilder/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#1B2A52; --muted:#3D5084; --accent:#1D4ED8; --accent-dark:#1E40AF; --paper:#F5F8FE; --line:#D7E3F8; }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:var(--paper);}
+  .font-display{font-family:'Sora',sans-serif}
+  .font-mono2{font-family:'JetBrains Mono',monospace}
+  .src-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;cursor:pointer;transition:all .15s;user-select:none}
+  .src-chip input{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+  .src-chip:has(input:checked){border-color:var(--accent);background:#EAF0FE;color:var(--accent-dark)}
+  .host-chip{display:inline-flex;align-items:center;gap:7px;background:#16275E;color:#EAF0FF;border-radius:999px;padding:5px 8px 5px 13px;font-size:12.5px}
+  .host-chip button{background:#2B4390;color:#fff;border-radius:999px;width:19px;height:19px;line-height:1;font-size:13px;display:grid;place-items:center}
+  .host-chip button:hover{background:#3D5AC2}
+  .preset-btn{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;text-align:left;cursor:pointer;transition:all .15s;width:100%}
+  .preset-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .preset-btn.on{border-color:var(--accent);background:#EAF0FE;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+  .preset-btn b{display:block;font-family:'Sora',sans-serif;font-size:14px}
+  .preset-btn span{font-size:12.5px;color:var(--muted)}
+  .dir-row{border:1.5px solid var(--line);border-radius:18px;background:#fff;padding:18px 20px}
+  .dir-row.active{border-color:#A9C2F5;box-shadow:0 6px 24px rgba(29,78,216,.07)}
+  details.faq{border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:0}
+  details.faq summary{cursor:pointer;padding:18px 22px;font-family:'Sora',sans-serif;font-weight:700;font-size:15.5px;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq p{padding:0 22px 18px;color:var(--muted);line-height:1.75;font-size:15px}
+  .article-body p{margin-bottom:1.1em;line-height:1.85;color:#2A3B66;font-size:16.5px}
+  .article-body h2{font-family:'Sora',sans-serif;font-weight:800;font-size:26px;margin:1.6em 0 .6em;color:var(--ink)}
+  .article-body h3{font-family:'Sora',sans-serif;font-weight:700;font-size:19px;margin:1.3em 0 .45em;color:var(--ink)}
+  .article-body ul{list-style:disc;padding-left:1.4em;margin-bottom:1.1em;color:#2A3B66;line-height:1.85;font-size:16.5px}
+  .article-body code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#EAF0FE;padding:2px 7px;border-radius:6px;color:var(--accent-dark)}
+  .dock{position:sticky;bottom:14px;z-index:40}
+  .warn-item{border-left:4px solid #B45309;background:#FFF8EC;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.6;color:#5C3A08}
+  .ok-item{border-left:4px solid #15803D;background:#EFFAF2;border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.6;color:#14532D}
+  @media (max-width:640px){ .dir-row{padding:15px 15px} }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ShieldHeader — CSP Generator",
+  "url": "https://dev.fixoraa.tech/cspbuilder/",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web",
+  "description": "Content Security Policy generator: build a correct CSP header from a directive checklist with presets, live output, plain-English summary, danger warnings and policy import.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "What is a Content Security Policy (CSP)?", "acceptedAnswer": { "@type": "Answer", "text": "A Content Security Policy is an HTTP response header (or meta tag) that tells the browser which sources are allowed to load scripts, styles, images, fonts and other resources on your page. By whitelisting trusted sources, CSP blocks injected scripts and data-theft attempts even if an attacker manages to slip malicious markup into your site." } },
+    { "@type": "Question", "name": "Should I use the CSP header or a meta tag?", "acceptedAnswer": { "@type": "Answer", "text": "Prefer the HTTP header whenever you can set it on your server, CDN or hosting platform. The header supports every directive, including frame-ancestors, report-uri and Report-Only mode. A meta tag works when you cannot touch server configuration, but it cannot use frame-ancestors, report-uri, report-to or sandbox, and it must appear before any resource it should govern." } },
+    { "@type": "Question", "name": "What does Content-Security-Policy-Report-Only do?", "acceptedAnswer": { "@type": "Answer", "text": "In Report-Only mode the browser does not block anything. It loads the page normally and sends violation reports to your report-uri or report-to endpoint whenever something would have broken the policy. It is the safe way to roll out a new CSP: observe real traffic for a few days, fix the false positives, then switch to the enforcing header." } },
+    { "@type": "Question", "name": "Why does 'unsafe-inline' weaken my policy?", "acceptedAnswer": { "@type": "Answer", "text": "The 'unsafe-inline' keyword allows every inline script and style block on the page, including ones an attacker injects through an XSS flaw. That quietly removes most of the protection CSP is meant to give for scripts. If you need a few inline scripts, prefer nonces or hashes, which allow only the exact blocks you approved." } },
+    { "@type": "Question", "name": "What breaks most often after turning CSP on?", "acceptedAnswer": { "@type": "Answer", "text": "The usual casualties are inline event handlers and small inline scripts, third-party widgets and analytics loaded from domains you forgot to whitelist, data: URI images, web fonts from a CDN, and iframes embedded from other sites. The browser console prints one clear violation line per blocked resource, naming the directive and the source to add." } },
+    { "@type": "Question", "name": "Does CSP replace other security work?", "acceptedAnswer": { "@type": "Answer", "text": "No. CSP is a powerful second line of defence, not a substitute for fixing cross-site scripting bugs, escaping output, validating input and keeping dependencies patched. If an XSS hole exists, a strict CSP makes it much harder to exploit, but the hole itself still needs to be closed." } }
+  ]
+}
+</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Content Security Policy Builder &amp; Header | CSP Generator">
+<meta name="twitter:description" content="Free CSP generator: build a correct Content Security Policy header without memorising directives. Tick sources, add hosts, use presets, import an existing…">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "CSP Generator", "item": "https://dev.fixoraa.tech/cspbuilder/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body class="antialiased">
+
+<!-- ===== Header ===== -->
+<header class="sticky top-0 z-50 bg-white/92 backdrop-blur border-b" style="border-color:var(--line);background:rgba(255,255,255,.93)">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://dev.fixoraa.tech/cspbuilder/" class="flex items-center gap-3 mr-auto">
+      <span class="grid place-items-center w-11 h-11 rounded-2xl shadow-md" style="background:linear-gradient(135deg,#2563EB,#1E40AF)" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.2v5.6c0 4.9 3.2 8.6 7.5 10.7 4.3-2.1 7.5-5.8 7.5-10.7V5.2L12 2.5Z" fill="#fff" opacity=".96"/><path d="m8.8 12.1 2.2 2.2 4.2-4.4" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="leading-tight">
+        <span class="font-display block text-[19px] font-extrabold tracking-tight">ShieldHeader</span>
+        <span class="block text-[12px] font-medium" style="color:var(--muted)">CSP Generator</span>
+      </span>
+    </a>
+    <span class="hidden sm:inline-flex items-center gap-1.5 text-[12px] font-bold px-3 py-1.5 rounded-full" style="background:#EFFAF2;color:#14532D;border:1.5px solid #BBE7C6">✓ Unlimited Free Usage</span>
+    <a href="https://fixoraa.tech" class="font-display text-[13.5px] font-bold px-4 py-2.5 rounded-xl border-2" style="border-color:var(--accent);color:var(--accent-dark)">Home</a>
+    <a href="https://fixoraa.tech" class="font-display text-[13.5px] font-bold px-4 py-2.5 rounded-xl text-white shadow" style="background:var(--accent)">More Tools</a>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-2 text-center">
+  <p class="font-mono2 text-[12px] font-semibold tracking-[0.22em] uppercase mb-3" style="color:var(--accent)">Content Security Policy · Header Builder</p>
+  <h1 class="font-display font-extrabold tracking-tight text-4xl sm:text-5xl leading-[1.12]">CSP Generator — Build a Content<br class="hidden sm:block"> Security Policy Without the Guesswork</h1>
+  <p class="mt-4 text-[16.5px] leading-relaxed max-w-2xl mx-auto" style="color:var(--muted)">Tick the sources each directive may trust, add your CDN and API hosts, and watch a correct, copy-ready CSP header assemble itself live — with a plain-English summary and warnings before a dangerous combination ships.</p>
+</section>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Tool ===== -->
+<main class="mx-auto max-w-6xl px-4 sm:px-6 pb-6">
+
+  <!-- Presets -->
+  <section class="mt-6 bg-white rounded-3xl border p-5 sm:p-7" style="border-color:var(--line)">
+    <div class="flex items-baseline justify-between flex-wrap gap-2">
+      <h2 class="font-display font-bold text-[19px]">1 · Start from a preset</h2>
+      <span class="text-[13px]" style="color:var(--muted)">Presets only set the starting point — every value stays editable below.</span>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4" id="presetGrid">
+      <button type="button" class="preset-btn" data-preset="starter"><b>Starter Strict</b><span>Locked-down defaults for a simple static site. No inline scripts, no third parties.</span></button>
+      <button type="button" class="preset-btn" data-preset="typical"><b>Typical Site + CDN &amp; Analytics</b><span>Own origin plus a CDN, Google Fonts and Google Analytics / Tag Manager.</span></button>
+      <button type="button" class="preset-btn" data-preset="audit"><b>Report-Only Audit</b><span>A permissive policy in observe mode — collect violations first, enforce later.</span></button>
+      <button type="button" class="preset-btn" data-preset="wordpress"><b>WordPress-ish</b><span>Tolerant settings a typical WordPress theme + plugins can survive.</span></button>
+      <button type="button" class="preset-btn" data-preset="spa"><b>SPA + API</b><span>Single-page app talking to a separate API origin, with blob workers.</span></button>
+      <button type="button" class="preset-btn" data-preset="blank"><b>Blank Slate</b><span>Clear everything and assemble your policy directive by directive.</span></button>
+    </div>
+    <div class="flex flex-wrap items-center gap-4 mt-6 pt-5 border-t" style="border-color:var(--line)">
+      <label class="flex items-center gap-3 cursor-pointer">
+        <input type="checkbox" id="reportOnlyToggle" class="w-5 h-5" style="accent-color:var(--accent)">
+        <span class="font-display font-bold text-[15px]">Report-Only mode</span>
+      </label>
+      <span class="text-[13.5px]" style="color:var(--muted)">Browser reports violations instead of blocking. Header name switches automatically.</span>
+    </div>
+    <div id="reportFields" class="grid sm:grid-cols-2 gap-3 mt-4" style="display:none">
+      <label class="block">
+        <span class="block text-[13px] font-bold mb-1.5">report-uri endpoint</span>
+        <input type="text" id="reportUri" placeholder="/csp-report" class="w-full border rounded-xl px-3.5 py-2.5 font-mono2 text-[13.5px]" style="border-color:var(--line)">
+      </label>
+      <label class="block">
+        <span class="block text-[13px] font-bold mb-1.5">report-to group name <span style="color:var(--muted);font-weight:500">(optional)</span></span>
+        <input type="text" id="reportTo" placeholder="csp-endpoint" class="w-full border rounded-xl px-3.5 py-2.5 font-mono2 text-[13.5px]" style="border-color:var(--line)">
+      </label>
+    </div>
+  </section>
+
+  <!-- Import -->
+  <section class="mt-5 bg-white rounded-3xl border p-5 sm:p-7" style="border-color:var(--line)">
+    <h2 class="font-display font-bold text-[19px]">2 · Or import an existing policy</h2>
+    <p class="text-[14px] mt-1" style="color:var(--muted)">Paste a CSP header value you already run — the builder parses it back into the controls below so you can edit it visually.</p>
+    <div class="flex flex-col sm:flex-row gap-3 mt-4">
+      <textarea id="importBox" rows="3" spellcheck="false" placeholder="default-src 'self'; script-src 'self' https://cdn.example.com; img-src 'self' data:" class="flex-1 border rounded-xl px-3.5 py-3 font-mono2 text-[13px] leading-relaxed" style="border-color:var(--line)"></textarea>
+      <div class="flex sm:flex-col gap-2">
+        <button type="button" id="importBtn" class="font-display font-bold text-[14px] px-5 py-3 rounded-xl text-white shadow" style="background:var(--accent)">Parse into builder</button>
+        <span id="importMsg" class="text-[13px] font-semibold" style="color:#14532D" role="status"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Directive table -->
+  <section class="mt-5">
+    <div class="flex items-baseline justify-between flex-wrap gap-2 px-1">
+      <h2 class="font-display font-bold text-[19px]">3 · Tune each directive</h2>
+      <span class="text-[13px]" style="color:var(--muted)">A directive with nothing ticked is left out of the header.</span>
+    </div>
+    <div id="directiveTable" class="grid gap-3 mt-4"></div>
+  </section>
+
+  <!-- Summary + warnings -->
+  <section class="grid lg:grid-cols-2 gap-4 mt-6">
+    <div class="bg-white rounded-3xl border p-5 sm:p-6" style="border-color:var(--line)">
+      <h2 class="font-display font-bold text-[17px] mb-3">What your policy allows &amp; blocks</h2>
+      <ul id="summaryList" class="space-y-2.5 text-[14px] leading-relaxed" style="color:#2A3B66"></ul>
+    </div>
+    <div class="bg-white rounded-3xl border p-5 sm:p-6" style="border-color:var(--line)">
+      <h2 class="font-display font-bold text-[17px] mb-3">Safety warnings</h2>
+      <div id="warningList" class="space-y-2.5"></div>
+    </div>
+  </section>
+
+  <!-- Sticky output dock -->
+  <section class="dock mt-6 rounded-3xl shadow-2xl p-5 sm:p-6" style="background:#16275E" aria-label="Generated policy output">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <h2 class="font-display font-bold text-[15px] tracking-wide" style="color:#BFD2FF">YOUR POLICY — LIVE OUTPUT</h2>
+      <span id="dockMode" class="font-mono2 text-[11.5px] font-semibold px-2.5 py-1 rounded-full" style="background:#2B4390;color:#EAF0FF">ENFORCING</span>
+    </div>
+    <p class="mt-3 text-[13px] font-semibold" style="color:#BFD2FF">HTTP response header</p>
+    <pre id="headerOut" class="font-mono2 text-[13px] leading-relaxed whitespace-pre-wrap break-words rounded-xl p-4 mt-1.5" style="background:#0D1B40;color:#EAF0FF;border:1px solid #2B4390"></pre>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <button type="button" id="copyHeader" class="font-display font-bold text-[13.5px] px-4 py-2.5 rounded-xl bg-white" style="color:#1E40AF">Copy header</button>
+      <button type="button" id="copyValue" class="font-display font-bold text-[13.5px] px-4 py-2.5 rounded-xl" style="background:#2B4390;color:#fff">Copy value only</button>
+      <span id="copyMsg" class="self-center text-[13px] font-semibold" style="color:#BBE7C6" role="status"></span>
+    </div>
+    <p class="mt-4 text-[13px] font-semibold" style="color:#BFD2FF">Meta tag form <span style="color:#8FA8E8;font-weight:400">(frame-ancestors, report-uri &amp; report-to are header-only and are omitted here)</span></p>
+    <pre id="metaOut" class="font-mono2 text-[13px] leading-relaxed whitespace-pre-wrap break-words rounded-xl p-4 mt-1.5" style="background:#0D1B40;color:#EAF0FF;border:1px solid #2B4390"></pre>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <button type="button" id="copyMeta" class="font-display font-bold text-[13.5px] px-4 py-2.5 rounded-xl bg-white" style="color:#1E40AF">Copy meta tag</button>
+    </div>
+  </section>
+</main>
+
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Pure CSP logic (DOM-free, node-testable) ===== -->
+<script id="csp-logic">
+var DIRECTIVES = ["default-src","script-src","style-src","img-src","font-src","connect-src","media-src","frame-src","frame-ancestors","object-src","base-uri","form-action","worker-src","manifest-src"];
+var TOKEN_ORDER = ["'none'","'self'","'unsafe-inline'","'unsafe-eval'","data:","blob:","https:","http:","*"];
+var KNOWN_TOKENS = TOKEN_ORDER.slice();
+var META_OMIT = ["frame-ancestors","report-uri","report-to","sandbox"];
+var PRESETS = {
+  starter: {
+    "default-src":["'self'"], "script-src":["'self'"], "style-src":["'self'"],
+    "img-src":["'self'","data:"], "font-src":["'self'"], "connect-src":["'self'"],
+    "media-src":["'self'"], "frame-src":["'self'"], "frame-ancestors":["'none'"],
+    "object-src":["'none'"], "base-uri":["'self'"], "form-action":["'self'"],
+    "worker-src":["'self'"], "manifest-src":["'self'"]
+  },
+  typical: {
+    "default-src":["'self'"],
+    "script-src":["'self'","https://cdn.example.com","https://www.googletagmanager.com","https://www.google-analytics.com"],
+    "style-src":["'self'","'unsafe-inline'","https://fonts.googleapis.com"],
+    "img-src":["'self'","data:","https:"],
+    "font-src":["'self'","data:","https://fonts.gstatic.com"],
+    "connect-src":["'self'","https://www.google-analytics.com"],
+    "media-src":["'self'"], "frame-src":["'self'","https://www.youtube.com"],
+    "frame-ancestors":["'self'"], "object-src":["'none'"], "base-uri":["'self'"],
+    "form-action":["'self'"], "worker-src":["'self'"], "manifest-src":["'self'"]
+  },
+  audit: {
+    "default-src":["'self'","'unsafe-inline'","'unsafe-eval'","data:","blob:","https:"],
+    "script-src":["'self'","'unsafe-inline'","'unsafe-eval'","data:","https:"],
+    "style-src":["'self'","'unsafe-inline'","https:"], "img-src":["'self'","data:","blob:","https:"],
+    "font-src":["'self'","data:","https:"], "connect-src":["'self'","https:"],
+    "media-src":["'self'","data:","blob:","https:"], "frame-src":["'self'","https:"],
+    "frame-ancestors":["'self'"], "object-src":["'self'","data:","https:"],
+    "base-uri":["'self'"], "form-action":["'self'"], "worker-src":["'self'","blob:"], "manifest-src":["'self'"]
+  },
+  wordpress: {
+    "default-src":["'self'"],
+    "script-src":["'self'","'unsafe-inline'","'unsafe-eval'","https:"],
+    "style-src":["'self'","'unsafe-inline'","https://fonts.googleapis.com"],
+    "img-src":["'self'","data:","blob:","https:"], "font-src":["'self'","data:","https://fonts.gstatic.com"],
+    "connect-src":["'self'","https:"], "media-src":["'self'","blob:","https:"],
+    "frame-src":["'self'","https:"], "frame-ancestors":["'self'"], "object-src":["'none'"],
+    "base-uri":["'self'"], "form-action":["'self'"], "worker-src":["'self'","blob:"], "manifest-src":["'self'"]
+  },
+  spa: {
+    "default-src":["'self'"], "script-src":["'self'"],
+    "style-src":["'self'","'unsafe-inline'"], "img-src":["'self'","data:","blob:","https:"],
+    "font-src":["'self'","data:"], "connect-src":["'self'","https://api.example.com"],
+    "media-src":["'self'","blob:"], "frame-src":["'none'"], "frame-ancestors":["'none'"],
+    "object-src":["'none'"], "base-uri":["'self'"], "form-action":["'self'"],
+    "worker-src":["'self'","blob:"], "manifest-src":["'self'"]
+  },
+  blank: {}
+};
+function emptyState(){ var s={}; DIRECTIVES.forEach(function(d){ s[d]=[]; }); return s; }
+function sortTokens(tokens){
+  return tokens.slice().sort(function(a,b){
+    var ia=TOKEN_ORDER.indexOf(a), ib=TOKEN_ORDER.indexOf(b);
+    if(ia===-1 && ib===-1) return 0;
+    if(ia===-1) return 1; if(ib===-1) return -1; return ia-ib;
+  });
+}
+function normalizeHost(raw){
+  var h=(raw||"").trim().replace(/;+$/,""); if(!h) return "";
+  if(/^https?:\/\//i.test(h) || h==="*") return h.replace(/\/$/,"");
+  return "https://"+h.replace(/\/$/,"");
+}
+function buildPolicy(state, opts){
+  opts=opts||{}; var parts=[];
+  DIRECTIVES.forEach(function(d){
+    var toks=(state[d]||[]).filter(Boolean); if(!toks.length) return;
+    if(toks.indexOf("'none'")!==-1) toks=["'none'"];
+    parts.push(d+" "+sortTokens(toks).join(" "));
+  });
+  if(opts.reportUri) parts.push("report-uri "+opts.reportUri);
+  if(opts.reportTo) parts.push("report-to "+opts.reportTo);
+  return parts.join("; ");
+}
+function buildMetaPolicy(state){
+  var copy={}; DIRECTIVES.forEach(function(d){ if(META_OMIT.indexOf(d)===-1) copy[d]=state[d]; });
+  return buildPolicy(copy,{});
+}
+function parsePolicy(str){
+  var state=emptyState(), report={reportUri:"", reportTo:""};
+  (str||"").split(";").forEach(function(chunk){
+    var t=chunk.trim(); if(!t) return;
+    var bits=t.split(/\s+/), name=bits[0].toLowerCase();
+    if(name==="report-uri"){ report.reportUri=bits.slice(1).join(" "); return; }
+    if(name==="report-to"){ report.reportTo=bits.slice(1).join(" "); return; }
+    if(DIRECTIVES.indexOf(name)===-1) return;
+    state[name]=bits.slice(1);
+  });
+  return {state:state, reportUri:report.reportUri, reportTo:report.reportTo};
+}
+</script>
+
+<!-- ===== UI wiring ===== -->
+<script>
+(function(){
+  var NOTES = {
+    "default-src":"Fallback for every fetch directive you do not set explicitly. Set this first; it decides the default trust level.",
+    "script-src":"Controls where JavaScript may load from — the single most important directive against cross-site scripting.",
+    "style-src":"Controls stylesheets and style blocks. Many sites need 'unsafe-inline' here for framework-generated styles.",
+    "img-src":"Controls images, including tracking pixels and favicons. data: is commonly needed for inline images.",
+    "font-src":"Controls web fonts. Google Fonts serves font files from fonts.gstatic.com, separate from its CSS domain.",
+    "connect-src":"Controls fetch, XHR, WebSocket and EventSource endpoints — list every API origin your page calls.",
+    "media-src":"Controls audio and video elements. Add blob: if your player builds object URLs at runtime.",
+    "frame-src":"Controls which origins your page may embed in iframes — video embeds, maps and payment widgets live here.",
+    "frame-ancestors":"Controls who may embed YOUR page in an iframe. 'none' or 'self' is the standard clickjacking defence. Header only.",
+    "object-src":"Controls plugins such as Flash-era object and embed content. Almost every modern site should set this to 'none'.",
+    "base-uri":"Controls which URLs may appear in a base element. Restricting it blocks a subtle script-injection trick.",
+    "form-action":"Controls where forms on the page are allowed to submit — stops injected forms from posting data elsewhere.",
+    "worker-src":"Controls web workers, shared workers and service workers. Add blob: if your code creates workers from strings.",
+    "manifest-src":"Controls where the web app manifest may load from. Usually just 'self' is enough."
+  };
+  var TOGGLES = [
+    {t:"'self'", label:"'self'"}, {t:"'none'", label:"'none'"},
+    {t:"'unsafe-inline'", label:"'unsafe-inline'"}, {t:"'unsafe-eval'", label:"'unsafe-eval'"},
+    {t:"data:", label:"data:"}, {t:"blob:", label:"blob:"},
+    {t:"https:", label:"https:"}, {t:"*", label:"* any origin"}
+  ];
+  var NAMES = {
+    "default-src":"Scripts (fallback view)","script-src":"Scripts","style-src":"Styles","img-src":"Images","font-src":"Fonts",
+    "connect-src":"Network calls (fetch / XHR / WebSocket)","media-src":"Audio & video","frame-src":"Embedded frames",
+    "frame-ancestors":"Who may frame this page","object-src":"Plugins / objects","base-uri":"Base URL","form-action":"Form submissions",
+    "worker-src":"Workers","manifest-src":"Manifest"
+  };
+  var state = emptyState();
+  var table = document.getElementById('directiveTable');
+
+  DIRECTIVES.forEach(function(d){
+    var row=document.createElement('div'); row.className='dir-row'; row.id='row-'+d;
+    var chips=TOGGLES.map(function(o){
+      return '<label class="src-chip"><input type="checkbox" data-dir="'+d+'" data-token="'+o.t+'"> '+o.label+'</label>';
+    }).join('');
+    row.innerHTML =
+      '<div class="flex items-baseline justify-between flex-wrap gap-1">'+
+        '<h3 class="font-mono2 font-semibold text-[15.5px]" style="color:var(--accent-dark)">'+d+'</h3>'+
+        '<span class="text-[12px] font-semibold" data-status="'+d+'" style="color:var(--muted)">not set — directive omitted</span>'+
+      '</div>'+
+      '<p class="text-[13.5px] leading-relaxed mt-1" style="color:var(--muted)">'+NOTES[d]+'</p>'+
+      '<div class="flex flex-wrap gap-2 mt-3">'+chips+'</div>'+
+      '<div class="flex flex-wrap items-center gap-2 mt-3">'+
+        '<input type="text" data-hostinput="'+d+'" placeholder="Add a host, e.g. cdn.example.com" class="flex-1 min-w-[210px] border rounded-xl px-3.5 py-2.5 font-mono2 text-[13px]" style="border-color:var(--line)">'+
+        '<button type="button" data-addhost="'+d+'" class="font-display font-bold text-[13px] px-4 py-2.5 rounded-xl border-2" style="border-color:var(--accent);color:var(--accent-dark)">+ Add host</button>'+
+      '</div>'+
+      '<div class="flex flex-wrap gap-2 mt-2.5" data-hosts="'+d+'"></div>';
+    table.appendChild(row);
+  });
+
+  function hostsOf(d){ return state[d].filter(function(t){ return KNOWN_TOKENS.indexOf(t)===-1; }); }
+  function syncRow(d){
+    document.querySelectorAll('input[data-dir="'+d+'"]').forEach(function(cb){
+      cb.checked = state[d].indexOf(cb.getAttribute('data-token'))!==-1;
+    });
+    var wrap=document.querySelector('[data-hosts="'+d+'"]'); wrap.innerHTML='';
+    hostsOf(d).forEach(function(h){
+      var c=document.createElement('span'); c.className='host-chip font-mono2';
+      c.innerHTML='<span></span><button type="button" aria-label="Remove host">×</button>';
+      c.querySelector('span').textContent=h;
+      c.querySelector('button').addEventListener('click',function(){
+        state[d]=state[d].filter(function(t){return t!==h;}); syncRow(d); render();
+      });
+      wrap.appendChild(c);
+    });
+    var row=document.getElementById('row-'+d), st=document.querySelector('[data-status="'+d+'"]');
+    if(state[d].length){ row.classList.add('active'); st.textContent=state[d].length+' source'+(state[d].length>1?'s':'')+' set'; }
+    else { row.classList.remove('active'); st.textContent='not set — directive omitted'; }
+  }
+  function syncAll(){ DIRECTIVES.forEach(syncRow); }
+
+  table.addEventListener('change',function(e){
+    var cb=e.target; if(!cb.matches('input[data-dir]')) return;
+    var d=cb.getAttribute('data-dir'), tok=cb.getAttribute('data-token');
+    if(cb.checked){ if(state[d].indexOf(tok)===-1) state[d].push(tok); }
+    else state[d]=state[d].filter(function(t){return t!==tok;});
+    syncRow(d); render();
+  });
+  table.addEventListener('click',function(e){
+    var btn=e.target.closest('[data-addhost]'); if(!btn) return;
+    var d=btn.getAttribute('data-addhost'), inp=document.querySelector('[data-hostinput="'+d+'"]');
+    addHost(d, inp.value); inp.value='';
+  });
+  table.addEventListener('keydown',function(e){
+    if(e.target.matches('[data-hostinput]') && e.key==='Enter'){
+      e.preventDefault(); var d=e.target.getAttribute('data-hostinput');
+      addHost(d, e.target.value); e.target.value='';
+    }
+  });
+  function addHost(d, raw){
+    var h=normalizeHost(raw); if(!h) return;
+    if(state[d].indexOf(h)===-1) state[d].push(h);
+    syncRow(d); render();
+  }
+
+  var reportOnly=document.getElementById('reportOnlyToggle');
+  var reportFields=document.getElementById('reportFields');
+  function getOpts(){ return {
+    reportUri: reportOnly.checked ? document.getElementById('reportUri').value.trim() : "",
+    reportTo: reportOnly.checked ? document.getElementById('reportTo').value.trim() : ""
+  }; }
+
+  function describe(d){
+    var t=state[d]; if(!t.length) return null;
+    if(t.indexOf("'none'")!==-1) return NAMES[d]+': completely blocked — nothing may load.';
+    var bits=[];
+    if(t.indexOf("'self'")!==-1) bits.push('your own site');
+    if(t.indexOf("'unsafe-inline'")!==-1) bits.push('inline code written directly in the page');
+    if(t.indexOf("'unsafe-eval'")!==-1) bits.push('code evaluated from strings (eval and friends)');
+    if(t.indexOf("data:")!==-1) bits.push('data: URIs embedded in the page');
+    if(t.indexOf("blob:")!==-1) bits.push('blob: URLs created at runtime');
+    if(t.indexOf("https:")!==-1) bits.push('any HTTPS origin');
+    if(t.indexOf("*")!==-1) bits.push('literally any origin');
+    hostsOf(d).forEach(function(h){ bits.push(h.replace(/^https?:\/\//,'')); });
+    return NAMES[d]+': allowed from '+bits.join(', ')+'. Everything else is blocked.';
+  }
+  function warnings(){
+    var w=[], s=function(d){return state[d]||[];};
+    var effScript = s('script-src').length ? s('script-src') : s('default-src');
+    if(effScript.indexOf("'unsafe-inline'")!==-1) w.push("Scripts allow 'unsafe-inline'. Any injected markup can run its own inline script, which removes most of CSP's XSS protection. Prefer nonces or hashes for the inline blocks you truly need.");
+    if(effScript.indexOf("'unsafe-eval'")!==-1) w.push("Scripts allow 'unsafe-eval'. eval(), new Function() and string timers become usable by attacker code too. Keep it only if a library genuinely requires it.");
+    if(effScript.indexOf("https:")!==-1 || effScript.indexOf("*")!==-1) w.push("Scripts may load from any HTTPS origin (or any origin at all). That whitelist is so wide that CSP barely restricts script sources — name your CDN and vendor hosts explicitly instead.");
+    if(!s('object-src').length) w.push("object-src is not set, so plugin content falls back to default-src. Set object-src 'none' unless you genuinely embed plugins — it is a one-word hardening win.");
+    if(!s('frame-ancestors').length) w.push("frame-ancestors is not set, so any site can embed your page in an iframe (clickjacking risk). Set it to 'none' or 'self' in the header form.");
+    if(!s('base-uri').length) w.push("base-uri is not set. An injected base element could silently redirect relative script URLs to an attacker's server. base-uri 'self' closes that trick.");
+    if(!s('default-src').length) w.push("default-src is not set. Every directive you forgot then has no fallback at all — the browser allows it from anywhere. Always anchor the policy with a default-src.");
+    if(s('img-src').indexOf("*")!==-1 || s('connect-src').indexOf("*")!==-1) w.push("A wildcard in img-src or connect-src lets injected code quietly send data to any server. Restrict exfiltration paths to the origins you actually use.");
+    return w;
+  }
+  function render(){
+    var opts=getOpts(), val=buildPolicy(state, opts);
+    var headerName = reportOnly.checked ? "Content-Security-Policy-Report-Only" : "Content-Security-Policy";
+    document.getElementById('headerOut').textContent = val ? (headerName+": "+val) : "Tick at least one source above — your header will appear here live.";
+    document.getElementById('metaOut').textContent = val ? ('<meta http-equiv="Content-Security-Policy" content="'+buildMetaPolicy(state)+'">') : '<meta http-equiv="Content-Security-Policy" content="">';
+    document.getElementById('dockMode').textContent = reportOnly.checked ? "REPORT-ONLY — observe, do not block" : "ENFORCING";
+    var list=document.getElementById('summaryList'); list.innerHTML='';
+    var any=false;
+    DIRECTIVES.forEach(function(d){ var txt=describe(d); if(!txt) return; any=true;
+      var li=document.createElement('li'); li.textContent=txt; list.appendChild(li); });
+    if(!any){ var li=document.createElement('li'); li.textContent='Nothing is allowed or blocked yet — the policy is empty. Apply a preset or tick a source to begin.'; list.appendChild(li); }
+    var wl=document.getElementById('warningList'); wl.innerHTML='';
+    var ws=warnings();
+    if(!ws.length){ var ok=document.createElement('div'); ok.className='ok-item'; ok.textContent='No dangerous combinations detected. This policy follows the strict patterns: no unsafe script sources, plugins blocked, framing controlled and a default fallback in place.'; wl.appendChild(ok); }
+    ws.forEach(function(t){ var div=document.createElement('div'); div.className='warn-item'; div.textContent='⚠ '+t; wl.appendChild(div); });
+    reportFields.style.display = reportOnly.checked ? 'grid' : 'none';
+  }
+
+  function applyPreset(name){
+    var p=PRESETS[name]||{}; state=emptyState();
+    Object.keys(p).forEach(function(d){ state[d]=p[d].slice(); });
+    if(name==='audit'){ reportOnly.checked=true; document.getElementById('reportUri').value='/csp-report'; }
+    document.querySelectorAll('#presetGrid .preset-btn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-preset')===name); });
+    syncAll(); render();
+  }
+  document.getElementById('presetGrid').addEventListener('click',function(e){
+    var b=e.target.closest('[data-preset]'); if(b) applyPreset(b.getAttribute('data-preset'));
+  });
+  reportOnly.addEventListener('change', render);
+  document.getElementById('reportUri').addEventListener('input', render);
+  document.getElementById('reportTo').addEventListener('input', render);
+
+  document.getElementById('importBtn').addEventListener('click',function(){
+    var raw=document.getElementById('importBox').value;
+    var msg=document.getElementById('importMsg');
+    if(!raw.trim()){ msg.style.color='#B45309'; msg.textContent='Paste a policy first.'; return; }
+    var parsed=parsePolicy(raw); state=parsed.state;
+    if(parsed.reportUri || parsed.reportTo){
+      reportOnly.checked=true;
+      if(parsed.reportUri) document.getElementById('reportUri').value=parsed.reportUri;
+      if(parsed.reportTo) document.getElementById('reportTo').value=parsed.reportTo;
+    }
+    document.querySelectorAll('#presetGrid .preset-btn').forEach(function(b){ b.classList.remove('on'); });
+    syncAll(); render();
+    var n=DIRECTIVES.filter(function(d){return state[d].length;}).length;
+    msg.style.color='#14532D'; msg.textContent='Parsed ✓ — '+n+' directive'+(n===1?'':'s')+' loaded into the controls.';
+  });
+
+  function copyText(txt, btn){
+    var msg=document.getElementById('copyMsg');
+    function done(){ msg.textContent='Copied ✓'; setTimeout(function(){msg.textContent='';},2200); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done).catch(function(){ fallback(); }); }
+    else fallback();
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy'); done();}catch(e){} document.body.removeChild(ta); }
+  }
+  document.getElementById('copyHeader').addEventListener('click',function(){
+    var name=reportOnly.checked?"Content-Security-Policy-Report-Only":"Content-Security-Policy";
+    copyText(name+": "+buildPolicy(state,getOpts()), this);
+  });
+  document.getElementById('copyValue').addEventListener('click',function(){ copyText(buildPolicy(state,getOpts()), this); });
+  document.getElementById('copyMeta').addEventListener('click',function(){
+    copyText('<meta http-equiv="Content-Security-Policy" content="'+buildMetaPolicy(state)+'">', this);
+  });
+
+  applyPreset('starter');
+})();
+</script>
+
+<!-- ===== Article ===== -->
+<section class="mx-auto max-w-3xl px-4 sm:px-6 pt-12 pb-4">
+  <div class="article-body">
+    <h2 style="margin-top:0">What a Content Security Policy actually stops</h2>
+    <p>Cross-site scripting, usually shortened to XSS, remains one of the most common ways real websites get compromised. An attacker finds a place where user input, a comment field, a search box or a third-party widget slips unescaped into a page, and suddenly the attacker's JavaScript is running inside your site, with your visitors' sessions, on your trusted domain. A Content Security Policy is the browser-enforced safety net underneath that failure. It is a single HTTP response header that carries a whitelist: these are the only places scripts may come from, these are the only places images may come from, these are the only servers this page may talk to. Anything not on the list is refused, even if the markup asking for it is already sitting inside your page.</p>
+    <p>That distinction matters. Ordinary security work — escaping output, sanitising input, patching frameworks — tries to stop malicious code from reaching the page at all. CSP assumes, pessimistically and correctly, that one day something will slip through anyway, and it limits the damage when it does. An injected script tag pointing at an attacker's server is blocked because that server is not in <code>script-src</code>. An injected inline script is blocked because inline code is not allowed. A hijacked form cannot quietly post your users' passwords to another domain because <code>form-action</code> names the only legal destinations. Security teams describe CSP as defence in depth: not your only wall, but a second wall that keeps a small bug from becoming a full breach.</p>
+    <p>CSP also defends against attacks that are not classic XSS. Clickjacking — hiding your page inside an invisible iframe on a hostile site and tricking users into clicking buttons they cannot see — is defeated by <code>frame-ancestors</code>, which states who may frame your pages. Data theft through injected images or network calls is limited by <code>img-src</code> and <code>connect-src</code>, which together control where information can be sent. Even the quiet trick of injecting a <code>base</code> element to redirect every relative script URL to an attacker's host is closed by a one-line <code>base-uri 'self'</code>. Few security controls give this much coverage for the price of one header.</p>
+    <h2>How the header is structured</h2>
+    <p>A policy is a list of directives separated by semicolons. Each directive names a kind of resource — <code>script-src</code>, <code>style-src</code>, <code>img-src</code> and so on — followed by the sources allowed to supply it. A source can be a keyword in single quotes, such as <code>'self'</code> for your own origin or <code>'none'</code> for nothing at all; a scheme such as <code>data:</code>, <code>blob:</code> or <code>https:</code>; or a specific host such as <code>https://cdn.example.com</code>. When the browser is about to load a script, it checks the script directives, finds the matching source list, and either allows the load or blocks it and logs a precise violation message in the console. That console message is your best debugging friend: it names the directive, the blocked URL and the source you would need to add.</p>
+    <p>The most important structural idea is the fallback. <code>default-src</code> applies to every fetch directive you have not set yourself. A sensible workflow, and the one this CSP generator encourages, is to begin with a strict default such as <code>default-src 'self'</code> and then open individual doors deliberately: perhaps <code>img-src</code> also needs <code>data:</code> for inline images, and <code>connect-src</code> needs your API's domain. Every exception is a conscious decision rather than an accident, and the finished policy reads like a small, honest map of what your site actually depends on.</p>
+    <h2>A tour of the directives that matter most</h2>
+    <p><strong>script-src</strong> deserves the most care, because scripts are where the danger lives. The gold standard is <code>'self'</code> plus the exact hosts of vendors you trust — your CDN, your tag manager, your payment provider. The keyword <code>'unsafe-inline'</code> allows every inline script block on the page, including injected ones, and quietly cancels most of the protection for scripts; <code>'unsafe-eval'</code> re-enables <code>eval()</code> and its relatives, which some older libraries need and attackers love. If a legacy application forces you to keep inline scripts for a while, nonces and hashes are the grown-up alternative: the server stamps each approved inline block with an unpredictable token, and only stamped blocks run.</p>
+    <p><strong>style-src</strong> is usually more forgiving in practice, because many frameworks and component libraries inject style elements at runtime and need <code>'unsafe-inline'</code> for styles. That is a far smaller risk than the same keyword for scripts, and most production policies accept it. <strong>img-src</strong> commonly needs <code>data:</code> for embedded images and sometimes a broad <code>https:</code> if users paste image URLs from anywhere. <strong>font-src</strong> trips people up with Google Fonts: the stylesheet comes from <code>fonts.googleapis.com</code> but the font files themselves come from <code>fonts.gstatic.com</code>, and both must be listed, in their own directives, or text renders in a fallback font.</p>
+    <p><strong>connect-src</strong> governs fetch calls, XMLHttpRequest, WebSockets and server-sent events. Single-page applications must list their API origin here, including the exact scheme and any subdomain, or every API call fails with a violation instead of a network error — a confusing afternoon if you are not expecting it. <strong>frame-src</strong> covers what you embed: video players, maps, chat widgets and hosted payment fields. Its mirror image, <strong>frame-ancestors</strong>, covers who may embed you, and belongs in the HTTP header because browsers deliberately ignore it in meta tags. Finally, the quiet hardening trio — <code>object-src 'none'</code>, <code>base-uri 'self'</code> and a tight <code>form-action</code> — costs nothing, breaks nothing on a modern site, and closes three separate attack techniques. There is very little excuse for shipping a policy without them.</p>
+    <h2>Rolling out safely with Report-Only mode</h2>
+    <p>The classic mistake is to write a strict policy from imagination, switch it on at full enforcement on a Friday, and discover over the weekend that checkout, chat and half the images are broken. CSP offers a rehearsal mode built for exactly this problem. Send the same policy under the header name <code>Content-Security-Policy-Report-Only</code>, together with a <code>report-uri</code> or <code>report-to</code> endpoint, and the browser changes its behaviour completely: nothing is blocked, the site works exactly as before, but every resource that <em>would</em> have violated the policy generates a small JSON report sent to your endpoint. A few days of real traffic produces a precise inventory of everything your policy needs to permit — the forgotten marketing pixel, the font a partner widget loads, the iframe the support tool injects.</p>
+    <p>The workflow this builder is designed around follows that arc. Start from the Report-Only Audit preset, deploy it in observe mode, and read the violation reports as a to-do list. Add the legitimate hosts, fix or remove the resources you did not know you were loading, and watch the report volume fall towards zero. When a full day passes with no surprises, flip the same policy to the enforcing <code>Content-Security-Policy</code> header — the toggle at the top of this tool performs exactly that rename and keeps your reporting fields attached, so violations in production remain visible instead of silent. Teams running large sites often keep a second, stricter policy in Report-Only permanently, as an early-warning system for the next tightening round.</p>
+    <h2>Common breakages, and how to fix them in minutes</h2>
+    <p>Nearly every CSP rollout hits the same handful of casualties. Inline event handlers such as <code>onclick</code> attributes and tiny inline configuration scripts are blocked first; move them into external files, or adopt nonces if your stack supports them. Analytics and advertising tags load secondary scripts from domains beyond the first one you whitelisted — Tag Manager alone can reach several Google origins — so follow the console violations one by one and add each named host. Images stored as <code>data:</code> URIs need that scheme in <code>img-src</code>, and players or PDF viewers that construct <code>blob:</code> URLs need <code>blob:</code> in the matching directive, often <code>media-src</code> or <code>worker-src</code>. Source maps, of all things, are governed by <code>connect-src</code> in some browsers, which is why developer tools occasionally complain on an otherwise finished policy.</p>
+    <p>Two habits keep these fixes painless. First, change one directive at a time and re-test the page's money paths — login, search, checkout, upload — after each change, so a regression has an obvious cause. Second, resist the temptation to fix a violation by adding <code>https:</code> or a wildcard to <code>script-src</code>. It silences the console instantly and reopens the door the policy exists to close. The summary panel above translates your current settings into plain English precisely so you can see, before deploying, whether a quick fix has quietly widened the policy more than you intended.</p>
+    <h2>Header or meta tag — and where to set the header</h2>
+    <p>This generator produces both forms of the policy. The HTTP header is the complete version: it supports every directive in the table, including <code>frame-ancestors</code> and the reporting fields, and it applies before any content is parsed. You can set it in your web server configuration, in a CDN or edge rules panel, in your framework's middleware, or in your hosting platform's header settings. The meta tag form exists for situations where none of those are reachable — a static page on locked-down hosting, for instance. Browsers honour it, but they ignore <code>frame-ancestors</code>, <code>report-uri</code>, <code>report-to</code> and <code>sandbox</code> inside a meta tag, and the tag must appear before any resource it is meant to govern, which in practice means as early in the head as possible. Treat the meta form as a capable fallback, not the main plan.</p>
+    <p>Whichever delivery you choose, the policy in this tool is assembled entirely in your browser. Nothing you paste into the import box, and none of the hosts you add, leaves your device — which is how a security tool ought to behave, and a habit worth demanding from every generator you use for infrastructure configuration.</p>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="mx-auto max-w-3xl px-4 sm:px-6 pt-6 pb-12">
+  <h2 class="font-display font-extrabold text-[26px] mb-5">Frequently asked questions</h2>
+  <div class="space-y-3">
+    <details class="faq"><summary>What is a Content Security Policy (CSP)?</summary><p>A Content Security Policy is an HTTP response header (or meta tag) that tells the browser which sources are allowed to load scripts, styles, images, fonts and other resources on your page. By whitelisting trusted sources, CSP blocks injected scripts and data-theft attempts even if an attacker manages to slip malicious markup into your site.</p></details>
+    <details class="faq"><summary>Should I use the CSP header or a meta tag?</summary><p>Prefer the HTTP header whenever you can set it on your server, CDN or hosting platform. The header supports every directive, including frame-ancestors, report-uri and Report-Only mode. A meta tag works when you cannot touch server configuration, but it cannot use frame-ancestors, report-uri, report-to or sandbox, and it must appear before any resource it should govern.</p></details>
+    <details class="faq"><summary>What does Content-Security-Policy-Report-Only do?</summary><p>In Report-Only mode the browser does not block anything. It loads the page normally and sends violation reports to your report-uri or report-to endpoint whenever something would have broken the policy. It is the safe way to roll out a new CSP: observe real traffic for a few days, fix the false positives, then switch to the enforcing header.</p></details>
+    <details class="faq"><summary>Why does 'unsafe-inline' weaken my policy?</summary><p>The 'unsafe-inline' keyword allows every inline script and style block on the page, including ones an attacker injects through an XSS flaw. That quietly removes most of the protection CSP is meant to give for scripts. If you need a few inline scripts, prefer nonces or hashes, which allow only the exact blocks you approved.</p></details>
+    <details class="faq"><summary>What breaks most often after turning CSP on?</summary><p>The usual casualties are inline event handlers and small inline scripts, third-party widgets and analytics loaded from domains you forgot to whitelist, data: URI images, web fonts from a CDN, and iframes embedded from other sites. The browser console prints one clear violation line per blocked resource, naming the directive and the source to add.</p></details>
+    <details class="faq"><summary>Does CSP replace other security work?</summary><p>No. CSP is a powerful second line of defence, not a substitute for fixing cross-site scripting bugs, escaping output, validating input and keeping dependencies patched. If an XSS hole exists, a strict CSP makes it much harder to exploit, but the hole itself still needs to be closed.</p></details>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/curlsmith/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CurlSmith</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gridgencss/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GridGenCSS</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/httpcache/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cache</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/privacypolicy/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy Policy Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/tfgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Terraform Snippet Generator: AWS Resource Config Builder</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/barforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BarForge</a></li></ul></section>
+<footer style="background:#16275E;color:#DCE7FF">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3">
+      <span class="grid place-items-center w-10 h-10 rounded-xl" style="background:#2B4390" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2.5 4.5 5.2v5.6c0 4.9 3.2 8.6 7.5 10.7 4.3-2.1 7.5-5.8 7.5-10.7V5.2L12 2.5Z" fill="#fff" opacity=".96"/><path d="m8.8 12.1 2.2 2.2 4.2-4.4" stroke="#1D4ED8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="font-display font-extrabold text-[17px] text-white">ShieldHeader</span>
+    </div>
+    <p class="mt-3 text-[14.5px] leading-relaxed max-w-xl" style="color:#C3D4F7">ShieldHeader is a free Content Security Policy generator: assemble, audit and import CSP headers in your browser, with presets, plain-English summaries and safety warnings. No signup, no watermark, unlimited free usage.</p>
+    <nav class="flex gap-5 mt-5 text-[14px] font-semibold">
+      <a href="https://fixoraa.tech" class="text-white underline decoration-2 underline-offset-4">Home</a>
+      <a href="https://fixoraa.tech" class="text-white underline decoration-2 underline-offset-4">More Tools</a>
+      <a href="https://dev.fixoraa.tech/cspbuilder/" class="text-white underline decoration-2 underline-offset-4">CSP Generator</a>
+    </nav>
+    <p class="mt-6 pt-5 text-[13.5px]" style="border-top:1px solid #2B4390;color:#C3D4F7">Made by <a href="https://fixoraa.tech" class="text-white font-bold underline underline-offset-4">Fixoraa</a> · ShieldHeader — build headers that keep the bad scripts out.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Diff Tool: Compare Two JSON Objects Side by Side</title>
+<meta name="description" content="Compare two JSON objects and instantly see added, removed and changed keys, free and online. Free online tool — no signup, no watermark, works right in your browser.">
+<link rel="canonical" href="https://dev.fixoraa.tech/jsondiff/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="JSON Diff Tool: Compare Two JSON Objects Side by Side">
+<meta property="og:description" content="Compare two JSON objects and instantly see added, removed and changed keys, free and online.">
+<meta property="og:url" content="https://dev.fixoraa.tech/jsondiff/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "JsonDiff",
+      "url": "https://dev.fixoraa.tech/jsondiff/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Compare two JSON objects and instantly see added, removed and changed keys, free and online.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a JSON diff tool show?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three lists: keys added in the new document, keys removed from the old one, and keys present in both with different values."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does key order matter in a JSON diff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, when comparing parsed values. Key order is not part of the data, so reordered keys are not reported as changes by this tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the number 1 the same as the string '1' in JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. JSON types matter: the number 1, the string '1', the boolean true and null are all different values."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is removing a JSON key dangerous?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any client or system reading that field will suddenly get nothing, so removals in APIs and shared formats should be treated as breaking changes with a migration plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my JSON is invalid?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tool reports which document failed to parse. Common causes are missing commas, unquoted keys, trailing commas and single quotes instead of double quotes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can this tool diff nested objects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It compares top-level keys and reports a key as changed if anything inside it differs. For path-level detail, diff the changed sub-object in a second pass."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use JSON diff for debugging?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the API response or config from before the bug appeared with the current one. The changed keys usually point straight at the cause."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a golden response test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Storing a known-good API response and diffing each new build's output against it, so unintended changes are caught automatically before release."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F7F7F2; --surface:#FFFFFF; --accent:#1D4ED8; --accent-ink:#FFFFFF;
+  --ink:#16202B; --muted:#4A5A68; --line:#D8DEDB;
+  --display:'JetBrains Mono',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px;box-sizing:border-box}
+.fld textarea{min-height:110px;font-family:inherit}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.2rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JSON Diff Tool: Compare Two JSON Objects Side by Side">
+<meta name="twitter:description" content="Compare two JSON objects and instantly see added, removed and changed keys, free and online.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "JSON Diff Tool: Compare Two JSON Objects Side by Side", "item": "https://dev.fixoraa.tech/jsondiff/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="JsonDiff home">
+      <span class="fx-logo-tile" aria-hidden="true">🔁</span>
+      <span class="fx-brand">JsonDiff</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-json-split" aria-label="JsonDiff tool">
+<div class="tool-card"><h1>JSON Diff Tool</h1><p class="sub">Paste two JSON objects and see added, removed and changed keys at a glance.</p>
+<div class="presets"><button type="button" id="ps1">Simple change</button><button type="button" id="ps2">Profile update</button></div>
+<div class="row"><div class="fld"><label for="ja">First JSON (original)</label><textarea id="ja">{&quot;a&quot;:1,&quot;b&quot;:2}</textarea></div>
+<div class="fld"><label for="jb">Second JSON (updated)</label><textarea id="jb">{&quot;a&quot;:1,&quot;b&quot;:3,&quot;c&quot;:4}</textarea></div></div>
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Compare JSON</button></div>
+<div class="fld"><label>&nbsp;</label><button class="btn2" id="copyBtn" type="button">Copy result</button></div></div>
+<div class="result" id="res" aria-live="polite">Paste two JSON objects to compare them.</div>
+<p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why comparing JSON is harder than it looks</h2>
+<p>JSON is the lingua franca of modern software: configuration files, API responses, database exports and test fixtures are all JSON, and sooner or later you need to know what changed between two versions. Reading two JSON documents side by side works for a handful of keys, but real payloads run to hundreds or thousands of lines, and the human eye is terrible at spotting a single changed value in a wall of braces. A diff tool solves this by reducing the comparison to exactly three lists: keys that were added, keys that were removed, and keys whose values changed, which is usually all you actually need to know.</p>
+<p>The comparison is not as trivial as it sounds, because JSON has structure. Two objects can be textually different but semantically identical if their keys are in a different order, and two values can look similar but differ in type, such as the number one versus the string one, which are different values in JSON even though they print similarly. A good diff tool therefore compares parsed values, not raw text, and treats key order as irrelevant, so it reports real changes rather than formatting noise.</p>
+<h2>Added, removed and changed: the three lists</h2>
+<p>Added keys are those present in the new document but absent from the old one. They usually represent new features, new fields in an API response, or new configuration options, and they are generally safe, though a new required field can break older clients that do not expect it. Removed keys are the reverse: present before, gone now. Removals are the most dangerous kind of change in an API, because any client reading that field will suddenly get nothing, so removals deserve a deliberate deprecation process rather than a quiet deletion.</p>
+<p>Changed keys are those present in both documents with different values, and they carry the most information. A changed endpoint URL, a changed timeout, a changed feature flag: these are the edits that explain why behaviour changed after a deployment. When investigating a bug that appeared after a release, the changed list is usually the first place to look, and it is often short enough to read in full even when the documents themselves are enormous. The calculator above reports exactly these three lists for top-level keys, which covers the most common comparison tasks.</p>
+<h2>JSON types and equality traps</h2>
+<p>JSON has six value types: objects, arrays, strings, numbers, booleans and null, and equality between them is stricter than it looks. The number one is not equal to the string one, the boolean true is not equal to the number one, and null is not equal to false or to an empty string. A diff tool that compared values as text would miss some of these distinctions and invent others, so this tool compares the parsed values, which preserves type information and gives trustworthy results.</p>
+<p>Arrays deserve a note. Two arrays are considered different if any element differs, but this tool reports the key as changed rather than trying to diff the arrays element by element, which keeps the output readable. If you need element-level array diffs, specialised tools exist, but for configuration and API payloads the key-level answer is usually the right level of detail: it tells you which field to investigate, and you can then look at that field's values directly.</p>
+<h2>Common uses: APIs, configs and debugging</h2>
+<p>The most common use is API regression checking. When a backend team ships a new version, comparing the old and new responses for the same request reveals unintended changes before they reach users, such as a renamed field, a dropped field, or a value that changed type. Teams often automate this in tests, storing a golden response and diffing each build's output against it, which turns a vague sense that something changed into a precise list.</p>
+<p>Configuration drift is the second classic use. Two servers that should be identical, two environments that should match, or a configuration before and after an incident: diffing the JSON configs shows exactly what drifted, and the answer is often a single changed timeout or a forgotten feature flag. The same technique applies to infrastructure-as-code outputs, test fixtures, and exported data, anywhere two JSON documents should agree and do not.</p>
+<h2>Debugging with a diff</h2>
+<p>When a bug report says the app worked yesterday and broke today, the fastest investigation is often to diff the inputs rather than to read the code. Compare the API response from yesterday's cached copy with today's live response, compare the stored user settings before and after the failing action, or compare the request payload from a working client with one from a broken client. In each case the diff narrows the search from an entire system to a handful of keys, and the bug usually becomes obvious once the changed list is in front of you.</p>
+<p>This approach also works for data migrations. Before and after migrating a dataset, diff a sample of records to confirm that only intended fields changed, and that no field was silently dropped or retyped. A migration that changes a thousand records correctly and one field incorrectly is easy to miss by sampling values, but a diff of the record shapes catches it immediately, because the changed keys stand out against the unchanged majority.</p>
+<h2>Formatting, ordering and false positives</h2>
+<p>A frequent frustration with text-based diff tools is false positives from formatting: reordered keys, different indentation, or trailing commas in a superset format all show up as changes even though the data is identical. Comparing parsed JSON eliminates all of these, because key order and whitespace are not part of the data. If your workflow produces JSON with inconsistent formatting, always diff parsed values rather than text, or normalise both documents through a formatter first, so that formatting differences never masquerade as data changes.</p>
+<p>The reverse problem also exists: two documents that are semantically different but textually similar, such as a number that became a string, will be missed by a casual visual scan but caught by a parsed comparison. This is why eyeballing JSON diffs is unreliable in both directions, and why even a simple tool that reports the three key lists is a genuine improvement over reading two documents side by side.</p>
+<h2>Nested objects and when to go deeper</h2>
+<p>This tool compares top-level keys, which is the right granularity for most configuration and API work, but deeply nested documents sometimes need a deeper diff that reports full paths, such as user.address.city changed from Oslo to Bergen. If your documents nest more than two levels deep and you regularly need path-level detail, use a dedicated deep-diff library or tool, which will walk the whole tree and report every change with its path. The trade-off is output volume: a deep diff of a large document can run to hundreds of lines, while a top-level diff stays readable.</p>
+<p>A practical middle ground is to diff the top level first, identify the changed keys, and then diff only those sub-objects in a second pass. That keeps each step readable and still reaches any depth you need, and it mirrors how experienced developers debug: start broad, then zoom into the one branch that matters, rather than drowning in a full-tree diff from the start.</p>
+<h2>Best practices for JSON comparison</h2>
+<p>First, validate both documents before diffing, because a single syntax error makes comparison meaningless and the error message will point at the wrong document if you are not careful. Second, decide whether key order matters for your use case: for data it does not, but for some signature and canonicalisation schemes it does, and those schemes need specialised tools. Third, save the diff output alongside the documents when investigating incidents, because the list of changed keys is often the most concise incident record you can produce.</p>
+<p>Finally, treat removals as breaking changes in any API or shared format. Adding a field is usually safe, changing a value needs review, and removing a field needs a migration plan. If your diff shows a removal you did not expect, stop and investigate before shipping, because an unexpected removal is the most common cause of the it worked yesterday class of bug.</p>
+<ul><li>Diff parsed values, not raw text, to avoid formatting false positives.</li><li>Added keys are usually safe; removed keys are usually breaking.</li><li>Changed keys are the first place to look when behaviour shifts.</li><li>Type matters: 1, '1', true and null are all different values.</li><li>Diff top level first, then zoom into changed branches.</li></ul>
+<p>Comparing JSON well is a small skill with an outsized payoff: it turns mysterious behaviour changes into short, readable lists of exactly what moved. Paste two JSON objects above, read the added, removed and changed keys, and you will know in seconds whether two documents agree, and if not, precisely where they part ways.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What does a JSON diff tool show?</summary><p>Three lists: keys added in the new document, keys removed from the old one, and keys present in both with different values.</p></details>
+<details><summary>Does key order matter in a JSON diff?</summary><p>No, when comparing parsed values. Key order is not part of the data, so reordered keys are not reported as changes by this tool.</p></details>
+<details><summary>Is the number 1 the same as the string &#x27;1&#x27; in JSON?</summary><p>No. JSON types matter: the number 1, the string '1', the boolean true and null are all different values.</p></details>
+<details><summary>Why is removing a JSON key dangerous?</summary><p>Any client or system reading that field will suddenly get nothing, so removals in APIs and shared formats should be treated as breaking changes with a migration plan.</p></details>
+<details><summary>What if my JSON is invalid?</summary><p>The tool reports which document failed to parse. Common causes are missing commas, unquoted keys, trailing commas and single quotes instead of double quotes.</p></details>
+<details><summary>Can this tool diff nested objects?</summary><p>It compares top-level keys and reports a key as changed if anything inside it differs. For path-level detail, diff the changed sub-object in a second pass.</p></details>
+<details><summary>How do I use JSON diff for debugging?</summary><p>Compare the API response or config from before the bug appeared with the current one. The changed keys usually point straight at the cause.</p></details>
+<details><summary>What is a golden response test?</summary><p>Storing a known-good API response and diffing each new build's output against it, so unintended changes are caught automatically before release.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/csvjson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CsvJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/xmljson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">XmlJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/commitcraft/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CommitCraft</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/edpicalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">EDPICalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/envparse/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">EnvParse</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/fakerly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Fakerly</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/flatjson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FlatJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsonpath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSONPath</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">JsonDiff</div>
+    <p>JsonDiff compares two JSON objects and lists exactly which keys were added, removed or changed.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcJsonDiff(a,b){
+  var added=[],removed=[],changed=[];
+  for(var k in b){if(!(k in a)){added.push(k);}else if(JSON.stringify(a[k])!==JSON.stringify(b[k])){changed.push(k);}}
+  for(var k2 in a){if(!(k2 in b)){removed.push(k2);}}
+  added.sort();removed.sort();changed.sort();
+  return {added:added,removed:removed,changed:changed};
+}
+if (typeof document !== 'undefined') {
+  var btn=document.getElementById('calcBtn');
+  if(btn){btn.onclick=function(){
+    var el=document.getElementById('res');
+    var a,b;
+    try{a=JSON.parse(document.getElementById('ja').value);}catch(e){el.textContent='First JSON is invalid. Check brackets, commas and quotes.';return;}
+    try{b=JSON.parse(document.getElementById('jb').value);}catch(e){el.textContent='Second JSON is invalid. Check brackets, commas and quotes.';return;}
+    var r=calcJsonDiff(a,b);
+    var fmt=function(arr){return arr.length?arr.join(', '):'none';};
+    el.innerHTML='<b>Comparison complete</b><br>Added: '+fmt(r.added)+'<br>Removed: '+fmt(r.removed)+'<br>Changed: '+fmt(r.changed);
+    saveHist('added '+r.added.length+', removed '+r.removed.length+', changed '+r.changed.length);
+    showHist();
+  };}
+  var s1=document.getElementById('ps1');if(s1){s1.onclick=function(){document.getElementById('ja').value='{"a":1,"b":2}';document.getElementById('jb').value='{"a":1,"b":3,"c":4}';document.getElementById('calcBtn').click();};}
+  var s2=document.getElementById('ps2');if(s2){s2.onclick=function(){document.getElementById('ja').value='{"name":"Ana","age":30}';document.getElementById('jb').value='{"name":"Bo","age":30,"city":"Oslo"}';document.getElementById('calcBtn').click();};}
+
+  var histKey='fxhist';
+  function showHist(){try{var h=JSON.parse(localStorage.getItem(histKey)||'[]');var el=document.getElementById('hist');if(el&&h.length){el.textContent='Recent: '+h.slice(-3).join('  |  ');}}catch(e){}}
+  function saveHist(s){try{var h=JSON.parse(localStorage.getItem(histKey)||'[]');h.push(s);if(h.length>5){h.shift();}localStorage.setItem(histKey,JSON.stringify(h));}catch(e){}}
+  var cp=document.getElementById('copyBtn');if(cp){cp.onclick=function(){var el=document.getElementById('res');if(!el){return;}var t=el.textContent||'';try{if(typeof navigator!=='undefined'&&navigator.clipboard){navigator.clipboard.writeText(t);}}catch(e){}};}
+  var ps=document.querySelectorAll('[data-preset]');
+  for(var i=0;i<ps.length;i++){(function(b){b.onclick=function(){var v=b.getAttribute('data-preset');var parts=v.split(',');for(var j=0;j<parts.length;j++){var kv=parts[j].split(':');var inp=document.getElementById(kv[0]);if(inp){inp.value=kv[1];}}var btn=document.getElementById('calcBtn');if(btn){btn.click();}};}) (ps[i]);}
+  showHist();
+}
+
+</script>
+</body>
+</html>

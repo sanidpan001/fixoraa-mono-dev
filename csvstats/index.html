@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Statistics Calculator: Column Stats, Rows &amp; Summary</title>
+<meta name="description" content="Paste CSV data and instantly get row and column counts plus sum, mean, minimum and maximum for every numeric column.">
+<link rel="canonical" href="https://dev.fixoraa.tech/csvstats/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="CSV Statistics Calculator: Column Stats, Rows &amp; Summary">
+<meta property="og:description" content="Paste CSV data and instantly get row and column counts plus sum, mean, minimum and maximum for every numeric column.">
+<meta property="og:url" content="https://dev.fixoraa.tech/csvstats/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "CsvStats",
+      "url": "https://dev.fixoraa.tech/csvstats/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Paste CSV data and instantly get row and column counts plus sum, mean, minimum and maximum for every numeric column.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What statistics does a CSV summary include?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Row and column counts, plus for each numeric column: count of numeric values, sum, mean, minimum and maximum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the count lower than the row count for a column?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some cells in that column are blank or contain text, so they are not counted as numbers. The gap shows how much data is missing or needs cleaning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the first row need to be headers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, this calculator treats the first row as headers. If your file has no header row, add one first, or the first data row will be lost from the statistics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my CSV uses semicolons instead of commas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It will appear as a single column. Re-save or convert the file with comma separators before summarising."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a text column show no statistics?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Statistics are computed only for columns whose values parse as numbers. Text columns like product names correctly get no numeric summary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I spot outliers with a summary?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the minimum and maximum. An impossible value, like an age of 999, usually means a placeholder or error code hiding in the data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I summarise identifier columns like product codes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Identifiers may look numeric, but their mean and sum are meaningless, and parsing can strip leading zeros. Treat them as text."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What should I check after cleaning a CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rerun the summary and confirm the row count and statistics changed exactly as intended, with no unexpected drops or shifts."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F0FDF9; --surface:#FFFFFF; --accent:#065F46; --accent-ink:#FFFFFF;
+  --ink:#122620; --muted:#466052; --line:#C6E6DA;
+  --display:'Plus Jakarta Sans',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px;box-sizing:border-box}
+.fld textarea{min-height:110px;font-family:inherit}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.2rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CSV Statistics Calculator: Column Stats, Rows &amp; Summary">
+<meta name="twitter:description" content="Paste CSV data and instantly get row and column counts plus sum, mean, minimum and maximum for every numeric column.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "CSV Statistics Calculator: Column Stats, Rows & Summary", "item": "https://dev.fixoraa.tech/csvstats/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="CsvStats home">
+      <span class="fx-logo-tile" aria-hidden="true">📊</span>
+      <span class="fx-brand">CsvStats</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-csv-table" aria-label="CsvStats tool">
+<div class="tool-card"><h1>CSV Statistics Calculator</h1><p class="sub">Paste CSV data and get an instant summary: rows, columns and stats for every numeric column.</p>
+<div class="presets"><button type="button" id="ps1">Shop sales</button><button type="button" id="ps2">City temperatures</button></div>
+<div class="fld"><label for="csv">CSV data (first row = headers)</label><textarea id="csv">product,price,qty
+pen,2,10
+book,5,4
+bag,20,2</textarea></div>
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Summarise CSV</button></div>
+<div class="fld"><label>&nbsp;</label><button class="btn2" id="copyBtn" type="button">Copy result</button></div></div>
+<div class="result" id="res" aria-live="polite">Paste CSV data with a header row to see its summary.</div>
+<p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What a CSV summary tells you, and why you need one</h2>
+<p>CSV files are the workhorse of everyday data: spreadsheet exports, survey results, sales records, sensor logs and database dumps all arrive as comma-separated values, and the first question about any new file is always the same, what is actually in here? A summary answers that question in seconds: how many rows and columns the file has, which columns are numeric, and for each numeric column the count, sum, mean, minimum and maximum. Those few numbers catch most data problems before they cause real damage, from a missing column to a wildly wrong value that slipped in during export.</p>
+<p>The habit of summarising first is what separates careful data work from hopeful data work. Opening a large CSV in a spreadsheet and scrolling is slow and unreliable, while a summary gives you the shape of the data at a glance and flags the anomalies worth investigating. If a column you expected to be numeric shows no statistics, it probably contains text, blanks or formatting that needs cleaning. If a maximum is ten times larger than you expected, there is probably a misplaced decimal or a unit error hiding in the file.</p>
+<h2>Rows, columns and the header row</h2>
+<p>The summary starts with structure: the number of data rows, excluding the header, and the number of columns, taken from the header row. A mismatch between the row count you expected and the row count you got is the most common early warning in data work, and it usually means a truncated export, a duplicated header partway through the file, or blank lines that a tool counted differently. Always compare the reported row count with the source system's record count before doing anything else with the data.</p>
+<p>Headers matter more than they seem. A CSV without a header row forces every tool to guess what each column means, and a header with trailing spaces or inconsistent capitalisation, such as Price versus price, can split one logical column into two. This calculator treats the first row as headers and trims whitespace from header names, which handles the most common formatting quirks, but if your file has no header row, add one before summarising, or the first data row will be mistaken for headers and silently lost from the statistics.</p>
+<h2>Count, sum, mean, minimum and maximum</h2>
+<p>For each numeric column, five statistics tell most of the story. Count is how many values in the column are actually numeric, which may be less than the row count if some cells are blank or contain text, and that gap is itself informative: a count well below the row count means missing data. Sum is the total, useful for quantities like revenue or units sold, and it is the number most likely to reveal a unit error, since a sum in the wrong currency or scale is usually obviously wrong. Mean is the average, the single best one-number description of a typical value, though it is sensitive to outliers.</p>
+<p>Minimum and maximum bracket the data and are the fastest outlier detectors available. A human age column with a maximum of nine hundred and ninety-nine almost certainly contains a placeholder value for unknown ages, and a temperature column with a minimum of minus nine hundred suggests a sensor error code rather than real weather. Whenever a minimum or maximum looks impossible for the quantity being measured, investigate those rows before trusting any average computed from the column, because a single extreme value can drag a mean far from the truth.</p>
+<h2>Worked example: shop sales</h2>
+<p>Consider a small sales file with columns product, price and qty, and three rows: pen at price two, quantity ten; book at price five, quantity four; bag at price twenty, quantity two. The summary reports three rows and three columns, and for the price column a count of three, sum of twenty-seven, mean of nine, minimum of two and maximum of twenty, while the qty column gives count three, sum sixteen, mean five point three three, minimum two and maximum ten. The product column, being text, correctly gets no numeric statistics, which confirms the tool is reading the file as intended.</p>
+<p>From those numbers you can already reason about the business: the average item price is nine, total units sold are sixteen, and the most expensive item is ten times the cheapest, which suggests a wide product range. None of that required opening a spreadsheet or writing a formula, and for a file with thousands of rows the same summary is produced just as quickly, which is the point: summary statistics scale, while scrolling does not.</p>
+<h2>Missing values and messy data</h2>
+<p>Real CSV files are rarely clean. Blank cells, the text N/A, dashes, currency symbols and thousands separators all interfere with numeric parsing, and different tools handle them differently. This calculator treats a cell as numeric only if it parses cleanly as a number, so currency symbols and separators cause a cell to be skipped rather than misread, and the count for that column will reveal how many cells were skipped. If a column's count is much lower than its row count, inspect the skipped cells: they may be genuinely missing data, or they may be numbers in disguise that need cleaning before analysis.</p>
+<p>A related trap is the column that looks numeric but is actually an identifier, such as a product code or a postcode with leading zeros. Summarising such a column gives a mean and sum that are meaningless, and worse, parsing may strip leading zeros and corrupt the identifiers. The rule is simple: summarise only columns where the numbers represent quantities, and treat identifier columns as text no matter how numeric they look.</p>
+<h2>Beyond the basics: what summary statistics do not show</h2>
+<p>Five statistics per column are a start, not a full analysis. They do not show the distribution: two columns can share the same mean and range while one is evenly spread and the other is clustered at the extremes, which is why histograms and medians matter for serious work. They do not show relationships between columns, such as whether price and quantity move together, which needs correlation or a scatter plot. And they do not show time patterns, which need the data sorted by date and plotted as a series.</p>
+<p>Treat the summary as triage, not diagnosis. Its job is to tell you the file's shape, catch gross errors, and point you toward the columns and rows that deserve a closer look. Once the summary looks sane, move on to the analysis your question actually requires, whether that is a chart, a pivot, a filter, or a statistical test, with confidence that the underlying data is roughly what you think it is.</p>
+<h2>CSV pitfalls that a summary exposes</h2>
+<p>Several classic CSV problems show up immediately in a summary. A file with a different number of columns per row, usually from an unescaped comma inside a text field, produces shifting statistics and a column count that does not match the header. A file saved with a semicolon separator, common in European locales, appears as a single column, which the summary reveals at once. A file with duplicated headers mid-file shows up as a sudden drop in numeric counts, because the repeated header row contributes no numbers. Each of these is a five-second diagnosis once you look at the summary, and a long debugging session if you do not.</p>
+<p>Encoding issues are another frequent culprit. A file saved in a legacy encoding may show garbled characters in text columns, and while the numeric statistics will still be correct, the garbled headers are a warning that the file needs re-saving in UTF-8 before it is shared or imported elsewhere. The summary does not fix encoding, but it surfaces the symptom early, when fixing it is cheap.</p>
+<h2>From summary to spreadsheet or script</h2>
+<p>Once the summary checks out, the natural next step depends on the size of the file and the question being asked. For a few hundred rows, a spreadsheet pivot table or chart is fastest. For thousands of rows or repeated analyses, a script in Python or a similar language, using a library that reads CSV properly with quoted fields and embedded commas, is more reliable than a spreadsheet, because it handles edge cases consistently and can be rerun whenever the file updates. Either way, keep the summary step in the workflow: rerun it after any cleaning or transformation, and confirm the row count and statistics moved exactly as intended and no further.</p>
+<p>If you share CSV data with others, include a summary alongside the file, or at least the row count and the meaning of each column, because a file without that context invites misinterpretation. A short data note that says what each column means, what units it uses, and how missing values are represented prevents more errors than any amount of clever analysis applied to a misunderstood file.</p>
+<ul><li>Always summarise a new CSV before analysing it.</li><li>Compare row count with the source system's record count.</li><li>A count below the row count means missing or non-numeric cells.</li><li>Check min and max for impossible values before trusting the mean.</li><li>Identifier columns that look numeric should be treated as text.</li></ul>
+<p>A CSV summary is a small investment that pays for itself every time it catches a truncated export, a hidden text value, or an impossible maximum before that error reaches a report or a decision. Paste your data above, check the rows, columns and per-column statistics, and only then move on to the analysis you actually came to do.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What statistics does a CSV summary include?</summary><p>Row and column counts, plus for each numeric column: count of numeric values, sum, mean, minimum and maximum.</p></details>
+<details><summary>Why is the count lower than the row count for a column?</summary><p>Some cells in that column are blank or contain text, so they are not counted as numbers. The gap shows how much data is missing or needs cleaning.</p></details>
+<details><summary>Does the first row need to be headers?</summary><p>Yes, this calculator treats the first row as headers. If your file has no header row, add one first, or the first data row will be lost from the statistics.</p></details>
+<details><summary>What if my CSV uses semicolons instead of commas?</summary><p>It will appear as a single column. Re-save or convert the file with comma separators before summarising.</p></details>
+<details><summary>Why does a text column show no statistics?</summary><p>Statistics are computed only for columns whose values parse as numbers. Text columns like product names correctly get no numeric summary.</p></details>
+<details><summary>How do I spot outliers with a summary?</summary><p>Check the minimum and maximum. An impossible value, like an age of 999, usually means a placeholder or error code hiding in the data.</p></details>
+<details><summary>Should I summarise identifier columns like product codes?</summary><p>No. Identifiers may look numeric, but their mean and sum are meaningless, and parsing can strip leading zeros. Treat them as text.</p></details>
+<details><summary>What should I check after cleaning a CSV?</summary><p>Rerun the summary and confirm the row count and statistics changed exactly as intended, with no unexpected drops or shifts.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/alphablend/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Color Alpha Blending Calculator: RGBA Over Background Result</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/bitratecalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BitrateCalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/breakpoint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cablelength/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cable Signal Loss Calculator: Length vs Signal Loss by Cable Type</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/chmodly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Chmodly</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/csvjson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CsvJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/datacap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Data Cap Calculator: Days Until Your Data Runs Out</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/digitaldeclutter/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Digital Declutter Calculator: Apps, Photos, and Files to Clear</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">CsvStats</div>
+    <p>CsvStats summarises any CSV paste with row and column counts and statistics for each numeric column.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcCsvStats(text){
+  var lines=(text||'').trim().split(/\r?\n/).filter(function(l){return l.trim().length>0;});
+  if(!lines.length){return {rows:0,cols:0,stats:[]};}
+  var headers=lines[0].split(',').map(function(h){return h.trim();});
+  var cols=headers.length;
+  var rows=lines.length-1;
+  var stats=[];
+  for(var c=0;c<cols;c++){
+    var vals=[];
+    for(var r=1;r<lines.length;r++){
+      var cells=lines[r].split(',');
+      var v=parseFloat((cells[c]||'').trim());
+      if(!isNaN(v)){vals.push(v);}
+    }
+    if(vals.length){
+      var sum=0,mn=vals[0],mx=vals[0];
+      for(var i=0;i<vals.length;i++){sum+=vals[i];if(vals[i]<mn){mn=vals[i];}if(vals[i]>mx){mx=vals[i];}}
+      stats.push({name:headers[c],count:vals.length,sum:Math.round(sum*100)/100,mean:Math.round(sum/vals.length*100)/100,min:mn,max:mx});
+    }
+  }
+  return {rows:rows,cols:cols,stats:stats};
+}
+if (typeof document !== 'undefined') {
+  var btn=document.getElementById('calcBtn');
+  if(btn){btn.onclick=function(){
+    var el=document.getElementById('res');
+    var r=calcCsvStats(document.getElementById('csv').value);
+    if(!r.rows&&!r.cols){el.textContent='No CSV data found. Paste data with a header row first.';return;}
+    var lines=['<b>'+r.rows+' rows, '+r.cols+' columns</b>'];
+    for(var i=0;i<r.stats.length;i++){var s=r.stats[i];lines.push(s.name+': n='+s.count+', sum='+s.sum+', mean='+s.mean+', min='+s.min+', max='+s.max);}
+    if(!r.stats.length){lines.push('No numeric columns found.');}
+    el.innerHTML=lines.join('<br>');
+    saveHist(r.rows+' rows, '+r.cols+' cols');
+    showHist();
+  };}
+  var s1=document.getElementById('ps1');if(s1){s1.onclick=function(){var nl=String.fromCharCode(10);document.getElementById('csv').value='product,price,qty'+nl+'pen,2,10'+nl+'book,5,4';document.getElementById('calcBtn').click();};}
+  var s2=document.getElementById('ps2');if(s2){s2.onclick=function(){var nl=String.fromCharCode(10);document.getElementById('csv').value='city,temp'+nl+'Oslo,12'+nl+'Paris,18'+nl+'Rome,22';document.getElementById('calcBtn').click();};}
+
+  var histKey='fxhist';
+  function showHist(){try{var h=JSON.parse(localStorage.getItem(histKey)||'[]');var el=document.getElementById('hist');if(el&&h.length){el.textContent='Recent: '+h.slice(-3).join('  |  ');}}catch(e){}}
+  function saveHist(s){try{var h=JSON.parse(localStorage.getItem(histKey)||'[]');h.push(s);if(h.length>5){h.shift();}localStorage.setItem(histKey,JSON.stringify(h));}catch(e){}}
+  var cp=document.getElementById('copyBtn');if(cp){cp.onclick=function(){var el=document.getElementById('res');if(!el){return;}var t=el.textContent||'';try{if(typeof navigator!=='undefined'&&navigator.clipboard){navigator.clipboard.writeText(t);}}catch(e){}};}
+  var ps=document.querySelectorAll('[data-preset]');
+  for(var i=0;i<ps.length;i++){(function(b){b.onclick=function(){var v=b.getAttribute('data-preset');var parts=v.split(',');for(var j=0;j<parts.length;j++){var kv=parts[j].split(':');var inp=document.getElementById(kv[0]);if(inp){inp.value=kv[1];}}var btn=document.getElementById('calcBtn');if(btn){btn.click();}};}) (ps[i]);}
+  showHist();
+}
+
+</script>
+</body>
+</html>

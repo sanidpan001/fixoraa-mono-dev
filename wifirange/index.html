@@ -7,7 +7,6 @@
 <meta name="description" content="Estimate usable WiFi range through walls and floors, and see where to place a router, extender or mesh node.">
 <link rel="canonical" href="https://dev.fixoraa.tech/wifirange/">
 <link rel="preconnect" href="https://www.highrevenueformat.com">
-<link rel="preconnect" href="https://peacefulbicycle.com">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="WiFi Coverage Range Estimator — How Far Will Your WiFi Reach?">
 <meta property="og:description" content="Estimate usable WiFi range through walls and floors, and see where to place a router, extender or mesh node.">
@@ -162,6 +161,11 @@ body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1
 
 .wifi{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:56rem}.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.1rem}.card label{display:block;font-weight:600}.card input,.card select{width:100%;padding:.6rem;border:1px solid var(--line);border-radius:10px;margin-top:.3rem;font-size:1rem}.card.sig{grid-column:1/-1;text-align:center}.bars{display:flex;gap:.35rem;justify-content:center;align-items:flex-end;height:44px;margin-bottom:.6rem}.bars span{width:18px;background:var(--accent);border-radius:5px 5px 0 0}.bars span:nth-child(1){height:25%}.bars span:nth-child(2){height:50%}.bars span:nth-child(3){height:75%}.bars span:nth-child(4){height:100%}.presets{display:flex;flex-wrap:wrap;gap:.45rem;grid-column:1/-1}.presets button,.go,.copy{border:2px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.5rem 1rem;font-weight:600;cursor:pointer;min-height:44px}.go{background:var(--accent);color:var(--accent-ink);margin-top:.8rem}.big{font-family:var(--display);font-size:2.4rem;font-weight:700}.biglab{color:var(--muted)}.sub{color:var(--muted);margin:.4rem 0 1.2rem;max-width:44rem}.note{color:var(--accent);font-weight:600}@media(max-width:640px){.wifi{grid-template-columns:1fr}.big{font-size:2rem}}
 </style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WiFi Coverage Range Estimator — How Far Will Your WiFi Reach?">
+<meta name="twitter:description" content="Estimate usable WiFi range through walls and floors, and see where to place a router, extender or mesh node.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "WiFi Coverage Range Estimator", "item": "https://dev.fixoraa.tech/wifirange/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
 </head>
 <body>
 <header class="fx-header">
@@ -194,22 +198,22 @@ body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1
   <section class="tool-sec tpl-signal-map" aria-label="WiFiRange tool">
 <h1>WiFi Coverage Range Estimator</h1><p class="sub">Walls and floors eat signal. Estimate your usable range before you move the router.</p><div class="wifi"><div class="card"><label>Router nominal range, open air (m)<input id="nom" type="number" min="0" step="any" value="50"></label></div><div class="card"><label>Walls between router and device<input id="walls" type="number" min="0" max="20" step="1" value="2"></label></div><div class="card"><label>Floors between router and device<select id="floor"><option value="0" selected>Same floor</option><option value="1">One floor apart</option></select></label></div><div class="card sig"><div class="bars"><span></span><span></span><span></span><span></span></div><p class="big" id="rR">&mdash;</p><p class="biglab">estimated usable range</p><p>Signal quality: <b id="rQ">&mdash;</b></p><p id="rTip"></p></div><div class="presets"><span>Presets:</span><button type="button" data-n="50" data-w="2">Flat, 2 walls</button><button type="button" data-n="60" data-w="4">House, 4 walls</button><button type="button" data-n="40" data-w="1">Open plan</button></div></div><button class="go" id="calc">Estimate range</button><button class="copy" id="copy">Copy result</button><button class="copy" id="save">Save to history</button><ul id="hist"></ul><p class="note" id="err"></p>
   </section>
-  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pb-4" role="complementary" aria-label="Advertisement">
-  <div class="mx-auto text-center" style="max-width:300px">
+  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
     <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
     <div class="flex justify-center overflow-hidden">
-      <script>
-      (function(grnp){
-      var d = document,
-          s = d.createElement('script'),
-          l = d.currentScript || d.scripts[d.scripts.length - 1];
-      s.settings = grnp || {};
-      s.src = "\/\/peacefulbicycle.com\/bnXtVJsnd.GElF0oYVWQcY\/Qe\/mf9qu-ZqUtlZk\/PzTHcx1LM\/jWIZwkMTj\/U\/t-NrzmUnyOMsj\/AzydO\/Qx";
-      s.async = true;
-      s.referrerPolicy = 'no-referrer-when-downgrade';
-      l.parentNode.insertBefore(s, l);
-      })({})
-      </script>
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
     </div>
   </div>
 </div>
@@ -227,6 +231,7 @@ body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1
   </section>
 </main>
 
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/phonebattery/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Phone Battery Drain Estimator: How Long Will Your Battery Last?</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/dlcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DlCalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/camcheck/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CamCheck</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cssfilter/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CssFilter</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/datacap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Data Cap Calculator: Days Until Your Data Runs Out</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gitaid/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GitAid</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/jsonpath/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">JSONPath</a></li></ul></section>
 <footer class="fx-footer">
   <div class="fx-container">
     <div class="fx-brand">WiFiRange</div>

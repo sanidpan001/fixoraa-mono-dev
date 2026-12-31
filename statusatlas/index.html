@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StatusAtlas — HTTP Status Codes Explained: Searchable 1xx–5xx Reference</title>
-<meta name="description" content="Free HTTP status code reference. Search and filter every common status code with plain-English meanings, when you will see it, and how to fix it — with copy-ready snippets.">
+<title>HTTP Status Codes Explained: Searchable 1xx–5xx | StatusAtlas</title>
+<meta name="description" content="Free HTTP status code reference. Search and filter every common status code with plain-English meanings, when you will see it, and how to fix it">
 <link rel="canonical" href="https://dev.fixoraa.tech/statusatlas/">
 <meta property="og:title" content="StatusAtlas — HTTP Status Codes Explained: Searchable 1xx–5xx Reference">
 <meta property="og:description" content="Free HTTP status code reference. Search and filter every common status code with plain-English meanings, when you will see it, and how to fix it — with copy-ready snippets.">
@@ -31,6 +31,12 @@ table.dt th{background:#f1f5f9}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "StatusAtlas", "url": "https://dev.fixoraa.tech/statusatlas/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free HTTP status code reference. Search and filter every common status code with plain-English meanings, when you will see it, and how to fix it \u2014 with copy-ready snippets."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the difference between 401 and 403?", "acceptedAnswer": {"@type": "Answer", "text": "401 means the server does not know who you are \u2014 log in or send a valid token. 403 means it knows exactly who you are and you are not allowed. Re-logging fixes 401; only a permissions change fixes 403."}}, {"@type": "Question", "name": "Should I use 301 or 302 for a redirect?", "acceptedAnswer": {"@type": "Answer", "text": "301 (permanent) when the move is forever \u2014 browsers and search engines update their records and rankings transfer. 302 (temporary) for short detours like maintenance or tests, where the original URL keeps its claim."}}, {"@type": "Question", "name": "What should my app do on a 429?", "acceptedAnswer": {"@type": "Answer", "text": "Slow down. Wait at least as long as the Retry-After header says, then retry with exponential backoff. Hammering a rate limiter converts a short pause into a longer block."}}, {"@type": "Question", "name": "Is a 404 bad for SEO?", "acceptedAnswer": {"@type": "Answer", "text": "A few are normal \u2014 the web rots naturally. Many 404s on URLs that used to work waste crawl budget and disappoint visitors arriving from links. Redirect moved pages with a 301, and use 410 for content deliberately retired."}}, {"@type": "Question", "name": "502 or 504 \u2014 which is which?", "acceptedAnswer": {"@type": "Answer", "text": "502 Bad Gateway: the proxy received an invalid response from the upstream server (often crashed or mid-deploy). 504 Gateway Timeout: the upstream simply took too long. Both are server-side; users can only retry later."}}, {"@type": "Question", "name": "Why is 418 in the list \u2014 is it real?", "acceptedAnswer": {"@type": "Answer", "text": "It is genuinely standardised, born as an April Fools' RFC joke about teapots, and a few real services use it as a playful refusal. It is kept in the atlas because developers do meet it and deserve a straight answer with the smile included."}}]}</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HTTP Status Codes Explained: Searchable 1xx–5xx | StatusAtlas">
+<meta name="twitter:description" content="Free HTTP status code reference. Search and filter every common status code with plain-English meanings, when you will see it, and how to fix it">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "StatusAtlas", "item": "https://dev.fixoraa.tech/statusatlas/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
 </head>
 <body id="top">
 <header class="sticky top-0 z-40 shadow-md" style="background:#0F172A">
@@ -76,28 +82,23 @@ table.dt th{background:#f1f5f9}
   <div id="list" class="mt-4 space-y-2"></div>
  </div>
 </main>
-<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pb-4" role="complementary" aria-label="Advertisement">
-  <div class="mx-auto text-center" style="max-width:728px">
-    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
-    <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pb-4" role="complementary" aria-label="Advertisement">
-  <div class="mx-auto text-center" style="max-width:300px">
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
     <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
     <div class="flex justify-center overflow-hidden">
-      <script>
-(function(grnp){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = grnp || {};
-s.src = "\/\/peacefulbicycle.com\/bnXtVJsnd.GElF0oYVWQcY\/Qe\/mf9qu-ZqUtlZk\/PzTHcx1LM\/jWIZwkMTj\/U\/t-NrzmUnyOMsj\/AzydO\/Qx";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
 </script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
     </div>
-  </div>
-</div>
   </div>
 </div>
 <section class="mx-auto max-w-4xl px-4 sm:px-6 pb-6">
@@ -133,6 +134,7 @@ l.parentNode.insertBefore(s, l);
 <details class="faq"><summary>Why is 418 in the list — is it real?</summary><p>It is genuinely standardised, born as an April Fools' RFC joke about teapots, and a few real services use it as a playful refusal. It is kept in the atlas because developers do meet it and deserve a straight answer with the smile included.</p></details>
   </article>
 </section>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/scanova/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Scanova</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/uniinspect/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">UniInspect</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/vimcheat/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Vim Cheat Sheet: Searchable Commands by Mode</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/alphablend/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Color Alpha Blending Calculator: RGBA Over Background Result</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/apikeygen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">KeyForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/barforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BarForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/base32hex/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Base32Hex</a></li></ul></section>
 <footer class="mt-6 py-8" style="background:#0F172A;color:#F8FAFC">
   <div class="mx-auto max-w-6xl px-4 sm:px-6 text-center text-sm">
     <p class="font-bold text-base">StatusAtlas</p>
@@ -184,5 +186,6 @@ function cp(code){var s="fetch(url).then(r=>{ if(r.status==="+code+"){ /* handle
 render();
 
 </script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
 </body>
 </html>

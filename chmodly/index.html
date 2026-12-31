@@ -4,8 +4,8 @@
 <link rel="canonical" href="https://dev.fixoraa.tech/chmodly/">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Chmodly — Chmod Calculator &amp; Permission Converter</title>
-<meta name="description" content="Chmodly is a free chmod calculator: tick the rwx permission grid to get octal and symbolic notation instantly, convert both ways, use safe presets and copy the ready chmod command.">
+<title>Chmod Calculator &amp; Permission Converter | Chmodly</title>
+<meta name="description" content="Chmodly is a free chmod calculator: tick the rwx permission grid to get octal and symbolic notation instantly, convert both ways, use safe presets and copy the…">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -21,6 +21,16 @@ details summary{cursor:pointer}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does chmod 755 mean?","acceptedAnswer":{"@type":"Answer","text":"Chmod 755 gives the owner full read, write and execute access (7), while the group and everyone else get read and execute only (5 and 5). In symbolic form that is rwxr-xr-x. It is the most common setting for folders and executable scripts because the owner can change things while visitors can safely browse and run them."}},{"@type":"Question","name":"Why is chmod 777 dangerous?","acceptedAnswer":{"@type":"Answer","text":"Chmod 777 grants read, write and execute access to absolutely everyone, shown as rwxrwxrwx. Any account or compromised process on the machine can modify, replace or delete the file, which makes 777 a serious security risk on shared hosting and servers. Almost every problem blamed on permissions can be fixed with 755, 775 or 644 instead."}},{"@type":"Question","name":"How do I convert rwx permissions to a number?","acceptedAnswer":{"@type":"Answer","text":"Give read a value of 4, write a value of 2 and execute a value of 1, then add the values for each group of three letters. For example rwx adds up to 7, r-x adds up to 5 and r-- adds up to 4. Do this separately for owner, group and others and place the three totals side by side to get the octal mode, such as 754."}},{"@type":"Question","name":"What is the difference between 644 and 755?","acceptedAnswer":{"@type":"Answer","text":"Chmod 644 (rw-r--r--) is for regular files: the owner can read and write, everyone else can only read, and nobody can execute the file. Chmod 755 (rwxr-xr-x) adds execute for everyone, which folders need so people can open them and scripts need so they can run. A quick rule is files get 644 and folders get 755."}},{"@type":"Question","name":"What do setuid, setgid and the sticky bit do?","acceptedAnswer":{"@type":"Answer","text":"These are three special bits shown as a fourth leading digit. Setuid (4) runs a program with the file owner rights, setgid (2) runs it with the group rights or makes new files inherit the folder group, and the sticky bit (1) stops people deleting files they do not own inside a shared folder, like /tmp. Together they turn 755 into forms such as 4755, 2755 or 1755."}},{"@type":"Question","name":"How do I apply permissions to a folder and everything inside it?","acceptedAnswer":{"@type":"Answer","text":"Add the capital -R flag, for example chmod -R 755 myfolder, and chmod walks through the folder applying the mode to every file and subfolder inside it. Use it carefully: it gives files the same mode as folders, so executable bits can land on ordinary documents. Many people run separate find commands for files and folders when precision matters."}}]}
 </script>
+<meta property="og:title" content="Chmod Calculator &amp; Permission Converter | Chmodly">
+<meta property="og:description" content="Chmodly is a free chmod calculator: tick the rwx permission grid to get octal and symbolic notation instantly, convert both ways, use safe presets and copy the…">
+<meta property="og:url" content="https://dev.fixoraa.tech/chmodly/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chmod Calculator &amp; Permission Converter | Chmodly">
+<meta name="twitter:description" content="Chmodly is a free chmod calculator: tick the rwx permission grid to get octal and symbolic notation instantly, convert both ways, use safe presets and copy the…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Chmodly", "item": "https://dev.fixoraa.tech/chmodly/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
 </head>
 <body id="top" class="scan min-h-screen">
 <header class="sticky top-0 z-50 bg-black/90 backdrop-blur border-b border-green-900">
@@ -141,22 +151,22 @@ details summary{cursor:pointer}
     <div class="bg-[#071007] border border-green-900 rounded-xl p-4"><p class="mono font-bold text-green-400">Least privilege</p><p class="text-green-100/70 mt-1">Grant the smallest access that works. You can always loosen a mode later; breaches cannot be undone.</p></div>
   </section>
 
-  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pb-4" role="complementary" aria-label="Advertisement">
-  <div class="mx-auto text-center" style="max-width:300px">
+  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
     <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
     <div class="flex justify-center overflow-hidden">
-      <script>
-(function(grnp){
-var d = document,
-    s = d.createElement('script'),
-    l = d.currentScript || d.scripts[d.scripts.length - 1];
-s.settings = grnp || {};
-s.src = "\/\/peacefulbicycle.com\/bnXtVJsnd.GElF0oYVWQcY\/Qe\/mf9qu-ZqUtlZk\/PzTHcx1LM\/jWIZwkMTj\/U\/t-NrzmUnyOMsj\/AzydO\/Qx";
-s.async = true;
-s.referrerPolicy = 'no-referrer-when-downgrade';
-l.parentNode.insertBefore(s, l);
-})({})
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
 </script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
     </div>
   </div>
 </div>
@@ -191,7 +201,8 @@ l.parentNode.insertBefore(s, l);
       <details class="bg-black/40 border border-green-900 rounded-xl p-4"><summary class="font-bold text-green-200">How do I apply permissions to a folder and everything inside it?</summary><p class="mt-2">Add the capital -R flag, for example chmod -R 755 myfolder, and chmod walks through the folder applying the mode to every file and subfolder inside it. Use it carefully: it gives files the same mode as folders, so executable bits can land on ordinary documents. Many people run separate find commands for files and folders when precision matters.</p></details>
     </div>
   </article>
-  <footer class="text-center text-green-700 text-sm py-8 mono">Chmodly — tick it, read it, chmod it. Permissions, minus the guesswork.<p class="fx-credit" style="text-align:center;font-size:12.5px;opacity:.62;margin:10px auto 2px;letter-spacing:.01em">Made by <a href="https://fixoraa.tech" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px">Fixoraa</a></p>
+  <section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/alphablend/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Color Alpha Blending Calculator: RGBA Over Background Result</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/base64img/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Base64Img</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/binbridge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BinBridge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/bitratecalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BitrateCalc</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/breakpoint/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cablelength/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cable Signal Loss Calculator: Length vs Signal Loss by Cable Type</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/csvjson/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CsvJson</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/csvstats/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CSV Statistics Calculator: Column Stats, Rows &amp; Summary</a></li></ul></section>
+<footer class="text-center text-green-700 text-sm py-8 mono">Chmodly — tick it, read it, chmod it. Permissions, minus the guesswork.<p class="fx-credit" style="text-align:center;font-size:12.5px;opacity:.62;margin:10px auto 2px;letter-spacing:.01em">Made by <a href="https://fixoraa.tech" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px">Fixoraa</a></p>
 </footer>
 </main>
 
@@ -428,5 +439,6 @@ if (typeof module !== 'undefined' && module.exports) { module.exports = ChmodlyL
   render('init');
 })();
 </script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
 </body>
 </html>

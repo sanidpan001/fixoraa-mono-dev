@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy Generator — Create a Free Privacy Policy for</title>
+<meta name="description" content="Free privacy policy generator: answer a short form, toggle cookies, analytics, ads, GDPR and CCPA, and get a complete plain-English privacy policy to copy as…">
+<link rel="canonical" href="https://dev.fixoraa.tech/privacypolicy/">
+<meta property="og:title" content="Privacy Policy Generator — Create a Free Privacy Policy | PolicyPilot">
+<meta property="og:description" content="Generate a complete, plain-English privacy policy for your website or app in minutes. Copy as text or HTML, or print to PDF. Free, no signup.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dev.fixoraa.tech/privacypolicy/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PolicyPilot — Privacy Policy Generator",
+  "url": "https://dev.fixoraa.tech/privacypolicy/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Free privacy policy generator that builds a complete plain-English privacy policy from a short form, with automatic section numbering, GDPR and CCPA sections, text and HTML export, and print support."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this privacy policy generator really free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. PolicyPilot is completely free with unlimited usage — no signup, no paywall and no watermark. Fill in the form, toggle the features your site uses, and copy, download or print your finished policy as many times as you like." } },
+    { "@type": "Question", "name": "Is the generated privacy policy legal advice?", "acceptedAnswer": { "@type": "Answer", "text": "No. The document is a well-structured template written in plain English, not legal advice and not a substitute for a lawyer. Privacy law varies by country and by what your site actually does, so for a business handling sensitive data you should have the final policy reviewed by a qualified legal professional." } },
+    { "@type": "Question", "name": "Does my website need a privacy policy if I do not collect personal data?", "acceptedAnswer": { "@type": "Answer", "text": "Very likely yes. Most websites collect data automatically — server log files, cookies, analytics and contact forms all count. Laws such as the GDPR and the CCPA, and services such as Google AdSense and Google Analytics, require a privacy policy whenever personal data is processed, even passively." } },
+    { "@type": "Question", "name": "Do I need a privacy policy for Google AdSense and Google Analytics?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Google requires sites using AdSense or Analytics to publish a privacy policy that discloses the use of cookies, including advertising cookies, and how third parties may collect and use data. In this generator, turn on the Cookies, Analytics and Advertising toggles and the matching sections are written for you." } },
+    { "@type": "Question", "name": "How do I add the generated privacy policy to my website?", "acceptedAnswer": { "@type": "Answer", "text": "Click Copy as HTML and paste the markup into a new page on your site (for example yoursite.com/privacy-policy), or copy it as plain text into your page builder or CMS. Then link to that page from your website footer so visitors can find it on every page." } },
+    { "@type": "Question", "name": "How often should I update my privacy policy?", "acceptedAnswer": { "@type": "Answer", "text": "Review it whenever anything changes: a new analytics tool, a new ad network, a new form, a new third-party service, or a change in privacy law. Set the effective date in the generator to today, regenerate the document, and replace the old page — the section numbering updates automatically." } }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#26324B; --ink-soft:#4A5872; --paper:#FFFFFF; --desk:#FBF5E9;
+    --teal:#0B5D4E; --teal-dark:#084A3E; --amber:#9A5B00; --line:#E7DCC4;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);background:var(--desk);
+    background-image:radial-gradient(#EFE3C8 1px, transparent 1px);background-size:22px 22px;}
+  .font-serif-d{font-family:'Fraunces',Georgia,serif}
+  .desk-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;
+    box-shadow:0 1px 2px rgba(38,50,75,.05),0 12px 32px -18px rgba(38,50,75,.25)}
+  .field{width:100%;border:1.5px solid #D9CFB2;border-radius:12px;padding:.65rem .85rem;font-size:.95rem;background:#FFFDF6;color:var(--ink)}
+  .field:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,93,78,.18);background:#fff}
+  .flabel{display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.35rem}
+  /* toggle switch */
+  .tgl{position:relative;width:46px;height:26px;flex:none;cursor:pointer}
+  .tgl input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0}
+  .tgl .track{position:absolute;inset:0;border-radius:999px;background:#D9CFB2;transition:.2s;pointer-events:none}
+  .tgl .track:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.2s}
+  .tgl input:checked + .track{background:var(--teal)}
+  .tgl input:checked + .track:after{transform:translateX(20px)}
+  .tgl input:focus-visible + .track{box-shadow:0 0 0 3px rgba(11,93,78,.35)}
+  .tgl input:disabled + .track{opacity:.35}
+  .sub-toggles{border-left:3px solid var(--line);margin-left:1.4rem;padding-left:1rem}
+  /* paper sheet preview */
+  .sheet{background:#fff;border:1px solid #E3D9BE;border-radius:6px;
+    box-shadow:0 2px 4px rgba(38,50,75,.08),0 24px 48px -20px rgba(38,50,75,.35);
+    background-image:linear-gradient(#fff,#fff),linear-gradient(90deg,transparent 0,transparent 44px,#F6D9D2 44px,#F6D9D2 45px,transparent 45px);
+    background-blend-mode:normal}
+  .sheet-doc{font-family:'Fraunces',Georgia,serif;color:#2B2B26}
+  .sheet-doc h2{font-size:1.13rem;font-weight:700;margin:1.35rem 0 .45rem;color:#1E2A44}
+  .sheet-doc p{font-size:.96rem;line-height:1.65;margin:.4rem 0;font-family:Georgia,'Times New Roman',serif}
+  .btn-primary{background:var(--teal);color:#fff;font-weight:700;border-radius:12px;padding:.65rem 1.1rem;transition:.15s}
+  .btn-primary:hover{background:var(--teal-dark)}
+  .btn-ghost{background:#fff;border:1.5px solid #D9CFB2;color:var(--ink);font-weight:600;border-radius:12px;padding:.6rem 1rem;transition:.15s}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal-dark)}
+  .step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;
+    background:var(--teal);color:#fff;font-size:.8rem;font-weight:800;flex:none}
+  .check-item{display:flex;gap:.5rem;align-items:flex-start;font-size:.88rem;padding:.34rem 0}
+  @media print{
+    body{background:#fff;background-image:none}
+    .no-print,header,footer,#topAdWrap,#bottomAdWrap{display:none !important}
+    .sheet{box-shadow:none;border:none}
+    #workspace{display:block !important}
+    #previewCol{width:100% !important}
+  }
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy Policy Generator — Create a Free Privacy Policy for">
+<meta name="twitter:description" content="Free privacy policy generator: answer a short form, toggle cookies, analytics, ads, GDPR and CCPA, and get a complete plain-English privacy policy to copy as…">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Privacy Policy Generator", "item": "https://dev.fixoraa.tech/privacypolicy/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body class="antialiased">
+
+<!-- ===== Header ===== -->
+<header class="no-print sticky top-0 z-40 border-b" style="background:rgba(251,245,233,.92);backdrop-filter:blur(8px);border-color:var(--line)">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center gap-3 flex-wrap">
+    <a href="https://dev.fixoraa.tech/privacypolicy/" class="flex items-center gap-2.5 mr-auto">
+      <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl text-white text-xl font-serif-d font-bold" style="background:var(--teal);box-shadow:0 6px 14px -6px rgba(11,93,78,.6)">§</span>
+      <span class="leading-tight">
+        <span class="block font-serif-d font-bold text-xl tracking-tight">PolicyPilot</span>
+        <span class="block text-[11px] font-semibold tracking-wide" style="color:var(--ink-soft)">PRIVACY POLICY GENERATOR</span>
+      </span>
+    </a>
+    <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full" style="background:#FDF0D5;color:#7A4A00;border:1px solid #EBD9A8">✦ Unlimited Free Usage</span>
+    <nav class="flex items-center gap-2">
+      <a href="https://fixoraa.tech" class="btn-ghost !py-2 text-sm">Home</a>
+      <a href="https://fixoraa.tech" class="btn-primary !py-2 text-sm">More Tools</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Top Ad (Adsterra) ===== -->
+<div id="topAdWrap">
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== Hero ===== -->
+<section class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-6 text-center">
+  <p class="text-xs font-extrabold tracking-[0.22em] uppercase mb-3" style="color:var(--teal)">For website &amp; app owners</p>
+  <h1 class="font-serif-d font-bold text-4xl sm:text-5xl leading-tight tracking-tight">Privacy Policy Generator</h1>
+  <p class="mt-4 max-w-2xl mx-auto text-base sm:text-lg" style="color:var(--ink-soft)">Answer a short form, flip a few toggles for the cookies, analytics and services your site actually uses, and PolicyPilot drafts a complete, plain-English privacy policy — numbered, tidy and ready to paste onto your site.</p>
+  <div class="mt-6 flex flex-wrap justify-center gap-2 text-sm font-semibold">
+    <span class="px-3 py-1.5 rounded-full bg-white border" style="border-color:var(--line)">1 · Tell us about your site</span>
+    <span class="px-3 py-1.5 rounded-full bg-white border" style="border-color:var(--line)">2 · Toggle what applies</span>
+    <span class="px-3 py-1.5 rounded-full bg-white border" style="border-color:var(--line)">3 · Copy, print, publish</span>
+  </div>
+</section>
+
+<!-- ===== Workspace ===== -->
+<main id="workspace" class="mx-auto max-w-6xl px-4 sm:px-6 pb-10 grid gap-6 lg:grid-cols-12 items-start">
+
+  <!-- Form column -->
+  <div class="no-print lg:col-span-5 grid gap-6">
+
+    <section class="desk-card p-5 sm:p-6" aria-labelledby="step1h">
+      <h2 id="step1h" class="flex items-center gap-2.5 font-serif-d font-bold text-lg mb-4"><span class="step-num">1</span> About your website or app</h2>
+      <div class="grid gap-4">
+        <div>
+          <label class="flabel" for="f-name">Website / app name</label>
+          <input class="field" id="f-name" type="text" placeholder="e.g. Sunrise Bakery" autocomplete="off">
+        </div>
+        <div>
+          <label class="flabel" for="f-url">Website URL</label>
+          <input class="field" id="f-url" type="text" placeholder="e.g. www.sunrisebakery.com" autocomplete="off">
+        </div>
+        <div>
+          <label class="flabel" for="f-owner">Owner / company name</label>
+          <input class="field" id="f-owner" type="text" placeholder="e.g. Sunrise Bakery Ltd" autocomplete="off">
+        </div>
+        <div>
+          <label class="flabel" for="f-email">Contact email for privacy questions</label>
+          <input class="field" id="f-email" type="email" placeholder="e.g. privacy@sunrisebakery.com" autocomplete="off">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="flabel" for="f-date">Effective date</label>
+            <input class="field" id="f-date" type="date">
+          </div>
+          <div>
+            <label class="flabel" for="f-country">Country / state <span class="normal-case font-medium">(optional)</span></label>
+            <input class="field" id="f-country" type="text" placeholder="e.g. California, USA" autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-card p-5 sm:p-6" aria-labelledby="step2h">
+      <h2 id="step2h" class="flex items-center gap-2.5 font-serif-d font-bold text-lg mb-1"><span class="step-num">2</span> What your site does</h2>
+      <p class="text-sm mb-3" style="color:var(--ink-soft)">Switch on everything that applies. Each switch adds or removes a numbered section in the document — numbering fixes itself.</p>
+
+      <div class="divide-y" style="border-color:var(--line)">
+        <div class="py-3">
+          <div class="flex items-center justify-between gap-3">
+            <div><p class="font-semibold">Cookies</p><p class="text-sm" style="color:var(--ink-soft)">Your site stores cookies in visitors' browsers.</p></div>
+            <label class="tgl"><input type="checkbox" id="t-cookies" checked><span class="track"></span></label>
+          </div>
+          <div class="sub-toggles mt-2" id="cookieSubs">
+            <div class="flex items-center justify-between gap-3 py-1.5">
+              <p class="text-sm font-medium">Essential cookies <span style="color:var(--ink-soft)">(login, cart, security)</span></p>
+              <label class="tgl"><input type="checkbox" id="t-ck-essential" checked><span class="track"></span></label>
+            </div>
+            <div class="flex items-center justify-between gap-3 py-1.5">
+              <p class="text-sm font-medium">Analytics cookies <span style="color:var(--ink-soft)">(visitor statistics)</span></p>
+              <label class="tgl"><input type="checkbox" id="t-ck-analytics" checked><span class="track"></span></label>
+            </div>
+            <div class="flex items-center justify-between gap-3 py-1.5">
+              <p class="text-sm font-medium">Advertising cookies <span style="color:var(--ink-soft)">(ad personalisation)</span></p>
+              <label class="tgl"><input type="checkbox" id="t-ck-advertising" checked><span class="track"></span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Analytics tools</p><p class="text-sm" style="color:var(--ink-soft)">e.g. Google Analytics-style visitor measurement.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-analytics" checked><span class="track"></span></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Advertising networks</p><p class="text-sm" style="color:var(--ink-soft)">e.g. Google AdSense-style ads shown on your pages.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-advertising" checked><span class="track"></span></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">User accounts &amp; comments</p><p class="text-sm" style="color:var(--ink-soft)">Visitors can register, sign in or post comments.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-accounts"><span class="track"></span></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Contact &amp; newsletter forms</p><p class="text-sm" style="color:var(--ink-soft)">Forms that collect names and email addresses.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-forms" checked><span class="track"></span></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Third-party services</p><p class="text-sm" style="color:var(--ink-soft)">Payment processors, hosting, support chat and similar providers.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-services" checked><span class="track"></span></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Embedded third-party content</p><p class="text-sm" style="color:var(--ink-soft)">Embedded videos, maps, social posts or fonts from other sites.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-embeds"><span class="track"></span></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Server log files</p><p class="text-sm" style="color:var(--ink-soft)">Standard hosting logs (IP address, browser type, timestamps).</p></div>
+          <label class="tgl"><input type="checkbox" id="t-logs" checked><span class="track"></span></label>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Data retention</p><p class="text-sm" style="color:var(--ink-soft)">State how long you keep personal data.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-retention" checked><span class="track"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-card p-5 sm:p-6" aria-labelledby="step3h">
+      <h2 id="step3h" class="flex items-center gap-2.5 font-serif-d font-bold text-lg mb-1"><span class="step-num">3</span> Your audience</h2>
+      <p class="text-sm mb-3" style="color:var(--ink-soft)">Add the rights sections your visitors are entitled to.</p>
+      <div class="divide-y" style="border-color:var(--line)">
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">GDPR — visitors in Europe (EEA)</p><p class="text-sm" style="color:var(--ink-soft)">Adds access, correction, deletion and portability rights.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-gdpr" checked><span class="track"></span></label>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">CCPA — visitors in California</p><p class="text-sm" style="color:var(--ink-soft)">Adds know, delete, opt-out-of-sale and non-discrimination rights.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-ccpa"><span class="track"></span></label>
+        </div>
+        <div class="flex items-center justify-between gap-3 py-3">
+          <div><p class="font-semibold">Children's privacy (under 13)</p><p class="text-sm" style="color:var(--ink-soft)">States that the site does not knowingly collect children's data.</p></div>
+          <label class="tgl"><input type="checkbox" id="t-children" checked><span class="track"></span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="desk-card p-5 sm:p-6" aria-labelledby="checkh">
+      <h2 id="checkh" class="font-serif-d font-bold text-lg mb-1">Completeness checklist</h2>
+      <p class="text-sm mb-2" style="color:var(--ink-soft)"><span id="checkCount" class="font-bold" style="color:var(--teal-dark)">–</span> — areas a complete policy usually covers.</p>
+      <div id="checklist"></div>
+    </section>
+  </div>
+
+  <!-- Preview column -->
+  <div id="previewCol" class="lg:col-span-7 lg:sticky lg:top-24">
+    <div class="no-print flex flex-wrap items-center gap-2 mb-4">
+      <button class="btn-primary text-sm" id="btnCopyText" type="button">Copy as Text</button>
+      <button class="btn-ghost text-sm" id="btnCopyHTML" type="button">Copy as HTML</button>
+      <button class="btn-ghost text-sm" id="btnPrint" type="button">Print / Save PDF</button>
+      <span id="copyMsg" class="text-sm font-semibold" style="color:var(--teal-dark)" role="status"></span>
+    </div>
+
+    <div class="rounded-2xl px-4 py-3 mb-4 text-sm font-medium no-print" style="background:#FDF0D5;border:1px solid #EBD9A8;color:#6B4200">
+      <strong>Please note:</strong> this generator produces a clear, well-structured <em>template</em> based on your answers. It is not legal advice. If your site handles payments, health data or large amounts of personal information, have the final document reviewed by a qualified lawyer.
+    </div>
+
+    <article class="sheet px-6 py-8 sm:px-12 sm:py-10" id="sheet" aria-label="Generated privacy policy preview">
+      <div class="sheet-doc" id="docRender"></div>
+    </article>
+    <p class="no-print text-center text-sm mt-4" style="color:var(--ink-soft)">The preview updates live as you type and toggle. Section numbers re-order themselves automatically.</p>
+  </div>
+</main>
+
+<!-- ===== Bottom Ad (HilltopAds) ===== -->
+<div id="bottomAdWrap">
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===== SEO Article ===== -->
+<section class="no-print mx-auto max-w-4xl px-4 sm:px-6 py-10">
+  <article id="seoArticle" class="desk-card p-6 sm:p-10">
+    <h2 class="font-serif-d font-bold text-3xl mb-4">What Is a Privacy Policy — and Why Your Website Needs One</h2>
+    <p class="mb-4 leading-relaxed">A privacy policy is the page on your website that explains, in plain language, what personal information you collect from visitors, why you collect it, how you use and store it, who you share it with, and what rights visitors have over their own data. It is one of the most visited "boring" pages on the internet — and one of the most legally important. Whether you run a small blog, an online shop, a portfolio, a SaaS product or a mobile app, the moment your site uses cookies, analytics, contact forms, advertising or user accounts, you are processing personal data, and a privacy policy is how you tell people about it honestly.</p>
+    <p class="mb-4 leading-relaxed">Many website owners assume a privacy policy is only for big companies. That is a costly misunderstanding. Privacy laws do not ask how large your company is; they ask whether you collect personal data. A single contact form that stores an email address, a Google Analytics script that sets a cookie, or an AdSense ad that personalises content all count as data processing. Regulators, app stores, payment processors and advertising networks all expect a published policy, and visitors increasingly look for one before they trust a site with their details.</p>
+
+    <h3 class="font-serif-d font-bold text-2xl mt-8 mb-3">Why Privacy Policies Are Legally Required</h3>
+    <p class="mb-4 leading-relaxed">Several major laws make a privacy policy effectively mandatory. The European Union's General Data Protection Regulation (GDPR) requires anyone processing the personal data of people in the European Economic Area to explain that processing clearly, including the lawful basis for it, how long data is kept, and the rights people have — access, correction, deletion, portability and objection among them. California's Consumer Privacy Act (CCPA), strengthened by the CPRA, gives California residents the right to know what personal information is collected, to request its deletion, to opt out of its sale or sharing, and to be free from discrimination for exercising those rights. Other jurisdictions — the UK, Canada, Brazil, India and a growing list of US states — have their own versions of the same idea.</p>
+    <p class="mb-4 leading-relaxed">Beyond the law itself, third-party services require a policy as a condition of use. Google AdSense and Google Analytics both require publishers to disclose how cookies and data collection work on their sites. App stores ask for a privacy policy URL before they will list an app that collects data. Payment processors and affiliate programmes ask too. In practice, "no privacy policy" quickly becomes "no ads, no app listing, no payments" — quite apart from any fine.</p>
+
+    <h3 class="font-serif-d font-bold text-2xl mt-8 mb-3">What a Good Privacy Policy Should Include</h3>
+    <p class="mb-4 leading-relaxed">A complete policy usually answers the same set of questions. Who is responsible for the site — the owner or company name and a contact email. What information is collected, both directly (names, email addresses, account details, messages sent through forms) and automatically (IP addresses, browser types, pages visited, cookies and log files). Why it is collected — to run the site, answer enquiries, send newsletters, measure traffic, show advertising or keep the site secure. Who else receives the data, such as analytics providers, advertising networks, payment processors and hosting companies. How long data is retained. How it is protected. What rights visitors have and how to exercise them. How children are treated. And how changes to the policy will be announced. PolicyPilot's checklist mirrors exactly this list, so you can see at a glance which areas your draft covers and which are missing.</p>
+    <p class="mb-4 leading-relaxed">Cookies deserve their own explanation because they confuse almost everyone. Essential cookies keep a site working — remembering a login session or the contents of a shopping cart. Analytics cookies measure how visitors use the site, which pages they read and where they leave. Advertising cookies, set by ad networks such as Google, help show ads that match a visitor's interests and measure how those ads perform. A good policy separates these categories instead of hiding behind a single vague sentence about "cookies improving your experience", which is why this generator treats them as separate toggles.</p>
+
+    <h3 class="font-serif-d font-bold text-2xl mt-8 mb-3">How This Privacy Policy Generator Works</h3>
+    <p class="mb-4 leading-relaxed">PolicyPilot turns a short interview into a finished document. You start with the basics: your site or app name, its URL, the owner or company behind it, a contact email for privacy questions, an effective date and, optionally, your country or state. Then you switch on the features your site actually has — cookies and their sub-types, analytics tools, advertising networks, user accounts and comments, contact or newsletter forms, third-party services, embedded content such as videos and maps, server log files and data retention. Finally you choose the audience sections you need: GDPR rights for European visitors, CCPA rights for Californians, and a children's privacy statement.</p>
+    <p class="mb-4 leading-relaxed">Every toggle inserts or removes a properly written section, and the document re-numbers itself automatically, so your policy never shows a gap like "Section 4" following "Section 2". When you are happy with the preview, you can copy the policy as clean plain text, copy it as basic semantic HTML with proper heading tags ready to paste into your site, or print it and save it as a PDF. There is no signup, no watermark and no limit on how many policies you generate — iterate as often as your site changes.</p>
+
+    <h3 class="font-serif-d font-bold text-2xl mt-8 mb-3">Adding the Policy to Your Website</h3>
+    <p class="mb-4 leading-relaxed">Publishing your policy takes a few minutes. Create a page on your site — most sites use an address like <em>yoursite.com/privacy-policy</em> — and paste in the HTML or text version from this generator. Then link to that page from your website footer, so it is reachable from every page; regulators and ad networks specifically look for a footer link. If you use a cookie consent banner, link the policy from the banner as well. App developers can host the same page and link to it from the app's store listing and settings screen. After publishing, click the link yourself and read the page once as a visitor would — check that your site name, email address and date are the real ones, and that you have not left any section switched on for a service you do not actually use.</p>
+
+    <h3 class="font-serif-d font-bold text-2xl mt-8 mb-3">A Template Is a Starting Point, Not Legal Advice</h3>
+    <p class="mb-4 leading-relaxed">Honesty matters here: a generated policy is a template, not legal advice. It is written to cover the standard features of typical websites and apps, and for many small sites it is a solid, sensible document. But privacy law is detailed and local, and your obligations depend on exactly what data you collect, where your visitors live, and what your business does. If you process payments, health information, precise location data or information about children, or if you sell or share data with many partners, have your final policy reviewed by a qualified lawyer in your jurisdiction. Think of this generator as doing the drafting, structure and wording for you — the parts that consume most of the time — while a professional review, where needed, adds the final layer of certainty.</p>
+    <p class="mb-4 leading-relaxed">Finally, treat your privacy policy as a living document. Every time you add an analytics tool, join an ad network, launch a newsletter or plug in a new third-party service, your policy should change too. Update the effective date, regenerate the document here, and replace the old page. A policy that matches reality is not just a legal shield — it is a trust signal. Visitors who can see exactly what happens to their data are visitors who stay, sign up and buy.</p>
+  </article>
+
+  <!-- ===== FAQ ===== -->
+  <div class="desk-card p-6 sm:p-10 mt-6">
+    <h2 class="font-serif-d font-bold text-3xl mb-6">Frequently Asked Questions</h2>
+    <div class="space-y-5">
+      <div>
+        <h3 class="font-bold text-lg mb-1">Is this privacy policy generator really free?</h3>
+        <p class="leading-relaxed" style="color:var(--ink-soft)">Yes. PolicyPilot is completely free with unlimited usage — no signup, no paywall and no watermark. Fill in the form, toggle the features your site uses, and copy, download or print your finished policy as many times as you like.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-1">Is the generated privacy policy legal advice?</h3>
+        <p class="leading-relaxed" style="color:var(--ink-soft)">No. The document is a well-structured template written in plain English, not legal advice and not a substitute for a lawyer. Privacy law varies by country and by what your site actually does, so for a business handling sensitive data you should have the final policy reviewed by a qualified legal professional.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-1">Does my website need a privacy policy if I do not collect personal data?</h3>
+        <p class="leading-relaxed" style="color:var(--ink-soft)">Very likely yes. Most websites collect data automatically — server log files, cookies, analytics and contact forms all count. Laws such as the GDPR and the CCPA, and services such as Google AdSense and Google Analytics, require a privacy policy whenever personal data is processed, even passively.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-1">Do I need a privacy policy for Google AdSense and Google Analytics?</h3>
+        <p class="leading-relaxed" style="color:var(--ink-soft)">Yes. Google requires sites using AdSense or Analytics to publish a privacy policy that discloses the use of cookies, including advertising cookies, and how third parties may collect and use data. In this generator, turn on the Cookies, Analytics and Advertising toggles and the matching sections are written for you.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-1">How do I add the generated privacy policy to my website?</h3>
+        <p class="leading-relaxed" style="color:var(--ink-soft)">Click Copy as HTML and paste the markup into a new page on your site (for example yoursite.com/privacy-policy), or copy it as plain text into your page builder or CMS. Then link to that page from your website footer so visitors can find it on every page.</p>
+      </div>
+      <div>
+        <h3 class="font-bold text-lg mb-1">How often should I update my privacy policy?</h3>
+        <p class="leading-relaxed" style="color:var(--ink-soft)">Review it whenever anything changes: a new analytics tool, a new ad network, a new form, a new third-party service, or a change in privacy law. Set the effective date in the generator to today, regenerate the document, and replace the old page — the section numbering updates automatically.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/gitignoregen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">.gitignore Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/buttongen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ButtonForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/changeloggen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ChangeLog</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cspbuilder/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CSP Generator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/fakerly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Fakerly</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/hashforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HashForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/hexsum/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HexSum</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/htpasswd/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HtPasswd</a></li></ul></section>
+<footer class="no-print mt-4" style="background:var(--ink);color:#E9EDF5">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 grid gap-6 sm:grid-cols-3">
+    <div>
+      <p class="font-serif-d font-bold text-xl text-white">PolicyPilot</p>
+      <p class="text-sm mt-2 leading-relaxed" style="color:#C3CCDE">A free privacy policy generator that turns a short form into a complete, plain-English policy for your website or app — with automatic numbering and text, HTML and print export.</p>
+    </div>
+    <div>
+      <p class="font-bold text-white mb-2">Explore</p>
+      <ul class="text-sm space-y-1.5" style="color:#C3CCDE">
+        <li><a class="underline decoration-dotted underline-offset-4 hover:text-white" href="https://fixoraa.tech">Home</a></li>
+        <li><a class="underline decoration-dotted underline-offset-4 hover:text-white" href="https://fixoraa.tech">More Tools</a></li>
+        <li><a class="underline decoration-dotted underline-offset-4 hover:text-white" href="https://dev.fixoraa.tech/privacypolicy/">Privacy Policy Generator</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="font-bold text-white mb-2">Good to know</p>
+      <p class="text-sm leading-relaxed" style="color:#C3CCDE">No signup, no watermark, unlimited free usage. Generated documents are templates, not legal advice.</p>
+    </div>
+  </div>
+  <div class="border-t" style="border-color:#3A4763">
+    <p class="mx-auto max-w-6xl px-4 sm:px-6 py-4 text-sm text-center" style="color:#C3CCDE">Made by <a href="https://fixoraa.tech" class="font-bold text-white underline underline-offset-4">Fixoraa</a> · PolicyPilot — draft it here, publish it with confidence.</p>
+  </div>
+</footer>
+
+<script id="policy-core">
+/* PolicyPilot core logic — pure functions, no DOM. Extracted and unit-tested in Node. */
+function ppEscape(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function ppClean(v, fallback){
+  var s = (v == null ? "" : String(v)).trim();
+  return s === "" ? fallback : s;
+}
+function ppLongDate(iso, fallback){
+  if(!iso){ return fallback; }
+  var parts = String(iso).split("-");
+  if(parts.length !== 3){ return fallback; }
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var y = parseInt(parts[0],10), m = parseInt(parts[1],10), d = parseInt(parts[2],10);
+  if(!y || m < 1 || m > 12 || d < 1 || d > 31){ return fallback; }
+  return months[m-1] + " " + d + ", " + y;
+}
+/* state fields: name,url,owner,email,date,country,
+   cookies,ckEssential,ckAnalytics,ckAdvertising,analytics,advertising,
+   accounts,forms,services,embeds,logs,retention,gdpr,ccpa,children */
+function buildPolicy(raw){
+  var s = raw || {};
+  var name  = ppClean(s.name, "This Website");
+  var owner = ppClean(s.owner, name);
+  var url   = ppClean(s.url, "our website");
+  var email = ppClean(s.email, "the contact email listed on our website");
+  var date  = ppLongDate(s.date, "the date this page was published");
+  var place = ppClean(s.country, "");
+  var sections = [];
+  function add(key, title, paragraphs){ sections.push({ key:key, title:title, paragraphs:paragraphs }); }
+
+  add("intro", "Introduction", [
+    "Welcome to " + name + " (\"" + name + "\", \"we\", \"our\" or \"us\"), available at " + url + ". " + name + " is operated by " + owner + (place ? ", based in " + place : "") + ".",
+    "This Privacy Policy explains what personal information we collect when you visit or use " + name + ", why we collect it, how we use and protect it, and the choices and rights you have. By using " + name + ", you agree to the practices described in this policy. If you do not agree, please do not use the website or app."
+  ]);
+
+  var collectParas = [
+    "We collect information in two ways: information you give us directly, and information collected automatically when you use " + name + "."
+  ];
+  if(s.accounts){
+    collectParas.push("Account information: when you register an account, we collect your name, email address and the login credentials you create, together with any profile details you choose to add.");
+  }
+  if(s.forms){
+    collectParas.push("Form submissions: when you contact us or subscribe through a form on " + name + ", we collect your name, your email address and the content of your message so that we can respond to you.");
+  }
+  collectParas.push("Automatically collected information: when you visit " + name + ", our servers and tools may record technical information such as your IP address, browser type and version, device type, the pages you visit, the time and date of your visit, and the referring page. This information helps us operate, secure and improve the service.");
+  add("collect", "Information We Collect", collectParas);
+
+  if(s.logs){
+    add("logs", "Log Files", [
+      name + " follows a standard procedure of using log files. These files log visitors when they visit the website or app. The information collected by log files includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamps, referring and exit pages, and possibly the number of clicks.",
+      "This information is not linked to anything that is personally identifiable. It is used to analyse trends, administer the site, track how visitors move around the site, and gather demographic information."
+    ]);
+  }
+
+  if(s.cookies){
+    var ck = [
+      "Like most websites, " + name + " uses cookies — small text files stored on your device by your browser — to make the site work, to understand how it is used, and, where you allow it, to personalise content and advertising. You can instruct your browser to refuse all cookies or to alert you when a cookie is being sent; some parts of the site may not function properly without them."
+    ];
+    if(s.ckEssential){
+      ck.push("Essential cookies: these are required for core features such as signing in, keeping items in a shopping cart, load balancing and security. The site cannot function properly without them.");
+    }
+    if(s.ckAnalytics){
+      ck.push("Analytics cookies: these help us count visits and traffic sources and understand which pages are popular, so we can measure and improve the performance of " + name + ".");
+    }
+    if(s.ckAdvertising){
+      ck.push("Advertising cookies: these are set by us and by our advertising partners to build a profile of your interests and to show you relevant advertising on this and other sites. If you do not allow these cookies, you will still see advertising, but it will be less tailored to you.");
+    }
+    add("cookies", "Cookies and Similar Technologies", ck);
+  }
+
+  if(s.analytics){
+    add("analytics", "Analytics", [
+      "We use analytics tools (such as Google Analytics) to understand how visitors find and use " + name + ". These tools collect information such as how often you visit, the pages you view and the other sites you used before coming here, and they may set cookies on your device.",
+      "We use the information we get from analytics tools only to improve " + name + " and our services. The analytics provider's ability to use and share information it collects is restricted by its own terms of service and privacy policy, and you can opt out of analytics tracking through the opt-out tools the provider offers."
+    ]);
+  }
+
+  if(s.advertising){
+    add("advertising", "Advertising", [
+      "We work with third-party advertising partners (such as Google AdSense) to display advertisements when you visit " + name + ". These partners may use cookies, web beacons and similar technologies to serve ads based on your prior visits to this and other websites, and to measure the effectiveness of their advertising.",
+      "Google's use of advertising cookies enables it and its partners to serve ads to our visitors based on their visit to " + name + " and/or other sites on the internet. You may opt out of personalised advertising by visiting Google's Ads Settings, and you can learn how partners collect and use data at Google's partner-sites notice.",
+      "We do not control the cookies set by third-party advertisers. Their own privacy policies explain how they handle your information, and we encourage you to review them."
+    ]);
+  }
+
+  if(s.accounts){
+    add("accounts", "User Accounts and Comments", [
+      "If you create an account on " + name + ", we store the registration information you provide so that you can sign in and use the account features. You are responsible for keeping your password confidential and for the activity that happens under your account.",
+      "If you post comments or other public content, that content and the name you attach to it may be visible to other visitors. Please do not share personal information in public areas. You may ask us to delete your account and associated personal information at any time by contacting us at " + email + "."
+    ]);
+  }
+
+  if(s.forms){
+    add("forms", "Contact Forms and Newsletters", [
+      "When you send us a message through a contact form, we use the details you provide — typically your name, email address and message — only to read and respond to your enquiry.",
+      "If you subscribe to a newsletter or mailing list, we use your email address to send the updates you asked for. Every newsletter email contains an unsubscribe link, and you can opt out at any time; we will remove your address from the mailing list promptly when you do."
+    ]);
+  }
+
+  if(s.services){
+    add("services", "Third-Party Services", [
+      "We rely on trusted third-party service providers to help us run " + name + " — for example hosting providers, payment processors, email delivery services and customer-support tools. These providers process personal information only on our instructions, only as needed to provide their service, and they are required to protect it.",
+      "We do not sell your personal information. We may share information when required by law, to protect our rights and the safety of our users, or as part of a business transfer such as a merger or acquisition, in which case this policy will continue to apply to your information."
+    ]);
+  }
+
+  if(s.embeds){
+    add("embeds", "Embedded Content from Other Websites", [
+      "Pages on " + name + " may include embedded content from other websites — for example videos, maps, images, fonts or social-media posts. Embedded content behaves exactly as if you had visited the other website directly.",
+      "Those websites may collect data about you, use cookies and apply additional tracking, including tracking your interaction with the embedded content. Their handling of your information is governed by their own privacy policies, not this one."
+    ]);
+  }
+
+  if(s.retention){
+    add("retention", "Data Retention", [
+      "We keep personal information only for as long as it is needed for the purposes described in this policy — for example, for as long as your account is active, while an enquiry is being handled, or while a subscription is running — and for as long as we are legally required to keep it.",
+      "When personal information is no longer needed, we delete it or anonymise it so that it can no longer identify you. You may also ask us to delete your personal information earlier, as described in the rights sections of this policy."
+    ]);
+  }
+
+  if(s.gdpr){
+    add("gdpr", "Your Rights Under the GDPR", [
+      "If you are located in the European Economic Area (EEA), you have the following rights regarding your personal data under the General Data Protection Regulation (GDPR): the right to access the personal data we hold about you; the right to have inaccurate data corrected; the right to request deletion of your data; the right to restrict or object to our processing of your data; and the right to receive your data in a portable format.",
+      "We process your personal data on the lawful bases of your consent, the performance of a contract with you, our legitimate interests in operating and improving " + name + ", and compliance with legal obligations. To exercise any of these rights, contact us at " + email + ". You also have the right to lodge a complaint with your local data protection authority."
+    ]);
+  }
+
+  if(s.ccpa){
+    add("ccpa", "Your Rights Under the CCPA (California)", [
+      "If you are a California resident, the California Consumer Privacy Act (CCPA) gives you specific rights: the right to know what personal information we collect, use and disclose; the right to request deletion of your personal information; the right to opt out of the sale or sharing of your personal information; and the right not to be discriminated against for exercising any of these rights.",
+      "We do not sell personal information. To exercise your rights, contact us at " + email + " and we will respond within the time required by law, after verifying your identity."
+    ]);
+  }
+
+  if(s.children){
+    add("children", "Children's Privacy", [
+      name + " is not directed at children under the age of 13, and we do not knowingly collect personal information from children under 13.",
+      "If you are a parent or guardian and you believe that your child has provided us with personal information, please contact us at " + email + " and we will promptly delete that information from our records."
+    ]);
+  }
+
+  add("security", "How We Protect Your Information", [
+    "We use reasonable technical and organisational measures — including encrypted connections (HTTPS), access controls and regular reviews of our practices — to protect your personal information against unauthorised access, loss or misuse.",
+    "No method of transmission over the internet or method of electronic storage is completely secure, however, so we cannot guarantee absolute security. Please use a strong, unique password for your account and tell us promptly if you suspect unauthorised use."
+  ]);
+
+  add("changes", "Changes to This Privacy Policy", [
+    "We may update this Privacy Policy from time to time, for example when we add a feature or when the law changes. When we do, we will update the effective date at the top of this page, and significant changes will be announced on " + name + ".",
+    "We encourage you to review this page periodically so that you stay informed about how we protect your information."
+  ]);
+
+  add("contact", "Contact Us", [
+    "If you have any questions about this Privacy Policy or about how " + owner + " handles your personal information, please contact us by email at " + email + (place ? ", or by post in " + place : "") + ". We will do our best to respond promptly."
+  ]);
+
+  /* Sequential numbering — gapless by construction */
+  for(var i = 0; i < sections.length; i++){ sections[i].number = i + 1; }
+
+  return { name:name, owner:owner, url:url, email:email, date:date, place:place, sections:sections };
+}
+
+function policyToText(doc){
+  var lines = [];
+  lines.push("Privacy Policy for " + doc.name);
+  lines.push("Effective date: " + doc.date);
+  lines.push("Last updated: " + doc.date);
+  lines.push("");
+  doc.sections.forEach(function(sec){
+    lines.push(sec.number + ". " + sec.title);
+    lines.push("");
+    sec.paragraphs.forEach(function(p){ lines.push(p); lines.push(""); });
+  });
+  return lines.join("\n").trim() + "\n";
+}
+
+function policyToHTML(doc){
+  var out = [];
+  var h1Open = "<" + "h1>", h1Close = "<" + "/h1>";
+  out.push(h1Open + "Privacy Policy for " + ppEscape(doc.name) + h1Close);
+  out.push("<p><strong>Effective date:</strong> " + ppEscape(doc.date) + "<br><strong>Last updated:</strong> " + ppEscape(doc.date) + "</p>");
+  doc.sections.forEach(function(sec){
+    out.push("<h2>" + sec.number + ". " + ppEscape(sec.title) + "</h2>");
+    sec.paragraphs.forEach(function(p){ out.push("<p>" + ppEscape(p) + "</p>"); });
+  });
+  return out.join("\n");
+}
+
+/* Completeness checklist — mirrors the toggles + key fields */
+function buildChecklist(s, doc){
+  function has(key){ return doc.sections.some(function(sec){ return sec.key === key; }); }
+  return [
+    { label:"Site details (name + contact email)", ok: !!((s.name||"").trim() && (s.email||"").trim()), hint:"fill in Step 1" },
+    { label:"Cookies covered", ok: has("cookies"), hint:"turn on Cookies" },
+    { label:"Analytics disclosed", ok: has("analytics"), hint:"turn on Analytics tools" },
+    { label:"Advertising disclosed", ok: has("advertising"), hint:"turn on Advertising networks" },
+    { label:"User accounts covered", ok: has("accounts"), hint:"turn on User accounts" },
+    { label:"Contact forms covered", ok: has("forms"), hint:"turn on Contact forms" },
+    { label:"Data retention stated", ok: has("retention"), hint:"turn on Data retention" },
+    { label:"GDPR rights (Europe)", ok: has("gdpr"), hint:"turn on GDPR in Step 3" },
+    { label:"CCPA rights (California)", ok: has("ccpa"), hint:"turn on CCPA in Step 3" },
+    { label:"Children's privacy stated", ok: has("children"), hint:"turn on Children's privacy" }
+  ];
+}
+</script>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  function readState(){
+    return {
+      name: $("f-name").value, url: $("f-url").value, owner: $("f-owner").value,
+      email: $("f-email").value, date: $("f-date").value, country: $("f-country").value,
+      cookies: $("t-cookies").checked, ckEssential: $("t-ck-essential").checked,
+      ckAnalytics: $("t-ck-analytics").checked, ckAdvertising: $("t-ck-advertising").checked,
+      analytics: $("t-analytics").checked, advertising: $("t-advertising").checked,
+      accounts: $("t-accounts").checked, forms: $("t-forms").checked,
+      services: $("t-services").checked, embeds: $("t-embeds").checked,
+      logs: $("t-logs").checked, retention: $("t-retention").checked,
+      gdpr: $("t-gdpr").checked, ccpa: $("t-ccpa").checked, children: $("t-children").checked
+    };
+  }
+  function syncCookieSubs(){
+    var on = $("t-cookies").checked;
+    ["t-ck-essential","t-ck-analytics","t-ck-advertising"].forEach(function(id){ $(id).disabled = !on; });
+    $("cookieSubs").style.opacity = on ? "1" : "0.45";
+  }
+  var currentDoc = null;
+  function render(){
+    syncCookieSubs();
+    var state = readState();
+    var doc = buildPolicy(state);
+    currentDoc = doc;
+    var html = "";
+    html += '<p class="text-center text-[11px] font-sans font-bold tracking-[0.25em] uppercase" style="color:#9A5B00;font-family:\'Public Sans\',sans-serif">Privacy Policy</p>';
+    html += '<p class="text-center font-bold" style="font-size:1.7rem;line-height:1.25;color:#1E2A44;margin:.4rem 0 .2rem">' + ppEscape(doc.name) + '</p>';
+    html += '<p class="text-center" style="font-size:.9rem;color:#5A5A50;font-family:Georgia,serif">Effective date: ' + ppEscape(doc.date) + ' &nbsp;·&nbsp; Last updated: ' + ppEscape(doc.date) + '</p>';
+    html += '<hr style="border:none;border-top:2px solid #26324B;margin:1.1rem 0 .2rem">';
+    doc.sections.forEach(function(sec){
+      html += "<h2>" + sec.number + ". " + ppEscape(sec.title) + "</h2>";
+      sec.paragraphs.forEach(function(p){ html += "<p>" + ppEscape(p) + "</p>"; });
+    });
+    $("docRender").innerHTML = html;
+
+    var items = buildChecklist(state, doc);
+    var done = items.filter(function(i){ return i.ok; }).length;
+    $("checkCount").textContent = done + " of " + items.length + " covered";
+    $("checklist").innerHTML = items.map(function(i){
+      return '<div class="check-item">' +
+        (i.ok
+          ? '<span aria-hidden="true" style="color:#0B5D4E;font-weight:900">✓</span><span><strong>' + ppEscape(i.label) + '</strong></span>'
+          : '<span aria-hidden="true" style="color:#B08A2E;font-weight:900">○</span><span style="color:#4A5872">' + ppEscape(i.label) + ' — <em>missing: ' + ppEscape(i.hint) + '</em></span>') +
+        '</div>';
+    }).join("");
+  }
+  function flash(msg){
+    $("copyMsg").textContent = msg;
+    setTimeout(function(){ $("copyMsg").textContent = ""; }, 2600);
+  }
+  function copyText(text, msg){
+    function done(){ flash(msg); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch(e){ flash("Copy failed — select the preview text manually."); }
+      document.body.removeChild(ta);
+    }
+  }
+  $("btnCopyText").addEventListener("click", function(){ if(currentDoc){ copyText(policyToText(currentDoc), "Copied as plain text ✓"); } });
+  $("btnCopyHTML").addEventListener("click", function(){ if(currentDoc){ copyText(policyToHTML(currentDoc), "Copied as HTML ✓"); } });
+  $("btnPrint").addEventListener("click", function(){ window.print(); });
+
+  /* default effective date = today */
+  var today = new Date();
+  var iso = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
+  $("f-date").value = iso;
+
+  document.querySelectorAll("input").forEach(function(el){
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid</title>
+<meta name="description" content="Plan responsive breakpoints and grid columns for any container width, with device sizes, column widths, and gutter totals.">
+<link rel="canonical" href="https://dev.fixoraa.tech/breakpoint/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid Calculator">
+<meta property="og:description" content="Plan responsive breakpoints and grid columns for any container width, with device sizes, column widths, and gutter totals.">
+<meta property="og:url" content="https://dev.fixoraa.tech/breakpoint/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "BreakPoint",
+      "url": "https://dev.fixoraa.tech/breakpoint/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Plan responsive breakpoints and grid columns for any container width, with device sizes, column widths, and gutter totals.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are the standard CSS breakpoints?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A common set is mobile below 640px, tablet 640 to 1023px, laptop 1024 to 1439px, and desktop 1440px and above. Treat these as starting points and adjust where your content breaks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use min-width or max-width media queries?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mobile-first design uses min-width: base styles cover phones, and each larger query adds layout as the screen grows. This usually produces shorter, more robust CSS."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate column width?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Subtract total gutter width, which is gutter times columns minus one, from the container width, then divide by the column count. This planner does that calculation for you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why 12 columns on desktop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twelve divides evenly by 2, 3, 4, and 6, so halves, thirds, quarters, and sixths are all simple column spans, which covers most layout needs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many breakpoints should a site have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three or four well-chosen breakpoints cover nearly every layout. More than that creates maintenance work without much benefit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What gutter size should I use on mobile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sixteen pixels is a good mobile default, versus 24 pixels on desktop. Smaller gutters preserve content width on narrow screens while still separating columns."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do breakpoints need to match specific phones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Design for ranges, not devices. New phones, foldables, and split-screen windows produce widths no catalogue predicts, so fluid layouts inside each range matter most."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my layout break between breakpoints?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually a fixed-width component or an unbreakable element, like a wide table or long word, overflows. Use flexible widths, allow wrapping, and test the widths between breakpoints."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#EFF6FF; --surface:#FFFFFF; --accent:#1D4ED8; --accent-ink:#FFFFFF;
+  --ink:#101D33; --muted:#3B4E6E; --line:#C7D8F5;
+  --display:'Space Grotesk',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.2rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.devices{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.devices span{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem;font-size:.88rem;font-weight:600}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Responsive Breakpoint Planner: CSS Breakpoints Chart &amp; Grid">
+<meta name="twitter:description" content="Plan responsive breakpoints and grid columns for any container width, with device sizes, column widths, and gutter totals.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Responsive Breakpoint Planner: CSS Breakpoints Chart & Grid", "item": "https://dev.fixoraa.tech/breakpoint/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="BreakPoint home">
+      <span class="fx-logo-tile" aria-hidden="true">📱</span>
+      <span class="fx-brand">BreakPoint</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-breakpoint-screen" aria-label="BreakPoint tool">
+<div class="tool-card"><h1>Responsive Breakpoint Planner</h1><p class="sub">Enter a container width, column count, and gutter to get exact column widths, plus the standard breakpoint chart.</p>
+<div class="presets"><button type="button" data-preset="contW:1200,cols:12,gutter:24">Desktop 1200 / 12</button><button type="button" data-preset="contW:768,cols:8,gutter:16">Tablet 768 / 8</button><button type="button" data-preset="contW:360,cols:4,gutter:16">Mobile 360 / 4</button></div>
+<div class="row"><div class="fld"><label for="contW">Container width (px)</label><input id="contW" type="number" value="1200" min="280" max="2560" step="1"></div>
+<div class="fld"><label for="cols">Columns</label><input id="cols" type="number" value="12" min="1" max="24" step="1"></div></div>
+<div class="row"><div class="fld"><label for="gutter">Gutter (px)</label><input id="gutter" type="number" value="24" min="0" max="64" step="1"></div>
+<div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Calculate grid</button></div></div>
+<div class="devices"><span>Mobile &lt; 640</span><span>Tablet 640–1023</span><span>Laptop 1024–1439</span><span>Desktop 1440+</span></div>
+<div class="result" id="res" aria-live="polite">Enter a container width and column count to see your grid.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What is a responsive breakpoint?</h2>
+<p>A breakpoint is a viewport width at which a website's layout changes to suit a different kind of device. Below one breakpoint a site might show a single column with a hamburger menu, and above it the same site might show three columns with a full navigation bar, and the switch between those layouts happens at the breakpoint. Breakpoints are implemented with CSS media queries, which apply different styles when the viewport crosses a threshold, and choosing sensible thresholds is one of the most consequential decisions in responsive design. Get them wrong and layouts break at common device sizes, with text overflowing, images squashing, or navigation wrapping awkwardly, and users on exactly those devices get a broken experience through no fault of their own.</p>
+<p>The classic mistake is to copy a famous framework's breakpoints without thinking about your own content. Framework defaults are reasonable starting points, but the correct breakpoints for your site are the widths at which your content starts to look wrong, which depend on your type sizes, your images, and your components. A card grid that looks fine at 900 pixels might collapse into awkward narrow cards at 850, and that is your breakpoint, regardless of what any framework says. The content-first approach is simple: build the layout fluidly, shrink the browser slowly, and note every width where something breaks. Those widths, rounded to tidy numbers, become your breakpoints, and the result is a design that adapts where it needs to rather than where a framework guessed it might.</p>
+<h2>The standard breakpoint ranges</h2>
+<p>Despite the content-first advice, most teams still start from a shared set of ranges, because shared ranges make collaboration easier and cover the vast majority of devices. The ranges used by this planner are the ones most designers reach for first: mobile below 640 pixels, tablet from 640 to 1023, laptop from 1024 to 1439, and desktop at 1440 and above. Phones in portrait typically sit between 360 and 430 pixels wide, phones in landscape and small tablets between 640 and 820, laptops between 1280 and 1440, and large desktop monitors from 1600 upward. Designing for these bands, rather than for specific phone models, keeps your work robust as new devices appear with widths you never anticipated.</p>
+<p>It is worth remembering that device widths keep changing, and that foldable phones, tablets used in split screen, and desktop browsers resized to half the screen all produce viewport widths that do not match any device catalogue. That is why breakpoints should be treated as ranges with fluid behaviour inside them, not as fixed device targets. A layout that works only at exactly 375, 768, and 1440 pixels will fail at 390, 820, and 1536, while a layout that flexes gracefully inside each range will handle them all. Use flexible grids, relative units, and images that scale, and let breakpoints handle the big structural changes, such as switching from one column to three, rather than every small adjustment.</p>
+<h2>How the grid calculator works</h2>
+<p>A grid divides a container into equal columns separated by gutters, and the calculator works out exactly how wide each column is once the gutters are accounted for. The formula is straightforward: subtract the total gutter width, which is the gutter size multiplied by one less than the column count, from the container width, and divide what remains by the column count. For a 1200 pixel container with twelve columns and 24 pixel gutters, the gutters consume 264 pixels, leaving 936 pixels for columns, which is 78 pixels each. Knowing the exact column width matters when you are placing images, setting card sizes, or checking whether a component fits a span of two or three columns without overflowing by a pixel or two.</p>
+<p>Column counts follow conventions that make spanning easy. Twelve columns is the most popular choice for desktop because twelve divides evenly by two, three, four, and six, so halves, thirds, quarters, and sixths are all simple spans. Eight columns suits tablets, where fewer divisions keep the layout calm, and four columns suits phones, where a single column of content with generous margins is usually the right answer. The planner's presets encode exactly these conventions, so you can jump between a desktop, tablet, and mobile grid with one tap and compare the column widths side by side. If your design uses a different count, such as six columns for a simple marketing page, the calculator handles any count from one to twenty four.</p>
+<h2>Choosing gutters and margins</h2>
+<p>Gutters are the spaces between columns, and margins are the spaces at the edges of the container, and both need to scale with the device. A 24 pixel gutter feels comfortable on desktop but can eat a noticeable share of a 360 pixel phone screen, which is why mobile grids often drop to 16 pixel gutters. Similarly, container margins of 24 to 32 pixels on desktop often shrink to 16 pixels on phones, giving content room to breathe without wasting precious width. The key principle is that gutters and margins are part of the layout, not leftovers: decide them deliberately at each breakpoint, keep them consistent within a breakpoint, and avoid mixing several gutter sizes in one layout, which looks accidental even when it is intentional.</p>
+<p>When you set gutters, also think about vertical rhythm. Many design systems align vertical spacing to the same scale as gutters, so a 24 pixel gutter pairs with 24 pixel section gaps and 16 pixel card padding, creating a consistent spatial language. This consistency is what makes a layout feel designed rather than assembled, and it makes implementation easier, because developers can reuse a small set of spacing tokens instead of inventing a new value for every component. The calculator reports the total gutter width alongside the column width precisely so you can see how much of your container is spacing versus content, and adjust if the balance feels wrong.</p>
+<h2>Writing media queries that last</h2>
+<p>The modern best practice is to write mobile-first CSS: start with the single-column mobile layout as the base styles, then add media queries with min-width to enhance the layout as the screen grows. Mobile-first code is usually shorter, because the simplest layout needs the least code, and it guarantees that small devices get a working layout even if a media query fails to load. It also matches how browsers evaluate queries: a phone applies only the base styles, a tablet applies the base plus the tablet query, and a desktop applies everything, building up in layers. The alternative, desktop-first with max-width queries, works too, but it tends to produce more overrides and more chances for a small-screen layout to inherit desktop assumptions by mistake.</p>
+<p>Keep the number of breakpoints small. Three or four well-chosen breakpoints cover nearly every layout, while eight or ten create a maintenance burden where every component change must be checked at every width. Name your breakpoints by purpose, such as tablet and desktop, rather than by device, so the code stays meaningful when devices change. Test at the exact breakpoint widths and a pixel either side, because off-by-one errors at boundaries are a classic source of flickering layouts, and test with real content, including long words, wide tables, and tall images, which are the things that break grids in production.</p>
+<h2>Common breakpoint mistakes</h2>
+<p>The most common mistake is designing only for the breakpoints and forgetting the widths in between. A layout that snaps from one column to three at 1024 pixels might look fine at both sizes but awkward at 1100, where three columns are slightly too narrow for their content. The fix is fluid behaviour inside each range: let columns wrap, let text sizes scale with clamp, and let images flex, so the layout degrades gracefully rather than snapping. A second mistake is hiding content on mobile instead of redesigning it: hiding a table on phones does not solve the problem for phone users who need that data, and a better answer is usually a redesigned mobile presentation, such as stacked cards instead of columns.</p>
+<p>A third mistake is fixed pixel widths on components that should flex. A card set to exactly 300 pixels wide will overflow a 280 pixel container, while the same card set to a flexible fraction of the grid will adapt. A fourth mistake is forgetting about touch targets on mobile breakpoints: buttons and links that are comfortable with a mouse at 44 pixels tall become frustrating when they shrink below that on a phone, so keep interactive elements at least 44 pixels in both dimensions at every breakpoint. Finally, do not forget landscape phones and portrait tablets, which sit in the awkward middle ranges where a layout designed for portrait phones and landscape laptops both feel slightly wrong, and which deserve their own quick check during testing.</p>
+<table><tr><th>Range</th><th>Viewport</th><th>Typical grid</th><th>Layout</th></tr>
+<tr><td>Mobile</td><td>Below 640px</td><td>4 columns, 16px gutter</td><td>Single column, stacked navigation</td></tr>
+<tr><td>Tablet</td><td>640 to 1023px</td><td>8 columns, 16 to 24px gutter</td><td>Two columns, condensed navigation</td></tr>
+<tr><td>Laptop</td><td>1024 to 1439px</td><td>12 columns, 24px gutter</td><td>Three columns, full navigation</td></tr>
+<tr><td>Desktop</td><td>1440px and above</td><td>12 columns, 24 to 32px gutter</td><td>Wide content, centred container</td></tr></table>
+<ul><li>Find breakpoints where your content breaks, then round them to tidy numbers.</li><li>Start mobile-first, and add min-width queries as the screen grows.</li><li>Use 12 columns on desktop, 8 on tablet, and 4 on mobile as defaults.</li><li>Scale gutters and margins down on small screens; do not waste phone width.</li><li>Test at breakpoints plus and minus one pixel, with real content.</li></ul>
+<p>Plan your breakpoints from your content, calculate your grids exactly, and test the widths between the breakpoints as carefully as the breakpoints themselves, and your layouts will feel intentional on every device, from the smallest phone to the widest monitor.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What are the standard CSS breakpoints?</summary><p>A common set is mobile below 640px, tablet 640 to 1023px, laptop 1024 to 1439px, and desktop 1440px and above. Treat these as starting points and adjust where your content breaks.</p></details>
+<details><summary>Should I use min-width or max-width media queries?</summary><p>Mobile-first design uses min-width: base styles cover phones, and each larger query adds layout as the screen grows. This usually produces shorter, more robust CSS.</p></details>
+<details><summary>How do I calculate column width?</summary><p>Subtract total gutter width, which is gutter times columns minus one, from the container width, then divide by the column count. This planner does that calculation for you.</p></details>
+<details><summary>Why 12 columns on desktop?</summary><p>Twelve divides evenly by 2, 3, 4, and 6, so halves, thirds, quarters, and sixths are all simple column spans, which covers most layout needs.</p></details>
+<details><summary>How many breakpoints should a site have?</summary><p>Three or four well-chosen breakpoints cover nearly every layout. More than that creates maintenance work without much benefit.</p></details>
+<details><summary>What gutter size should I use on mobile?</summary><p>Sixteen pixels is a good mobile default, versus 24 pixels on desktop. Smaller gutters preserve content width on narrow screens while still separating columns.</p></details>
+<details><summary>Do breakpoints need to match specific phones?</summary><p>No. Design for ranges, not devices. New phones, foldables, and split-screen windows produce widths no catalogue predicts, so fluid layouts inside each range matter most.</p></details>
+<details><summary>Why does my layout break between breakpoints?</summary><p>Usually a fixed-width component or an unbreakable element, like a wide table or long word, overflows. Use flexible widths, allow wrapping, and test the widths between breakpoints.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/gridgencss/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GridGenCSS</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/srcsetgen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">SrcSetGen</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/base64img/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Base64Img</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/bezierlab/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cubic Bezier Visualizer: CSS Easing Curve Generator &amp; Preview</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/blendwave/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BlendWave</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/buttongen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ButtonForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cssclamp/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CssClamp</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">BreakPoint</div>
+    <p>BreakPoint plans responsive breakpoints and grid columns for phones, tablets, and desktops.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcGrid(container, cols, gutter) {
+  var total = container - (cols - 1) * gutter;
+  var col = Math.round(total / cols * 100) / 100;
+  return { colWidth: col, gutterTotal: (cols - 1) * gutter, contentWidth: container };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-breakpoint') || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-breakpoint') || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem('fxhist-breakpoint', JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+
+        var c = parseFloat(document.getElementById('contW').value) || 0;
+        var n = parseInt(document.getElementById('cols').value, 10) || 0;
+        var g = parseFloat(document.getElementById('gutter').value) || 0;
+        if (!c || !n) { document.getElementById('res').textContent = 'Enter a container width and a column count above zero.'; return; }
+        var out = calcGrid(c, n, g);
+        document.getElementById('res').innerHTML = '<b>' + out.colWidth + 'px columns</b> &mdash; ' + n + ' columns in a ' + c + 'px container with ' + g + 'px gutters (' + out.gutterTotal + 'px of gutter in total). CSS: <code>grid-template-columns: repeat(' + n + ', 1fr); gap: ' + g + 'px;</code>';
+        saveHist(c + 'px / ' + n + ' cols = ' + out.colWidth + 'px');
+
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

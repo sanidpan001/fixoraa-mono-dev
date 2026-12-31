@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cubic Bezier Visualizer: CSS Easing Curve Generator &amp; Preview</title>
+<meta name="description" content="Visualize and generate CSS cubic-bezier easing curves, preview the motion, and copy the exact timing function for your animations.">
+<link rel="canonical" href="https://dev.fixoraa.tech/bezierlab/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Cubic Bezier Visualizer: CSS Easing Curve Generator &amp; Preview">
+<meta property="og:description" content="Visualize and generate CSS cubic-bezier easing curves, preview the motion, and copy the exact timing function for your animations.">
+<meta property="og:url" content="https://dev.fixoraa.tech/bezierlab/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "BezierLab",
+      "url": "https://dev.fixoraa.tech/bezierlab/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Visualize and generate CSS cubic-bezier easing curves, preview the motion, and copy the exact timing function for your animations.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What do the four numbers in cubic-bezier mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They are the x and y coordinates of two control points. The curve starts at (0,0) and ends at (1,1). X values must be between 0 and 1, while Y values may go outside for overshoot effects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between ease and ease-out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ease is cubic-bezier(0.25, 0.1, 0.25, 1) with a gentle start and finish, while ease-out is cubic-bezier(0, 0, 0.58, 1), starting fast and decelerating. Ease-out feels more responsive for entering elements."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should I use linear easing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use linear for constant, mechanical motion like progress bars and scrolling indicators. For most interface elements it feels robotic, so prefer ease-out instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can cubic-bezier Y values exceed 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Y values above 1 create overshoot, where an element briefly passes its target, and values below 0 create anticipation, where it pulls back first. Use both sparingly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long should a CSS transition last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small changes like hovers suit 150 to 250 milliseconds, while larger movements like panels suit 300 to 500 milliseconds. Longer than a second usually feels slow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my animation stutter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You may be animating a layout property like width or left, which forces recalculation every frame. Animate transform and opacity instead, which browsers handle smoothly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I animate for users who prefer reduced motion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Respect prefers-reduced-motion by reducing or removing non-essential animation. Keep essential motion short, small, and predictable for those users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a custom cubic-bezier cost performance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The browser evaluates the curve in its animation engine, so a custom curve costs the same as a keyword like ease. Performance depends on which properties you animate."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FEFCE8; --surface:#FFFFFF; --accent:#854D0E; --accent-ink:#FFFFFF;
+  --ink:#241C0A; --muted:#5A4A2B; --line:#E8DDB0;
+  --display:'Playfair Display',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.4rem;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select,.fld textarea{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.8rem 1.6rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.2rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+.curvebox{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.curvebox svg{width:100%;max-width:280px;display:block;margin:0 auto}
+.dot{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--accent);left:0%;top:90%}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cubic Bezier Visualizer: CSS Easing Curve Generator &amp; Preview">
+<meta name="twitter:description" content="Visualize and generate CSS cubic-bezier easing curves, preview the motion, and copy the exact timing function for your animations.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Cubic Bezier Visualizer: CSS Easing Curve Generator & Preview", "item": "https://dev.fixoraa.tech/bezierlab/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="BezierLab home">
+      <span class="fx-logo-tile" aria-hidden="true">🎢</span>
+      <span class="fx-brand">BezierLab</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-bezier-curve" aria-label="BezierLab tool">
+<div class="tool-card"><h1>Cubic Bezier Visualizer</h1><p class="sub">Set the two control points of a cubic-bezier curve, preview the easing, and copy the CSS.</p>
+<div class="presets"><button type="button" data-preset="x1:0.25,y1:0.1,x2:0.25,y2:1">Ease</button><button type="button" data-preset="x1:0.42,y1:0,x2:1,y2:1">Ease-in</button><button type="button" data-preset="x1:0,y1:0,x2:0.58,y2:1">Ease-out</button><button type="button" data-preset="x1:0,y1:0,x2:1,y2:1">Linear</button></div>
+<div class="row"><div class="fld"><label for="x1">Control point 1, x</label><input id="x1" type="number" value="0.25" min="0" max="1" step="0.01"></div>
+<div class="fld"><label for="y1">Control point 1, y</label><input id="y1" type="number" value="0.1" min="-2" max="2" step="0.01"></div></div>
+<div class="row"><div class="fld"><label for="x2">Control point 2, x</label><input id="x2" type="number" value="0.25" min="0" max="1" step="0.01"></div>
+<div class="fld"><label for="y2">Control point 2, y</label><input id="y2" type="number" value="1" min="-2" max="2" step="0.01"></div></div>
+<div class="curvebox"><svg id="curveSvg" viewBox="0 0 200 200" role="img" aria-label="Bezier curve preview"><line x1="0" y1="200" x2="50" y2="180" stroke="#c9b57a" stroke-width="1"/><line x1="200" y1="0" x2="50" y2="0" stroke="#c9b57a" stroke-width="1"/><path id="curvePath" d="M 0 200 C 50 180, 50 0, 200 0" fill="none" stroke="#854D0E" stroke-width="3"/></svg><div class="dot" id="animDot"></div></div>
+<div><button class="btn" id="calcBtn" type="button">Show easing curve</button></div>
+<div class="result" id="res" aria-live="polite">Set control points and press Show to see your curve and CSS.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What is a cubic-bezier easing curve?</h2>
+<p>When something moves on screen, whether a menu sliding in, a button scaling on hover, or a modal fading up, the movement is rarely linear. Instead, it eases: it starts slowly, speeds up, slows down, or overshoots, and the shape of that acceleration is described by an easing curve. In CSS, the most flexible way to define an easing curve is the cubic-bezier function, which takes four numbers representing two control points of a cubic Bezier curve. The curve maps time, on the horizontal axis, to progress, on the vertical axis, so a steep section means fast movement and a flat section means slow movement. A curve that rises quickly at the start and flattens at the end feels snappy and then gentle, while a curve that stays flat and then rises sharply feels delayed and then sudden, and choosing between them is a design decision with real consequences for how an interface feels.</p>
+<p>The four numbers in cubic-bezier are the x and y coordinates of two control points, while the start point is fixed at zero, zero and the end point at one, one. The x coordinates must lie between zero and one, because time only moves forward, but the y coordinates may go outside that range, which produces overshoot and anticipation effects where an element briefly moves past its target or pulls back before moving forward. The predefined keywords you already know are just shortcuts for specific curves: ease is cubic-bezier(0.25, 0.1, 0.25, 1), ease-in is cubic-bezier(0.42, 0, 1, 1), ease-out is cubic-bezier(0, 0, 0.58, 1), and ease-in-out is cubic-bezier(0.42, 0, 0.58, 1). Linear is cubic-bezier(0, 0, 1, 1), a straight diagonal line meaning constant speed, which is correct for some things, such as a progress bar, but feels mechanical for most interface motion.</p>
+<h2>How BezierLab works</h2>
+<p>BezierLab lets you set the two control points with numbers, draws the resulting curve as an SVG path, and animates a dot along it so you can feel the easing rather than just imagining it. The presets give you the four classic curves with one tap, and the result reports the progress values at twenty-five and fifty percent of the duration, which are useful numbers for comparing curves: a curve whose progress at fifty percent is well above 0.5 is front-loaded and feels fast early, while one below 0.5 feels slow to start. The copy-ready CSS snippet uses the transition-timing-function property, which you can paste into any transition or animation, and the same four numbers work in animation-timing-function and in most design tools, so a curve tuned here transfers directly to your project.</p>
+<p>The progress calculation behind the result solves the curve properly: for a given fraction of elapsed time, it finds the curve parameter whose horizontal coordinate equals that fraction, by repeated bisection, and then evaluates the vertical coordinate at that parameter. At zero elapsed time the progress is zero, at full time it is one, and in between it follows the curve's shape, which is why the ease curve is already at 0.8024 progress halfway through its duration, well ahead of linear, while its progress at a quarter of the way is 0.4085, showing a gentle start followed by a brisk middle. The visualiser draws the same curve geometrically, so the numbers and the picture always agree.</p>
+<h2>Choosing an easing curve for interface motion</h2>
+<p>Most interface motion should use ease-out, where the movement starts fast and decelerates into place, because it feels responsive: the element reacts immediately to the user's action and then settles gently, which reads as polished rather than sluggish. Elements entering the screen, such as menus, drawers, and dialogs, usually suit ease-out or a custom curve with a slightly overshooting y value, which adds a hint of liveliness without looking bouncy. Elements leaving the screen usually suit ease-in, accelerating away, because the user is already done with them and does not need a gentle landing. Elements that move within the screen, such as a dragged card snapping to a grid, suit ease-in-out, which is symmetrical and feels balanced for a journey that starts and ends at rest.</p>
+<p>Duration and easing must be chosen together. A short duration of 150 to 250 milliseconds with ease-out feels crisp for hovers and small state changes, while a longer duration of 300 to 500 milliseconds suits larger movements such as panels and page transitions, and anything over a second starts to feel slow unless it is a deliberate, large-scale animation. A curve that feels perfect at 300 milliseconds can feel frantic at 150 or lethargic at 800, so always test the combination, not the curve alone. The animated dot in BezierLab runs at a fixed 1.2 seconds to make the shape easy to read, which exaggerates the feel compared with a real 250 millisecond transition, so use it to compare shapes and then verify the final choice at your real duration in the browser.</p>
+<h2>Reading a curve at a glance</h2>
+<p>A curve's shape tells you its personality before you run it. A curve that rises steeply on the left and flattens on the right is ease-out: fast start, gentle finish. A curve that stays flat on the left and rises steeply on the right is ease-in: slow start, fast finish. A curve that is flat at both ends and steep in the middle is ease-in-out: gentle start and finish with a brisk middle. A straight diagonal is linear: constant speed, appropriate for mechanical motion such as scrolling indicators and indeterminate progress, but lifeless for most interface elements. A curve that dips below the axis at the start shows anticipation, pulling back before moving forward, and a curve that rises above the top before settling shows overshoot, briefly passing the target, both of which add character when used sparingly and look gimmicky when overused.</p>
+<p>Control point positions give you finer control than these archetypes. Moving the first control point to the right delays the start, because the curve stays flat longer, while moving it up accelerates the start. Moving the second control point to the left brings the finish earlier, while moving it up past one creates overshoot. Small adjustments, such as changing a y value by 0.1, produce subtle differences that are often more appropriate for production interfaces than dramatic curves, which draw attention to the animation itself rather than to the content. When in doubt, start from ease-out and adjust one control point at a time, testing after each change, rather than inventing a curve from scratch.</p>
+<h2>Easing, accessibility, and motion sensitivity</h2>
+<p>Motion is not purely aesthetic: some users experience vestibular disorders, migraines, or motion sensitivity, and large, fast, or unexpected animations can cause real discomfort. Respect the prefers-reduced-motion media query by reducing or removing non-essential animation for users who request it, and keep essential motion short, small, and predictable. Avoid animations that simulate depth, spinning, or parallax for large areas of the screen, and never animate an element in a way that could be mistaken for a system warning or a flashing pattern. Overshoot and bounce effects are particularly worth restraining, because the repeated direction changes are more stimulating than a simple ease, and a calm ease-out is almost always the safer default.</p>
+<p>Performance matters too. Animate only transform and opacity where possible, because those properties can be handled by the compositor without repainting the page, while animating width, height, margins, or top and left forces layout recalculation on every frame and can stutter on modest devices. A beautiful curve applied to a layout property will still feel bad if the frame rate drops, so choose cheap properties first and then tune the curve. The cubic-bezier function itself costs nothing extra: it is evaluated by the browser's animation engine, and a custom curve is no more expensive than a keyword, so there is no performance reason to avoid custom easing.</p>
+<h2>Common easing mistakes</h2>
+<p>The most common mistake is using the default ease for everything, which is acceptable but bland, and which makes every movement in an interface feel identical, so nothing stands out. The second is using linear for interface motion, which feels robotic and makes even well-designed elements seem cheap. The third is using ease-in for elements entering the screen, which makes the interface feel unresponsive, because nothing appears to happen in the first moments after the user's action. The fourth is overusing bounce and elastic curves, which delight once and distract forever. The fifth is mismatching duration and curve, such as pairing a dramatic overshoot with a long duration, which turns a flourish into a wait. Each mistake is fixed by the same discipline: pick a purpose for the motion, choose the curve family that serves it, and test at real duration on a real device.</p>
+<table><tr><th>Curve</th><th>CSS value</th><th>Progress at 50%</th><th>Best for</th></tr>
+<tr><td>Linear</td><td>cubic-bezier(0, 0, 1, 1)</td><td>0.5</td><td>Progress bars, constant motion</td></tr>
+<tr><td>Ease</td><td>cubic-bezier(0.25, 0.1, 0.25, 1)</td><td>0.8024</td><td>General default</td></tr>
+<tr><td>Ease-out</td><td>cubic-bezier(0, 0, 0.58, 1)</td><td>0.6846</td><td>Entering elements, responsive feel</td></tr>
+<tr><td>Ease-in</td><td>cubic-bezier(0.42, 0, 1, 1)</td><td>0.3154</td><td>Exiting elements</td></tr></table>
+<ul><li>Use ease-out for entering elements and ease-in for exiting ones.</li><li>Keep durations short: 150 to 250 ms for small changes, 300 to 500 ms for panels.</li><li>Animate transform and opacity only, for smooth frame rates.</li><li>Respect prefers-reduced-motion and keep motion small and predictable.</li><li>Start from a classic curve and adjust one control point at a time.</li></ul>
+<p>A well-chosen easing curve is invisible in the best way: users feel that the interface is responsive and polished without ever noticing the animation itself. Visualize it, preview it, and copy the exact numbers, and your motion will feel intentional rather than accidental.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What do the four numbers in cubic-bezier mean?</summary><p>They are the x and y coordinates of two control points. The curve starts at (0,0) and ends at (1,1). X values must be between 0 and 1, while Y values may go outside for overshoot effects.</p></details>
+<details><summary>What is the difference between ease and ease-out?</summary><p>Ease is cubic-bezier(0.25, 0.1, 0.25, 1) with a gentle start and finish, while ease-out is cubic-bezier(0, 0, 0.58, 1), starting fast and decelerating. Ease-out feels more responsive for entering elements.</p></details>
+<details><summary>When should I use linear easing?</summary><p>Use linear for constant, mechanical motion like progress bars and scrolling indicators. For most interface elements it feels robotic, so prefer ease-out instead.</p></details>
+<details><summary>Can cubic-bezier Y values exceed 1?</summary><p>Yes. Y values above 1 create overshoot, where an element briefly passes its target, and values below 0 create anticipation, where it pulls back first. Use both sparingly.</p></details>
+<details><summary>How long should a CSS transition last?</summary><p>Small changes like hovers suit 150 to 250 milliseconds, while larger movements like panels suit 300 to 500 milliseconds. Longer than a second usually feels slow.</p></details>
+<details><summary>Why does my animation stutter?</summary><p>You may be animating a layout property like width or left, which forces recalculation every frame. Animate transform and opacity instead, which browsers handle smoothly.</p></details>
+<details><summary>Should I animate for users who prefer reduced motion?</summary><p>Respect prefers-reduced-motion by reducing or removing non-essential animation. Keep essential motion short, small, and predictable for those users.</p></details>
+<details><summary>Does a custom cubic-bezier cost performance?</summary><p>No. The browser evaluates the curve in its animation engine, so a custom curve costs the same as a keyword like ease. Performance depends on which properties you animate.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/animforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">AnimForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/buttongen/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ButtonForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/textshadow/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">TextShadow</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/blendwave/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BlendWave</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cssclamp/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CssClamp</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/cssfilter/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CssFilter</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/flexforge/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FlexForge</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/gridgencss/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GridGenCSS</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">BezierLab</div>
+    <p>BezierLab visualizes cubic-bezier easing curves and generates the CSS timing function.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function cubicBezierY(x1, y1, x2, y2, progress) {
+  function bx(t) { var u = 1 - t; return 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t; }
+  function by(t) { var u = 1 - t; return 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t; }
+  var lo = 0, hi = 1;
+  for (var i = 0; i < 24; i++) {
+    var mid = (lo + hi) / 2;
+    if (bx(mid) < progress) { lo = mid; } else { hi = mid; }
+  }
+  return Math.round(by((lo + hi) / 2) * 10000) / 10000;
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-bezierlab') || '[]');
+      var el = document.getElementById('hist');
+      if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); }
+    } catch (e) {}
+  }
+  function saveHist(s) {
+    try {
+      var h = JSON.parse(localStorage.getItem('fxhist-bezierlab') || '[]');
+      h.push(s); if (h.length > 5) { h.shift(); }
+      localStorage.setItem('fxhist-bezierlab', JSON.stringify(h));
+    } catch (e) {}
+  }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+
+        var a = parseFloat(document.getElementById('x1').value) || 0;
+        var b = parseFloat(document.getElementById('y1').value) || 0;
+        var c = parseFloat(document.getElementById('x2').value) || 0;
+        var d = parseFloat(document.getElementById('y2').value) || 0;
+        var mid = cubicBezierY(a, b, c, d, 0.5);
+        var q = cubicBezierY(a, b, c, d, 0.25);
+        var path = document.getElementById('curvePath');
+        if (path) { path.setAttribute('d', 'M 0 200 C ' + (a * 200) + ' ' + (200 - b * 200) + ', ' + (c * 200) + ' ' + (200 - d * 200) + ', 200 0'); }
+        var dot = document.getElementById('animDot');
+        if (dot) { dot.style.transition = 'none'; dot.style.left = '0%'; dot.style.top = '90%'; setTimeout(function () { dot.style.transition = 'left 1.2s cubic-bezier(' + a + ',' + b + ',' + c + ',' + d + '), top 1.2s cubic-bezier(' + a + ',' + b + ',' + c + ',' + d + ')'; dot.style.left = '90%'; dot.style.top = '0%'; }, 50); }
+        document.getElementById('res').innerHTML = '<b>cubic-bezier(' + a + ', ' + b + ', ' + c + ', ' + d + ')</b> &mdash; progress at 25% time is ' + q + ', at 50% time is ' + mid + '. CSS: <code>transition-timing-function: cubic-bezier(' + a + ', ' + b + ', ' + c + ', ' + d + ');</code>';
+        saveHist('cubic-bezier(' + a + ',' + b + ',' + c + ',' + d + ')');
+
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () {
+    var el = document.getElementById('res');
+    if (!el) { return; }
+    try { if (typeof navigator !== 'undefined' && navigator.clipboard) { navigator.clipboard.writeText(el.textContent || ''); } } catch (e) {}
+  }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) {
+    (function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-preset');
+        var parts = v.split(',');
+        for (var j = 0; j < parts.length; j++) {
+          var kv = parts[j].split(':');
+          var inp = document.getElementById(kv[0]);
+          if (inp) { inp.value = kv[1]; }
+        }
+        if (btn) { btn.click(); }
+      };
+    })(ps[i]);
+  }
+  showHist();
+}
+
+</script>
+</body>
+</html>

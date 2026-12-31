@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage Drop Calculator: Wire Size, Distance, and Load</title>
+<meta name="description" content="Calculate voltage drop over a wire run from voltage, current, distance, and wire resistance — and see whether your wire gauge is big enough.">
+<link rel="canonical" href="https://dev.fixoraa.tech/voltagedrop/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Voltage Drop Calculator: Wire Size, Distance, and Load">
+<meta property="og:description" content="Calculate voltage drop over a wire run from voltage, current, distance, and wire resistance — and see whether your wire gauge is big enough.">
+<meta property="og:url" content="https://dev.fixoraa.tech/voltagedrop/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "VoltageDrop",
+      "url": "https://dev.fixoraa.tech/voltagedrop/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Calculate voltage drop over a wire run from voltage, current, distance, and wire resistance \u2014 and see whether your wire gauge is big enough.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is an acceptable voltage drop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generally under 3% for branch circuits and under 5% overall from source to load. Motors and electronics deserve the tighter end of that range."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you calculate voltage drop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For single-phase AC: drop = 2 x length (ft) x current (A) x resistance (ohms per 1,000 ft) / 1,000. The factor of 2 covers the out-and-back path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What gauge wire for 100 feet at 15 amps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On 120 V, 12 AWG drops about 4.76 V (3.97%) over 100 ft, and 10 AWG drops about 3.00 V (2.50%). For a strict 3% target, use 10 AWG."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does voltage drop damage motors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A motor fed low voltage draws more current, runs hot, starts hard, and fails early. Long thin circuits are a common hidden cause of motor failure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is voltage drop worse on 12 V systems?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Much worse in percentage terms. A 2 V drop is 16.7% of 12 V but only 1.7% of 120 V, so low-voltage DC runs need short distances and thick wire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use copper or aluminium wire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Copper has lower resistance per gauge and is easier to terminate. Aluminium needs a larger gauge for the same drop and careful termination to avoid connection problems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I measure voltage drop at home?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Measure voltage at the source and at the load with the circuit under full load; the difference is the drop. Never work beyond your competence on live circuits."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does temperature affect voltage drop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, resistance rises with temperature, so calculations should use resistance at operating temperature. Hot environments and loaded cables drop slightly more."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#EEF2FF; --surface:#FFFFFF; --accent:#1E3A8A; --accent-ink:#FFFFFF;
+  --ink:#16213E; --muted:#3A4666; --line:#C7D2FE;
+  --display:'Sora',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.5rem;box-shadow:0 10px 28px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin-bottom:.45rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-bottom:.85rem}
+.fld label{display:block;font-weight:600;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.65rem .8rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:44px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.btn{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:.85rem 1.7rem;font-size:1rem;font-weight:700;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;min-height:44px}
+.result{margin-top:1.1rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.row{grid-template-columns:1fr}.tool-card{padding:1rem}.tool-card h1{font-size:1.4rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voltage Drop Calculator: Wire Size, Distance, and Load">
+<meta name="twitter:description" content="Calculate voltage drop over a wire run from voltage, current, distance, and wire resistance — and see whether your wire gauge is big enough.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Dev tools", "item": "https://dev.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Voltage Drop Calculator: Wire Size, Distance, and Load", "item": "https://dev.fixoraa.tech/voltagedrop/"}]}</script>
+<meta property="og:image" content="https://dev.fixoraa.tech/og.png"><meta name="twitter:image" content="https://dev.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="VoltageDrop home">
+      <span class="fx-logo-tile" aria-hidden="true">⚡</span>
+      <span class="fx-brand">VoltageDrop</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-volt-wire" aria-label="VoltageDrop tool">
+<div class="tool-card"><h1>Voltage Drop Calculator</h1><p class="sub">Enter circuit voltage, current, one-way distance, and wire resistance per 1,000 ft (copper: 14 AWG 2.525, 12 AWG 1.588, 10 AWG 0.999 ohms).</p>
+<div class="presets"><button type="button" data-preset="volts:120,amps:15,feet:100,res:1.588">120 V, 15 A, 100 ft, 12 AWG</button><button type="button" data-preset="volts:240,amps:20,feet:50,res:0.999">240 V, 20 A, 50 ft, 10 AWG</button><button type="button" data-preset="volts:120,amps:10,feet:200,res:2.525">120 V, 10 A, 200 ft, 14 AWG</button></div>
+<div class="row"><div class="fld"><label for="volts">Circuit voltage (V)</label><input id="volts" type="number" value="120" min="12" max="1000" step="1"></div>
+<div class="fld"><label for="amps">Current (A)</label><input id="amps" type="number" value="15" min="0.1" max="500" step="0.1"></div></div>
+<div class="row"><div class="fld"><label for="feet">One-way distance (ft)</label><input id="feet" type="number" value="100" min="1" max="10000" step="1"></div>
+<div class="fld"><label for="res">Wire resistance (ohms / 1,000 ft)</label><input id="res" type="number" value="1.588" min="0.01" max="50" step="0.001"></div></div>
+<div class="row"><div class="fld"><label>&nbsp;</label><button class="btn" id="calcBtn" type="button">Calculate voltage drop</button></div></div>
+<div class="result" id="res" aria-live="polite">Enter voltage, current, distance, and wire resistance to see the voltage drop.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why voltage drops along a wire</h2>
+<p>Every wire resists the flow of electricity a little, and that resistance turns a small amount of electrical energy into heat, which shows up as a voltage drop between the source and the load. Over a short run inside a house, the drop is negligible, but over a long run to a garden shed, a gate motor, a well pump, or an outbuilding, it can become large enough to dim lights, overheat motors, and trip sensitive electronics. The drop grows with current, with distance, and with wire resistance, and it shrinks when you use thicker wire, which is why long circuits need larger gauges than short ones carrying the same current. The calculator on this page applies the standard single-phase formula, voltage drop equals two times length times current times resistance divided by one thousand, where the factor of two accounts for the out-and-back path of the circuit.</p>
+<p>The percentage drop matters more than the raw volts, because a five-volt drop on a twelve-volt system is catastrophic, while the same five volts on a two-hundred-and-forty-volt system is barely noticeable. Electrical guidance in most countries recommends keeping voltage drop below three percent for branch circuits and below five percent overall from source to load, and many designers aim for three percent total on long runs to leave margin for future loads. A circuit that drops eight percent may still work after a fashion, but motors will run hot, draw more current to compensate, and fail early, and LED drivers and electronic controls may behave erratically. Sizing wire for voltage drop, not just for ampacity, is the difference between a circuit that works and one that works well.</p>
+<h2>The formula, explained plainly</h2>
+<p>Voltage drop in a single-phase circuit is two times the one-way length in feet, times the current in amps, times the wire resistance in ohms per thousand feet, divided by one thousand. The factor of two exists because current travels out along one conductor and back along the other, so the total wire length is twice the distance to the load. Resistance per thousand feet depends on gauge and material: for copper, fourteen gauge is about two point five two five ohms, twelve gauge about one point five eight eight, and ten gauge about zero point nine nine nine, with thicker wire having lower resistance. Aluminium has higher resistance than copper for the same gauge, so it needs a larger gauge for the same drop, and temperature also raises resistance, which is why calculations use values at operating temperature rather than at room temperature.</p>
+<p>Worked through, a one-hundred-and-twenty-volt circuit carrying fifteen amps over one hundred feet on twelve-gauge copper drops two times one hundred times fifteen times one point five eight eight, divided by one thousand, which is four point seven six volts, or just under four percent. That is within the five percent overall limit but above the three percent branch-circuit guideline, so a careful designer would consider ten-gauge wire for that run, which drops only three volts, or two and a half percent. The same circuit at two hundred feet on fourteen-gauge wire drops ten point one volts, or eight point four percent, which is plainly too much, and no amount of hoping will fix it: the wire must get thicker or the circuit must get shorter.</p>
+<h2>Wire gauge: ampacity is not the whole story</h2>
+<p>Most DIYers size wire by ampacity, the maximum current it can carry safely without overheating, and stop there, but ampacity and voltage drop are separate limits, and the stricter one governs. Fourteen-gauge copper is rated for fifteen amps, so it passes the ampacity test for a fifteen-amp circuit, yet over a long run it can fail the voltage-drop test badly, as the example above shows. The rule is simple: size for ampacity first, then check voltage drop, and if drop exceeds your target, go up a gauge or two until it passes, even though the thicker wire costs more. The extra copper is cheap compared with a motor replaced early or a shed circuit that dims every time a tool starts.</p>
+<table><tr><th>Copper wire gauge</th><th>Resistance (ohms / 1,000 ft)</th><th>Drop at 15 A, 100 ft, 120 V</th><th>Drop percentage</th></tr>
+<tr><td>14 AWG</td><td>2.525</td><td>7.58 V</td><td>6.31 percent</td></tr>
+<tr><td>12 AWG</td><td>1.588</td><td>4.76 V</td><td>3.97 percent</td></tr>
+<tr><td>10 AWG</td><td>0.999</td><td>3.00 V</td><td>2.50 percent</td></tr>
+<tr><td>8 AWG</td><td>0.628</td><td>1.88 V</td><td>1.57 percent</td></tr>
+<tr><td>6 AWG</td><td>0.395</td><td>1.19 V</td><td>0.99 percent</td></tr></table>
+<h2>What voltage drop does to motors and lights</h2>
+<p>Motors suffer most from low voltage, because a motor that receives less voltage draws more current to deliver the same power, which heats its windings, shortens its insulation life, and can stall it on startup, when current is already highest. A well pump, air compressor, or table saw at the end of a long, thin circuit will start hard, run hot, and hum, and owners often blame the motor when the wire is the culprit. Lights show the problem differently: incandescent and halogen lamps dim visibly, while LEDs may flicker or shift colour as their drivers struggle. Electronics are the most sensitive of all, with computers, routers, and control boards resetting or behaving strangely at voltages that lights tolerate, which is why data and control circuits deserve the tightest drop budgets.</p>
+<h2>Three-phase and direct current differences</h2>
+<p>The formula on this page is for single-phase alternating current, which covers most household circuits. Three-phase circuits use a different factor, the square root of three instead of two, because of how the phases share conductors, and the drop is correspondingly lower for the same load. Direct current circuits, such as solar panel runs, battery cables, and low-voltage garden lighting, use the same out-and-back factor of two, but the percentage matters far more, because system voltages are low: a two-volt drop on a twelve-volt solar run is nearly seventeen percent, which can prevent batteries from charging properly. For low-voltage DC, keep runs short, wires thick, and check the drop at maximum current, not at average current.</p>
+<h2>Common long-run scenarios</h2>
+<p>Garden sheds and workshops are the classic problem, because owners run a standard gauge for a hundred feet or more and then wonder why the saw bogs down. Outbuildings, gate motors, pond pumps, electric vehicle chargers, and landscape lighting all create the same issue, and each has its own target: EV chargers and motors deserve under three percent, while lighting can tolerate a little more if brightness is acceptable. In each case, measure the actual one-way distance along the cable route, not the straight-line distance on a map, since cables follow walls, trenches, and conduits and are always longer than they look. Add ten percent for routing slack when estimating, and if you are near a threshold, go up a gauge: copper is a one-time cost, while voltage problems are forever.</p>
+<h2>Fixing an existing circuit with too much drop</h2>
+<p>If a circuit already drops too much, the fixes are limited but real. Upsizing the wire is the proper cure, though it means re-pulling cable, which is disruptive but permanent. Moving the load closer to the source, splitting loads across two circuits, or raising the supply voltage, for example by using a two-hundred-and-forty-volt circuit instead of one-hundred-and-twenty where the equipment allows, all reduce drop. Transformers and voltage regulators can compensate in specific cases but add cost and losses of their own. What does not work is ignoring it: a circuit that drops eight percent today will drop more as connections age and resistance rises, and the motor it feeds will pay the price first.</p>
+<h3>Measuring drop on a real circuit</h3>
+<p>You can verify a calculation with a multimeter by measuring voltage at the source and at the load under full load, not with the circuit idle, since drop only appears when current flows. The difference is the actual drop, and it should roughly match the calculator's figure; a much larger measured drop suggests a loose connection, a damaged conductor, or a longer route than assumed, all of which deserve investigation. Never work on live circuits beyond your competence, and for any circuit that supplies a building or a large load, have a qualified electrician confirm the design. The calculator is a planning tool, not a substitute for code compliance, which also covers protection, earthing, and installation methods.</p>
+<h2>Designing it right the first time</h2>
+<p>The cheapest time to fix voltage drop is before the cable is buried or plastered in. Decide the load, measure the route, pick a target percentage, and run the calculation for two or three gauges, choosing the smallest gauge that meets the target with margin. Note the calculation in your project file, alongside the cable route and the load, so that a future addition, a bigger saw or an EV charger, can be checked against the same numbers rather than guessed. Good electrical design is rarely visible, which is exactly the point: a circuit sized for voltage drop simply works, quietly, for decades, while an undersized one announces itself every time a motor starts.</p>
+<ul><li>Size wire for voltage drop as well as ampacity, and take the stricter result.</li><li>Use one-way route length, doubled by the formula, not straight-line distance.</li><li>Aim for under 3 percent on branch circuits, under 5 percent overall.</li><li>Motors and electronics suffer first from low voltage — protect them with margin.</li><li>Verify with a multimeter under full load, and call an electrician for building circuits.</li></ul>
+<p>Voltage drop is invisible until it bites, but it is entirely predictable. Enter your voltage, current, distance, and wire gauge above, and size the circuit once, properly, instead of troubleshooting it for years.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What is an acceptable voltage drop?</summary><p>Generally under 3% for branch circuits and under 5% overall from source to load. Motors and electronics deserve the tighter end of that range.</p></details>
+<details><summary>How do you calculate voltage drop?</summary><p>For single-phase AC: drop = 2 x length (ft) x current (A) x resistance (ohms per 1,000 ft) / 1,000. The factor of 2 covers the out-and-back path.</p></details>
+<details><summary>What gauge wire for 100 feet at 15 amps?</summary><p>On 120 V, 12 AWG drops about 4.76 V (3.97%) over 100 ft, and 10 AWG drops about 3.00 V (2.50%). For a strict 3% target, use 10 AWG.</p></details>
+<details><summary>Does voltage drop damage motors?</summary><p>Yes. A motor fed low voltage draws more current, runs hot, starts hard, and fails early. Long thin circuits are a common hidden cause of motor failure.</p></details>
+<details><summary>Is voltage drop worse on 12 V systems?</summary><p>Much worse in percentage terms. A 2 V drop is 16.7% of 12 V but only 1.7% of 120 V, so low-voltage DC runs need short distances and thick wire.</p></details>
+<details><summary>Should I use copper or aluminium wire?</summary><p>Copper has lower resistance per gauge and is easier to terminate. Aluminium needs a larger gauge for the same drop and careful termination to avoid connection problems.</p></details>
+<details><summary>How do I measure voltage drop at home?</summary><p>Measure voltage at the source and at the load with the circuit under full load; the difference is the drop. Never work beyond your competence on live circuits.</p></details>
+<details><summary>Does temperature affect voltage drop?</summary><p>Yes, resistance rises with temperature, so calculations should use resistance at operating temperature. Hot environments and loaded cables drop slightly more.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://dev.fixoraa.tech/filebackup/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">File Backup Size Calculator: Files, Size, and Total Storage</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/monitorarm/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Monitor Arm Fit Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/digitaldeclutter/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Digital Declutter Calculator: Apps, Photos, and Files to Clear</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/lineheight/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Line Height Calculator: CSS Line Height by Font Size</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/mousedpi/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Mouse DPI Calculator: eDPI and cm per 360 for Gamers</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/samplerate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Audio File Size Calculator</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/wifiplan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">WiFi Data Plan Calculator: Devices, Data, and Monthly Usage</a></li><li style="margin:0"><a href="https://dev.fixoraa.tech/videofilesize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Video File Size Calculator</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">VoltageDrop</div>
+    <p>VoltageDrop checks voltage loss along a cable run, so long circuits keep their voltage and your equipment keeps working.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcVolt(volts, amps, feet, res) {
+  var vd = Math.round(2 * feet * amps * res / 1000 * 100) / 100;
+  var pct = Math.round(vd / volts * 100 * 100) / 100;
+  return { vd: vd, pct: pct };
+}
+
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+        var volts = parseFloat(document.getElementById('volts').value) || 0;
+var amps = parseFloat(document.getElementById('amps').value) || 0;
+var feet = parseFloat(document.getElementById('feet').value) || 0;
+var res = parseFloat(document.getElementById('res').value) || 0;
+        var bad = false; var vals = [volts, amps, feet, res]; for (var k = 0; k < vals.length; k++) { if (!(vals[k] > 0)) { bad = true; } }
+        if (bad) { document.getElementById('res').textContent = 'Please enter a positive number in every field, then try again.'; return; }
+        var r = calcVolt(volts, amps, feet, res);
+        var out = '<b>' + r.vd + ' V drop (' + r.pct + '%)</b> on a ' + volts + ' V circuit — ' + (r.pct <= 3 ? 'within the 3% branch-circuit guideline.' : r.pct <= 5 ? 'within 5% overall, but above the 3% branch guideline — consider thicker wire.' : 'above 5% — upsize the wire or shorten the run.');
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 80));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>
