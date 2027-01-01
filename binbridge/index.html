@@ -70,7 +70,7 @@ table.dt th{background:#f1f5f9}
   <div class="grid md:grid-cols-2 gap-6">
   <div class="card space-y-3">
     <div><label>Text</label><textarea id="txt" rows="4" oninput="fromText()">Hello</textarea></div>
-    <div><label>Binary (space-separated bytes)</label><textarea id="bin" rows="4" oninput="fromBin()"></textarea></div>
+    <div><label>Binary (space-separated bytes)</label><textarea id="bin" rows="4" oninput="fromBin()"></textarea><p id="binerr" role="alert" style="color:#B91C1C;font-weight:600;margin-top:6px"></p></div>
     <div class="flex gap-2 flex-wrap"><button class="btn" onclick="copyOut('bin')">Copy binary</button><button class="btn2" onclick="copyOut('hex')">Copy hex</button></div>
   </div>
   <div class="card space-y-3">
@@ -155,8 +155,17 @@ function textToCodes(text){
   return out;
 }
 function binaryToText(bin){
-  var clean=bin.replace(/[^01\s]/g,''); var parts=clean.trim().split(/\s+/).filter(Boolean);
-  if (parts.length===1 && clean.replace(/\s/g,'').length>8){ var s=clean.replace(/\s/g,''); parts=[]; for(var i=0;i<s.length;i+=8) parts.push(s.substr(i,8)); }
+  var raw=String(bin==null?'':bin);
+  if (!raw.trim()) return '';
+  if (/[^01\s]/.test(raw)) throw new Error('Invalid binary: only 0s, 1s and spaces are allowed. Remove any other characters and try again.');
+  var parts=raw.trim().split(/\s+/).filter(Boolean);
+  if (parts.length===1 && parts[0].length>8){
+    if (parts[0].length%8!==0) throw new Error('Invalid binary: a run with no spaces must be a multiple of 8 bits (one byte per character), or separate each byte with a space.');
+    var s=parts[0]; parts=[]; for(var i=0;i<s.length;i+=8) parts.push(s.substr(i,8));
+  }
+  for (var j=0;j<parts.length;j++){
+    if (parts[j].length>8) throw new Error('Invalid binary: each byte must be at most 8 bits. Separate bytes with spaces, e.g. 01001000 01101001.');
+  }
   return parts.map(function(p){return String.fromCharCode(parseInt(p,2));}).join('');
 }
 if (typeof module!=="undefined") module.exports={textToCodes:textToCodes, binaryToText:binaryToText};
@@ -165,6 +174,7 @@ if (typeof module!=="undefined") module.exports={textToCodes:textToCodes, binary
 <script>
 
 function fromText(){
+  var errEl=document.getElementById('binerr'); if(errEl)errEl.textContent='';
   var t=document.getElementById('txt').value; var rows=textToCodes(t);
   document.getElementById('bin').value=rows.map(function(r){return r.bin;}).join(' ');
   document.getElementById('hex').value=rows.map(function(r){return r.hex;}).join(' ');
@@ -173,7 +183,9 @@ function fromText(){
   document.getElementById('tbl').innerHTML='<tr><th>Char</th><th>Decimal</th><th>Binary</th><th>Hex</th><th>Octal</th></tr>'+rows.map(function(r){return '<tr><td>'+(r.ch===' '?'␣ (space)':r.ch)+'</td><td>'+r.dec+'</td><td>'+r.bin+'</td><td>'+r.hex+'</td><td>'+r.oct+'</td></tr>';}).join('');
 }
 function fromBin(){
-  var t=binaryToText(document.getElementById('bin').value);
+  var errEl=document.getElementById('binerr'); var t;
+  try{ t=binaryToText(document.getElementById('bin').value); if(errEl)errEl.textContent=''; }
+  catch(e){ if(errEl)errEl.textContent=e.message; document.getElementById('txt').value=''; document.getElementById('hex').value=''; document.getElementById('oct').value=''; document.getElementById('dec').value=''; document.getElementById('tbl').innerHTML=''; return; }
   document.getElementById('txt').value=t;
   var rows=textToCodes(t);
   document.getElementById('hex').value=rows.map(function(r){return r.hex;}).join(' ');
